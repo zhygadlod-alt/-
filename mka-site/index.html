@@ -90,10 +90,17 @@ a{color:inherit}
 .author{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;margin-top:32px}
 .card{background:var(--panel);border-radius:24px;padding:28px;display:flex;flex-direction:column;gap:12px}
 .card .k{font:700 clamp(22px,2.6vw,30px)/1.1 Unbounded,sans-serif;color:var(--blue2)}
-.ways{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:20px}
+.ways{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px;margin-top:20px}
 .way{border:1px solid var(--line);border-radius:20px;padding:18px}
 .way h3{font-size:16px;margin-bottom:6px}
 .way p{font-size:15px;color:var(--soft)}
+.parents{padding-top:0}
+.pcards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:28px}
+.pc{border:2px solid var(--line);border-radius:24px;padding:26px;display:grid;grid-template-columns:44px 1fr;gap:6px 16px;align-items:start}
+.pc .dot{width:44px;height:44px;border-radius:14px;grid-row:span 2}
+.pc h3{font-size:19px;align-self:center}
+.pc p{color:var(--soft)}
+@media(max-width:600px){.pcards{grid-template-columns:minmax(0,1fr)}}
 .prices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:32px}
 .price{border:2px solid var(--line);border-radius:26px;padding:26px;display:flex;flex-direction:column;gap:14px}
 .price.hit{border-color:var(--blue);box-shadow:0 0 0 4px color-mix(in srgb,var(--blue) 18%,transparent)}
@@ -142,8 +149,8 @@ footer .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px
 footer h3{font-size:15px;margin-bottom:8px}
 footer p{font-size:14px;opacity:.85}
 .note{grid-column:1/-1;border-top:1px solid #2f3366;padding-top:16px;font-size:13px;opacity:.7}
-@media(max-width:900px){.nav{display:none}.hero .wrap,.manifest .wrap,.promise .wrap,.trial .wrap,.faq,.grade{grid-template-columns:minmax(0,1fr)}.pillars,.prices,.revs{grid-template-columns:minmax(0,1fr)}.ways{grid-template-columns:repeat(2,minmax(0,1fr))}footer .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:600px){.author,.two{grid-template-columns:minmax(0,1fr)}.row{grid-template-columns:minmax(0,1fr)}.ways{grid-template-columns:minmax(0,1fr)}footer .wrap{grid-template-columns:minmax(0,1fr)}.top .btn{display:none}}
+@media(max-width:900px){.nav{display:none}.hero .wrap,.manifest .wrap,.promise .wrap,.trial .wrap,.faq,.grade{grid-template-columns:minmax(0,1fr)}.pillars,.prices,.revs{grid-template-columns:minmax(0,1fr)}footer .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.author,.two{grid-template-columns:minmax(0,1fr)}.row{grid-template-columns:minmax(0,1fr)}footer .wrap{grid-template-columns:minmax(0,1fr)}.top .btn{display:none}}
 @media(prefers-reduced-motion:no-preference){.bot{animation:bob 3s ease-in-out infinite}}
 @keyframes bob{50%{transform:translateY(-8px)}}
 </style>
@@ -154,7 +161,7 @@ footer p{font-size:14px;opacity:.85}
   <div class="wrap">
     <a class="logo" href="#top">ITSTEP<small>Київ · освіта для дітей</small></a>
     <nav class="nav" aria-label="Розділи">
-      <a href="#program">Програма</a><a href="#how">Як навчаємо</a><a href="#price">Вартість</a><a href="#reviews">Відгуки</a><a href="#faq">Питання</a>
+      <a href="#program">Програма</a><a href="#how">Як навчаємо</a><a href="#parents">Батькам</a><a href="#price">Вартість</a><a href="#reviews">Відгуки</a><a href="#faq">Питання</a>
     </nav>
     <a class="btn" href="#trial">Пробний урок безкоштовно</a>
   </div>
@@ -217,7 +224,7 @@ footer p{font-size:14px;opacity:.85}
   <div class="wrap">
     <div>
       <h2>Наша обіцянка: кожен предмет завершується проєктом</h2>
-      <p>Дитина готує і захищає особистий або командний проєкт, який може показати батькам, друзям і приймальній комісії. Наприкінці навчання видаємо диплом міжнародного зразка від Малої Комп'ютерної Академії.</p>
+      <p>Дитина готує і захищає особистий або командний проєкт, який може показати батькам, друзям і приймальній комісії.</p>
       <div class="cta"><a class="btn" href="#trial">Записатися на пробний урок</a></div>
     </div>
     <div>
@@ -247,8 +254,19 @@ footer p{font-size:14px;opacity:.85}
     <div class="ways">
       <div class="way"><h3>Гнучкий графік</h3><p>Будні або вихідні, офлайн або онлайн.</p></div>
       <div class="way"><h3>Сучасні класи</h3><p>Нове обладнання і комфортні умови в кожному корпусі.</p></div>
-      <div class="way"><h3>Батьки в курсі</h3><p>Онлайн-сервіси академії показують успіхи дитини.</p></div>
       <div class="way"><h3>Команда</h3><p>Проєкти в командах вчать планувати, домовлятися і доводити до кінця.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band parents" id="parents">
+  <div class="wrap">
+    <h2>Що важливо батькам</h2>
+    <div class="pcards">
+      <article class="pc"><span class="dot" style="background:var(--blue2)"></span><h3>Видно прогрес</h3><p>Онлайн-сервіси академії показують успіхи дитини, домашні завдання і матеріали уроків.</p></article>
+      <article class="pc"><span class="dot" style="background:var(--coral)"></span><h3>Безпечний цифровий світ</h3><p>Вчимо працювати з ШІ свідомо, а у старших грейдах діти проходять кібербезпеку: паролі, захист даних, безпечна поведінка онлайн.</p></article>
+      <article class="pc"><span class="dot" style="background:var(--sky)"></span><h3>Конструюють руками</h3><p>Діти конструюють роботів LEGO, збирають гаджети на MicroBit і Arduino, друкують на 3D-принтері і працюють у командах.</p></article>
+      <article class="pc"><span class="dot" style="background:var(--sun)"></span><h3>Результат, який можна показати</h3><p>Кожен предмет завершується проєктом, а наприкінці навчання дитина отримує диплом міжнародного зразка.</p></article>
     </div>
   </div>
 </section>
