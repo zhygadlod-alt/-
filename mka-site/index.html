@@ -158,6 +158,12 @@ a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible,su
 /* проєкти */
 .proj{background:var(--navy);color:#fff}
 .proj .intro p{color:#b9b8e0}
+.soft{margin-top:clamp(40px,5vw,64px);padding-top:clamp(32px,4vw,48px);border-top:1px solid rgba(255,255,255,.14)}
+.soft-h{font-size:clamp(24px,2.6vw,34px);font-weight:700;letter-spacing:-.02em;margin-bottom:24px;max-width:22em}
+.skills{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0;padding:0}
+.skills li{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:24px;padding:22px 24px}
+.skills h3{font-size:19px;color:var(--lime);margin-bottom:6px}
+.skills p{font-size:15px;color:#b9b8e0}
 .track{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 .track li{border-radius:32px;padding:clamp(24px,3vw,36px);background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);display:flex;flex-direction:column;gap:12px}
 .track li:last-child{background:var(--lime);color:var(--dark);border-color:var(--lime)}
@@ -267,7 +273,7 @@ footer a:hover{color:var(--lime)}
 .note{grid-column:1/-1;border-top:1px solid #333336;padding-top:18px;font-size:13px;color:#8a8a92}
 
 @media(max-width:1000px){.pcards{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:900px){.facts{grid-template-columns:repeat(2,minmax(0,1fr))}.nav{display:none}.panel,.manifest .box,.trial .box,.faq .wrap,.grade,.people .grid,.cmp{grid-template-columns:minmax(0,1fr)}.pillars,.prices,.revs,.track{grid-template-columns:minmax(0,1fr)}.ways{grid-template-columns:minmax(0,1fr)}footer .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}.ginfo,.faq h2{position:static}.pil{min-height:0}.pil h3{margin-top:24px}}
+@media(max-width:900px){.facts{grid-template-columns:repeat(2,minmax(0,1fr))}.nav{display:none}.panel,.manifest .box,.trial .box,.faq .wrap,.grade,.people .grid,.cmp{grid-template-columns:minmax(0,1fr)}.pillars,.prices,.revs,.track{grid-template-columns:minmax(0,1fr)}.ways,.skills{grid-template-columns:minmax(0,1fr)}footer .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}.ginfo,.faq h2{position:static}.pil{min-height:0}.pil h3{margin-top:24px}}
 @media(max-width:600px){.pcards,.two{grid-template-columns:minmax(0,1fr)}footer .wrap{grid-template-columns:minmax(0,1fr)}.top .btn{display:none}.cta .btn{flex:1 1 100%}.facts{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.facts span{padding:16px;font-size:13px;border-radius:20px}.scene{height:400px}.c-game{width:88%}.c-chat{width:78%;top:46%}.c-bot{display:none}.scene{height:340px}.c-code{font-size:12px;top:-2%}.cmp li{grid-template-columns:minmax(0,1fr);gap:2px}.panel{border-radius:28px}.track .n{margin-bottom:8px}}
 </style>
 </head>
@@ -395,6 +401,17 @@ footer a:hover{color:var(--lime)}
       <li><span class="n">2</span><h3>Створення</h3><p>Разом із викладачем крок за кроком доводить ідею до робочої версії.</p></li>
       <li><span class="n">3</span><h3>Захист</h3><p>Презентує проєкт групі та відповідає на запитання.</p></li>
     </ol>
+    <div class="soft">
+      <h3 class="soft-h">Soft skills, які дитина прокачує в кожному проєкті</h3>
+      <ul class="skills">
+      <li><h3>Командна робота</h3><p>Розподіляють ролі й домовляються, як зробити спільний проєкт.</p></li>
+      <li><h3>Планування</h3><p>Розбивають велику ідею на кроки й встигають до дедлайну.</p></li>
+      <li><h3>Публічний виступ</h3><p>Впевнено говорять про свою роботу перед аудиторією.</p></li>
+      <li><h3>Критичне мислення</h3><p>Аналізують помилки й шукають кращі рішення.</p></li>
+      <li><h3>Креативність</h3><p>Вигадують власні сюжети, персонажів та ігрові механіки.</p></li>
+      <li><h3>Відповідальність</h3><p>Доводять почате до результату, навіть коли щось не виходить з першого разу.</p></li>
+      </ul>
+    </div>
   </div>
 </section>
 
@@ -417,7 +434,7 @@ footer a:hover{color:var(--lime)}
     <div class="ways">
       <div class="way"><i><svg class="ico"><use href="#w1"/></svg></i><div><h3>Гнучкий графік</h3><p>Будні або вихідні, офлайн або онлайн.</p></div></div>
       <div class="way"><i><svg class="ico"><use href="#w2"/></svg></i><div><h3>Сучасні класи</h3><p>Нове обладнання і комфортні умови в кожному корпусі.</p></div></div>
-      <div class="way"><i><svg class="ico"><use href="#w3"/></svg></i><div><h3>Команда</h3><p>Проєкти в командах вчать планувати, домовлятися і доводити до кінця.</p></div></div>
+      <div class="way"><i><svg class="ico"><use href="#w3"/></svg></i><div><h3>Малі групи</h3><p>Викладач встигає приділити увагу кожній дитині.</p></div></div>
     </div>
   </div>
 </section>
