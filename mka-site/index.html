@@ -495,10 +495,10 @@ tabs.innerHTML=G.map((g,i)=>`<button class="tab" role="tab" id="t${i+1}" aria-co
 const dot=k=>`<i style="background:${P[k].c}${k==='cr'?';box-shadow:inset 0 0 0 1px rgba(0,0,0,.15)':''}"></i>`;
 function show(i){
   for(const t of tabs.children){const on=t.dataset.i==i;t.setAttribute('aria-selected',on);t.tabIndex=on?0:-1}
-  const g=G[i],cnt={ai:0,cr:0,en:0};g[1].forEach(s=>cnt[s[1]]++);
+  const g=G[i];
   const gi=document.getElementById('ginfo');gi.setAttribute('aria-labelledby','t'+(i+1));
-  gi.innerHTML=`<div class="gi">${use('g'+(i+1))}</div><span class="big">${i+1} грейд</span><h3>${esc(g[0])}</h3><div class="legend">${Object.keys(P).filter(k=>cnt[k]).map(k=>`<span>${P[k].n}</span>`).join('')}</div><a class="btn white" href="https://kyiv.itstep.org/small-computer-academy">Детальна програма</a>`;
-  document.getElementById('subs').innerHTML=g[1].map(s=>`<article class="sub"><span class="tag">${dot(s[1])}${P[s[1]].n}</span><h3>${esc(s[0])}</h3><p>${esc(s[2])}</p></article>`).join('');
+  gi.innerHTML=`<div class="gi">${use('g'+(i+1))}</div><span class="big">${i+1} грейд</span><h3>${esc(g[0])}</h3><a class="btn white" href="https://kyiv.itstep.org/small-computer-academy">Детальна програма</a>`;
+  document.getElementById('subs').innerHTML=g[1].map(s=>`<article class="sub"><h3>${esc(s[0])}</h3><p>${esc(s[2])}</p></article>`).join('');
 }
 tabs.addEventListener('click',e=>{const b=e.target.closest('.tab');if(b)show(+b.dataset.i)});
 tabs.addEventListener('keydown',e=>{const cur=[...tabs.children].findIndex(t=>t.getAttribute('aria-selected')==='true');let n=cur;if(e.key==='ArrowRight')n=Math.min(7,cur+1);if(e.key==='ArrowLeft')n=Math.max(0,cur-1);if(n!==cur){e.preventDefault();show(n);tabs.children[n].focus();tabs.children[n].scrollIntoView({block:'nearest',inline:'nearest'})}});
