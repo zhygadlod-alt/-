@@ -216,6 +216,8 @@ a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible,su
 .disc{display:grid;gap:8px;border-top:1px solid var(--line);padding-top:16px;font-size:15px}
 .price.hit .disc{border-top-color:rgba(255,255,255,.2)}
 .disc div{display:flex;justify-content:space-between;gap:10px}
+.disc span{display:flex;align-items:center;gap:8px}
+.off{font-style:normal;font-weight:700;font-size:13px;background:var(--lime);color:var(--dark);border-radius:999px;padding:3px 9px;line-height:1.2}
 .disc b{white-space:nowrap;font-weight:600;font-variant-numeric:tabular-nums}
 .price .btn{margin-top:auto}
 
@@ -580,7 +582,7 @@ show(0);
 /* ціни */
 const PR=[['Будні','1–8 клас','16:00–19:00',3940,17180,33670,false],['Вихідні','1–2 клас','09:00–12:00, 12:30–15:30, 16:00–19:00',3500,15280,29930,false],['Вихідні','3–8 клас','09:00–12:00, 12:30–15:30, 16:00–19:00',4150,18090,35470,true]];
 const f=n=>n.toLocaleString('uk-UA').replace(/\s/g,' ');
-document.getElementById('prices').innerHTML=PR.map(p=>`<article class="price${p[6]?' hit':''}"><div class="when"><h3>${p[0]}</h3><span class="pill">${p[1]}</span></div><div class="sum">${f(p[3])} <small>грн/міс</small></div><p class="time">Час занять: ${p[2].split(', ').map(t=>`<b>${t}</b>`).join('')}</p><div class="disc"><div><span>За семестр, −3%</span><b>${f(p[4])} грн</b></div><div><span>За рік, −5%</span><b>${f(p[5])} грн</b></div></div><a class="btn ${p[6]?'lime':'dark'}" href="#trial">Почати з пробного уроку</a></article>`).join('');
+document.getElementById('prices').innerHTML=PR.map(p=>`<article class="price${p[6]?' hit':''}"><div class="when"><h3>${p[0]}</h3><span class="pill">${p[1]}</span></div><div class="sum">${f(p[3])} <small>грн/міс</small></div><p class="time">Час занять: ${p[2].split(', ').map(t=>`<b>${t}</b>`).join('')}</p><div class="disc"><div><span>За семестр <em class="off">−3%</em></span><b>${f(p[4])} грн</b></div><div><span>За рік <em class="off">−5%</em></span><b>${f(p[5])} грн</b></div></div><a class="btn ${p[6]?'lime':'dark'}" href="#trial">Почати з пробного уроку</a></article>`).join('');
 
 /* відгуки */
 const RV=[['Дитина з величезним задоволенням чекає на заняття і вже у 8 років створює свої перші сайти!','Вікторія Златова'],['Вже 2 місяці восьмирічна донька відвідує Школу і я бачу наступне: їй цікаво, вона чекає на заняття, все з більшим задоволенням робить практичні завдання дома.','Марія Алексеєнко'],['Мій брат навчається в академії і для нього це найулюбленіші заняття. Навіть домашнє завдання він робить з великим задоволенням!','Viktoria Manokha'],['Були у вас у таборі, 2 зміни поспіль… Вирішили займатися у вашій академії! Сучасна школа, просторі класи, класні викладачі!','Анна Козакова'],['Син закінчує другий рік навчання в МКА «STEP». На кожний урок йде з великим задоволенням.','Людмила Костенко'],['Мій син навчається в Комп’ютерній Академії STEP вже 10 семестрів. Йому подобається програма, викладачі, а також можливість подальшого власного розвитку.','Valery Matsibora']];
