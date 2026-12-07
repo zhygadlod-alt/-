@@ -59,24 +59,41 @@ a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible,su
 .top .btn{min-height:46px;padding:0 22px;font-size:15px}
 
 /* перший екран */
-.hero{padding-top:clamp(28px,4vw,56px)}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,3vw,40px);align-items:stretch}
-.hero .txt{display:flex;flex-direction:column;justify-content:center;padding-block:12px}
-.hero h1{font-size:clamp(42px,5.6vw,80px);font-weight:700;line-height:.98;letter-spacing:-.035em}
-.triad{list-style:none;padding:0;margin:28px 0 0;display:grid;gap:12px}
-.triad li{display:flex;align-items:center;gap:14px;font-size:clamp(19px,1.8vw,23px);font-weight:500;letter-spacing:-.01em}
-.triad i{flex:none;width:44px;height:44px;border-radius:14px;padding:10px}
-.lead{margin-top:26px;font-size:18px;max-width:32em;color:var(--soft)}
+.hero{padding-top:clamp(14px,2vw,28px);padding-bottom:clamp(40px,5vw,72px)}
+.panel{background:var(--violet);color:#fff;border-radius:40px;padding:clamp(28px,4.5vw,72px);display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center;overflow:hidden}
+.hero h1{font-size:clamp(42px,5.4vw,82px);font-weight:700;line-height:.96;letter-spacing:-.04em}
+.triad{list-style:none;padding:0;margin:30px 0 0;display:grid;gap:12px}
+.triad li{display:flex;align-items:center;gap:14px;font-size:clamp(18px,1.7vw,22px);font-weight:500;letter-spacing:-.01em}
+.triad i{flex:none;width:42px;height:42px;border-radius:13px;padding:10px}
+.lead{margin-top:26px;font-size:18px;max-width:32em;color:#dcd8ff}
 .cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:32px}
-.hero .btn{padding:0 24px}
-.stage{background:var(--violet);border-radius:36px;padding:clamp(16px,2.4vw,32px);display:flex;flex-direction:column;gap:18px;color:#fff;overflow:hidden}
-.stage .map{width:100%;height:auto;flex:1}
-.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-.facts span{background:rgba(255,255,255,.1);border-radius:20px;padding:14px 16px;font-size:14px;color:#dcd8ff}
-.facts b{display:block;font-size:clamp(16px,1.5vw,20px);font-weight:600;color:#fff;letter-spacing:-.01em;line-height:1.2;margin-bottom:2px}
-.flow{stroke-dashoffset:0}
-@media(prefers-reduced-motion:no-preference){.flow{animation:flow 2s linear infinite}}
-@keyframes flow{to{stroke-dashoffset:-36}}
+.hero .btn{padding:0 22px;font-size:16px}
+.scene{position:relative;height:clamp(420px,40vw,540px)}
+.card{position:absolute;border-radius:24px;box-shadow:0 30px 60px -24px rgba(12,6,90,.6);overflow:hidden}
+.c-game{left:0;top:5%;width:72%;background:#fff;transform:rotate(-3deg)}
+.bar{display:flex;align-items:center;gap:6px;padding:10px 14px;background:#f5f5f7;font-size:13px;color:#76767d}
+.bar i{width:10px;height:10px;border-radius:50%;background:#dcdce4}
+.bar span{margin-left:8px}
+.c-game svg{width:100%;height:auto}
+.c-chat{right:0;top:44%;width:60%;background:var(--dark);color:#fff;padding:18px;transform:rotate(3deg);display:grid;gap:10px}
+.c-chat .hd{display:flex;align-items:center;gap:10px;font-weight:600;font-size:15px}
+.c-chat .hd i{width:30px;height:30px;border-radius:10px;background:var(--lime);color:var(--dark);padding:6px}
+.msg{border-radius:16px;padding:10px 14px;font-size:14px;line-height:1.4;max-width:90%}
+.me{background:var(--violet);justify-self:end;border-bottom-right-radius:4px}
+.ai-m{background:#2e2e33;border-bottom-left-radius:4px}
+.typing{display:flex;gap:5px;padding:2px 4px}
+.typing b{width:7px;height:7px;border-radius:50%;background:#8a8a92}
+@media(prefers-reduced-motion:no-preference){.typing b{animation:blink 1.2s infinite}.typing b:nth-child(2){animation-delay:.2s}.typing b:nth-child(3){animation-delay:.4s}}
+@keyframes blink{50%{opacity:.25}}
+.c-bot{left:3%;bottom:0;width:34%;background:var(--lime);color:var(--dark);padding:16px 16px 14px;transform:rotate(-4deg)}
+.c-bot svg{width:100%;height:auto}
+.c-bot span{display:block;font-weight:600;font-size:14px;margin-top:4px}
+.c-code{right:3%;top:0;background:#fff;color:var(--dark);padding:12px 16px;border-radius:16px;font:500 14px ui-monospace,SFMono-Regular,Menlo,monospace;transform:rotate(4deg);white-space:nowrap}
+.c-code b{color:var(--violet);font-weight:600}
+.facts{display:flex;flex-wrap:wrap;gap:16px 0;margin-top:clamp(20px,2.5vw,32px);padding-inline:8px}
+.facts span{display:flex;align-items:baseline;gap:10px;padding-right:32px;margin-right:32px;border-right:1px solid var(--line);color:var(--soft);font-size:15px}
+.facts span:last-child{border:0;margin:0;padding:0}
+.facts b{font-size:clamp(22px,2.2vw,30px);font-weight:700;color:var(--ink);letter-spacing:-.02em;white-space:nowrap}
 
 /* маніфест */
 .manifest .box{background:var(--lime);color:var(--dark);border-radius:36px;padding:clamp(32px,5vw,72px);display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:center}
@@ -110,17 +127,24 @@ a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible,su
 
 /* програма */
 .prog{background:var(--grey)}
-.tabs{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 14px;scroll-snap-type:x mandatory;scrollbar-width:thin}
-.tab{flex:none;scroll-snap-align:start;display:flex;align-items:center;gap:10px;min-height:56px;padding:6px 18px 6px 6px;border-radius:999px;border:0;background:var(--card);color:var(--ink);font:500 16px "Fixel Display",sans-serif;cursor:pointer;transition:background .15s}
-.tab .ti{width:44px;height:44px;border-radius:50%;padding:11px;background:var(--grey);color:var(--ink)}
-.tab:hover{background:color-mix(in srgb,var(--violet) 8%,var(--card))}
-.tab[aria-selected=true]{background:var(--violet);color:#fff}
-.tab[aria-selected=true] .ti{background:var(--lime);color:var(--dark)}
+.route{background:var(--violet);border-radius:32px;padding:18px 18px 14px;color:#fff;margin-bottom:16px}
+.route-in{overflow-x:auto;scrollbar-width:thin}
+#map{min-width:860px;width:100%;height:auto}
+.hint{font-size:14px;color:#d4d0ff;padding:4px 10px 0}
+.node{cursor:pointer;outline:none}
+.node .ring{fill:#fff;transition:fill .15s}
+.node:hover .ring{fill:#e6e2ff}
+.node.on .ring{fill:var(--lime)}
+.node:focus-visible .ring{stroke:var(--lime);stroke-width:6}
+.node.on:focus-visible .ring{stroke:#fff}
+.flow{stroke-dashoffset:0}
+@media(prefers-reduced-motion:no-preference){.flow{animation:flow 2s linear infinite}}
+@keyframes flow{to{stroke-dashoffset:-36}}
 .grade{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.3fr);gap:16px;margin-top:12px;align-items:start}
-.ginfo{background:var(--violet);color:#fff;border-radius:32px;padding:30px;display:flex;flex-direction:column;gap:16px;position:sticky;top:100px}
+.ginfo{background:var(--dark);color:#fff;border-radius:32px;padding:30px;display:flex;flex-direction:column;gap:16px;position:sticky;top:100px}
 .ginfo .gi{width:80px;height:80px;border-radius:24px;background:var(--lime);padding:18px;color:var(--dark)}
 .ginfo .big{font-size:clamp(40px,4.4vw,56px);font-weight:700;line-height:1;letter-spacing:-.03em}
-.ginfo h3{font-size:20px;font-weight:500;line-height:1.3;color:#e3e0ff}
+.ginfo h3{font-size:20px;font-weight:500;line-height:1.3;color:#cfcfd6}
 .legend{display:flex;flex-wrap:wrap;gap:8px}
 .legend span{font-size:14px;font-weight:500;background:rgba(255,255,255,.14);border-radius:999px;padding:5px 12px}
 .legend i{width:10px;height:10px;border-radius:50%}
@@ -244,8 +268,8 @@ footer a:hover{color:var(--lime)}
 .note{grid-column:1/-1;border-top:1px solid #333336;padding-top:18px;font-size:13px;color:#8a8a92}
 
 @media(max-width:1000px){.pcards{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:900px){.nav{display:none}.hero .wrap,.manifest .box,.trial .box,.faq .wrap,.grade,.people .grid,.cmp{grid-template-columns:minmax(0,1fr)}.pillars,.prices,.revs,.track{grid-template-columns:minmax(0,1fr)}.ways{grid-template-columns:minmax(0,1fr)}footer .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}.ginfo,.faq h2{position:static}.pil{min-height:0}.pil h3{margin-top:24px}}
-@media(max-width:600px){.pcards,.two{grid-template-columns:minmax(0,1fr)}footer .wrap{grid-template-columns:minmax(0,1fr)}.top .btn{display:none}.cta .btn{flex:1 1 100%}.facts span{padding:12px;font-size:12px}.cmp li{grid-template-columns:minmax(0,1fr);gap:2px}.stage{border-radius:28px}.track .n{margin-bottom:8px}}
+@media(max-width:900px){.nav{display:none}.panel,.manifest .box,.trial .box,.faq .wrap,.grade,.people .grid,.cmp{grid-template-columns:minmax(0,1fr)}.pillars,.prices,.revs,.track{grid-template-columns:minmax(0,1fr)}.ways{grid-template-columns:minmax(0,1fr)}footer .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}.ginfo,.faq h2{position:static}.pil{min-height:0}.pil h3{margin-top:24px}}
+@media(max-width:600px){.pcards,.two{grid-template-columns:minmax(0,1fr)}footer .wrap{grid-template-columns:minmax(0,1fr)}.top .btn{display:none}.cta .btn{flex:1 1 100%}.facts{display:grid;gap:12px}.facts span{border:0;margin:0;padding:0}.scene{height:400px}.c-game{width:88%}.c-chat{width:78%;top:46%}.c-bot{display:none}.scene{height:340px}.c-code{font-size:12px;top:-2%}.cmp li{grid-template-columns:minmax(0,1fr);gap:2px}.panel{border-radius:28px}.track .n{margin-bottom:8px}}
 </style>
 </head>
 <body>
@@ -285,26 +309,42 @@ footer a:hover{color:var(--lime)}
 
 <section class="hero band" id="top">
   <div class="wrap">
-    <div class="txt">
-      <h1>Мала Комп'ютерна Академія</h1>
-      <ul class="triad">
-        <li><i style="background:var(--violet);color:#fff"><svg class="ico"><use href="#i-ai"/></svg></i>ШІ — щоб випереджати.</li>
-        <li><i style="background:var(--lime);color:var(--dark)"><svg class="ico"><use href="#i-cr"/></svg></i>Творчість — щоб вигадувати.</li>
-        <li><i style="background:var(--dark);color:var(--lime)"><svg class="ico"><use href="#i-en"/></svg></i>Інженерія — щоб втілювати.</li>
-      </ul>
-      <p class="lead">Навчаємо дітей 1–8 класу створювати власні ігри, роботів, сайти, мультфільми й командні технологічні проєкти за допомогою штучного інтелекту.</p>
-      <div class="cta">
-        <a class="btn" href="#trial">Записатися на пробний урок</a>
-        <a class="btn dark" href="#program">Подивитися програму</a>
+    <div class="panel">
+      <div class="txt">
+        <h1>Мала Комп'ютерна Академія</h1>
+        <ul class="triad">
+          <li><i style="background:var(--lime);color:var(--dark)"><svg class="ico"><use href="#i-ai"/></svg></i>ШІ — щоб випереджати.</li>
+          <li><i style="background:#fff;color:var(--violet)"><svg class="ico"><use href="#i-cr"/></svg></i>Творчість — щоб вигадувати.</li>
+          <li><i style="background:var(--dark);color:var(--lime)"><svg class="ico"><use href="#i-en"/></svg></i>Інженерія — щоб втілювати.</li>
+        </ul>
+        <p class="lead">Навчаємо дітей 1–8 класу створювати власні ігри, роботів, сайти, мультфільми й командні технологічні проєкти за допомогою штучного інтелекту.</p>
+        <div class="cta">
+          <a class="btn lime" href="#trial">Записатися на пробний урок</a>
+          <a class="btn white" href="#program">Подивитися програму</a>
+        </div>
+      </div>
+      <div class="scene" aria-hidden="true">
+        <div class="card c-game">
+          <div class="bar"><i></i><i></i><i></i><span>Моя перша гра</span></div>
+          <svg viewBox="0 0 320 190"><rect width="320" height="190" fill="#eef0ff"/><ellipse cx="70" cy="40" rx="30" ry="11" fill="#fff"/><ellipse cx="236" cy="30" rx="24" ry="9" fill="#fff"/><rect x="0" y="160" width="320" height="30" fill="#4b39ed"/><rect x="36" y="112" width="74" height="14" rx="5" fill="#4b39ed"/><rect x="172" y="84" width="82" height="14" rx="5" fill="#4b39ed"/><circle cx="73" cy="94" r="7" fill="#bfee13" stroke="#1d1d1f" stroke-width="2"/><circle cx="198" cy="64" r="7" fill="#bfee13" stroke="#1d1d1f" stroke-width="2"/><circle cx="226" cy="64" r="7" fill="#bfee13" stroke="#1d1d1f" stroke-width="2"/><rect x="122" y="126" width="34" height="34" rx="9" fill="#ee3f13"/><circle cx="133" cy="140" r="5" fill="#fff"/><circle cx="147" cy="140" r="5" fill="#fff"/><circle cx="134" cy="141" r="2.4" fill="#1d1d1f"/><circle cx="148" cy="141" r="2.4" fill="#1d1d1f"/><rect x="286" y="104" width="4" height="56" fill="#1d1d1f"/><path d="M290 106h24l-7 9 7 9h-24z" fill="#bfee13"/><text x="14" y="24" font-family="Fixel Display,sans-serif" font-weight="700" font-size="15" fill="#1d1d1f">★ 120</text></svg>
+        </div>
+        <div class="card c-code"><b>print</b>("Привіт, світ!")</div>
+        <div class="card c-chat">
+          <div class="hd"><i><svg class="ico"><use href="#i-ai"/></svg></i>ШІ-помічник</div>
+          <div class="msg me">Придумай назву для моєї гри</div>
+          <div class="msg ai-m">Як щодо «Острів роботів»?</div>
+          <div class="typing"><b></b><b></b><b></b></div>
+        </div>
+        <div class="card c-bot">
+          <svg viewBox="0 0 160 120"><rect x="76" y="2" width="8" height="18" rx="3" fill="#1d1d1f"/><circle cx="80" cy="6" r="7" fill="#4b39ed"/><rect x="40" y="18" width="80" height="50" rx="16" fill="#1d1d1f"/><circle cx="64" cy="43" r="9" fill="#bfee13"/><circle cx="96" cy="43" r="9" fill="#bfee13"/><rect x="30" y="72" width="100" height="30" rx="10" fill="#4b39ed"/><circle cx="50" cy="106" r="12" fill="#1d1d1f"/><circle cx="110" cy="106" r="12" fill="#1d1d1f"/><circle cx="50" cy="106" r="4" fill="#bfee13"/><circle cx="110" cy="106" r="4" fill="#bfee13"/><path d="M136 40c6 4 6 14 0 18M146 34c10 7 10 23 0 30" stroke="#1d1d1f" stroke-width="4" fill="none" stroke-linecap="round"/></svg>
+          <span>Робот з датчиками</span>
+        </div>
       </div>
     </div>
-    <div class="stage">
-      <svg class="map" id="map" viewBox="0 0 600 540" role="img" aria-label="Мапа навчання: вісім грейдів від Scratch до командного проєкту"></svg>
-      <div class="facts">
-        <span><b>з 1999</b>навчаємо в ITSTEP</span>
-        <span><b>4.9 ★</b>600 відгуків у Google</span>
-        <span><b>Офлайн / онлайн</b>4 корпуси в Києві</span>
-      </div>
+    <div class="facts">
+      <span><b>з 1999</b>навчаємо в ITSTEP</span>
+      <span><b>4.9 ★</b>600 відгуків у Google</span>
+      <span><b>Офлайн / онлайн</b>4 корпуси в Києві</span>
     </div>
   </div>
 </section>
@@ -333,9 +373,12 @@ footer a:hover{color:var(--lime)}
 <section class="band prog" id="program">
   <div class="wrap">
     <div class="intro"><h2>Програма навчання</h2><p>Грейд відповідає класу дитини в школі.</p></div>
-    <div class="tabs" role="tablist" id="tabs" aria-label="Грейди"></div>
+    <div class="route">
+      <div class="route-in"><svg id="map" viewBox="0 0 1200 270" role="group" aria-label="Мапа навчання: оберіть грейд"></svg></div>
+      <p class="hint">Натисніть на грейд, щоб побачити його предмети.</p>
+    </div>
     <div class="grade">
-      <div class="ginfo" id="ginfo" role="tabpanel"></div>
+      <div class="ginfo" id="ginfo" aria-live="polite"></div>
       <div class="subs" id="subs"></div>
     </div>
   </div>
@@ -498,19 +541,21 @@ document.getElementById('cmp').innerHTML=`<div class="col was"><h3><span style="
 const PD=[['ai','i-ai','Штучний інтелект','Генерують музику, відео й ілюстрації, пишуть промпти, а в старших грейдах створюють власного ШІ-помічника.'],['cr','i-cr','Творчість','Ігри від Scratch до Unreal Engine, сайти, дизайн, анімація і повний цикл відеопродакшену.'],['en','i-en','Інженерія','Роботи LEGO, гаджети на MicroBit і Arduino, 3D-друк, Python і основи кібербезпеки.']];
 document.getElementById('pillars').innerHTML=PD.map(p=>`<article class="pil p-${p[0]}"><div class="art">${use(p[1])}</div><h3>${p[2]}</h3><p>${p[3]}</p></article>`).join('');
 
-/* програма */
-const tabs=document.getElementById('tabs');
-tabs.innerHTML=G.map((g,i)=>`<button class="tab" role="tab" id="t${i+1}" aria-controls="ginfo" aria-selected="${i===0}" tabindex="${i===0?0:-1}" data-i="${i}"><span class="ti">${use('g'+(i+1))}</span>${i+1} грейд</button>`).join('');
-const dot=k=>`<i style="background:${P[k].c}${k==='cr'?';box-shadow:inset 0 0 0 1px rgba(0,0,0,.15)':''}"></i>`;
+/* програма і мапа рівнів */
+const map=document.getElementById('map');
+const lab=['Scratch','Reels','VR Lab','Python','Roblox','Unreal','Стартап','Команда'];
+const X=i=>80+i*148,Y=i=>i%2?92:176;
+let d=`M${X(0)} ${Y(0)}`;for(let i=1;i<8;i++)d+=` C${X(i-1)+74} ${Y(i-1)} ${X(i)-74} ${Y(i)} ${X(i)} ${Y(i)}`;
+map.innerHTML=`<path d="${d}" fill="none" stroke="rgba(255,255,255,.16)" stroke-width="28" stroke-linecap="round"/><path class="flow" d="${d}" fill="none" stroke="#bfee13" stroke-width="3" stroke-dasharray="10 8" stroke-linecap="round"/>`+G.map((g,i)=>{const x=X(i),y=Y(i),ly=i%2?y-56:y+68;return `<g class="node" data-i="${i}" tabindex="0" role="button" aria-label="${i+1} грейд: ${esc(g[0])}"><circle class="ring" cx="${x}" cy="${y}" r="40"/><svg x="${x-19}" y="${y-19}" width="38" height="38" style="color:#1d1d1f"><use href="#g${i+1}"/></svg><circle cx="${x+29}" cy="${y-29}" r="14" fill="#1d1d1f"/><text x="${x+29}" y="${y-24}" text-anchor="middle" font-family="Fixel Display,sans-serif" font-weight="600" font-size="15" fill="#bfee13">${i+1}</text></g><text x="${x}" y="${ly}" text-anchor="middle" font-family="Fixel Display,sans-serif" font-weight="500" font-size="19" fill="#fff">${lab[i]}</text>`}).join('');
+const nodes=[...map.querySelectorAll('.node')];
 function show(i){
-  for(const t of tabs.children){const on=t.dataset.i==i;t.setAttribute('aria-selected',on);t.tabIndex=on?0:-1}
+  nodes.forEach((n,k)=>{n.classList.toggle('on',k===i);n.setAttribute('aria-pressed',k===i)});
   const g=G[i];
-  const gi=document.getElementById('ginfo');gi.setAttribute('aria-labelledby','t'+(i+1));
-  gi.innerHTML=`<div class="gi">${use('g'+(i+1))}</div><span class="big">${i+1} грейд</span><h3>${esc(g[0])}</h3><a class="btn white" href="https://kyiv.itstep.org/small-computer-academy">Детальна програма</a>`;
+  document.getElementById('ginfo').innerHTML=`<div class="gi">${use('g'+(i+1))}</div><span class="big">${i+1} грейд</span><h3>${esc(g[0])}</h3><a class="btn white" href="https://kyiv.itstep.org/small-computer-academy">Детальна програма</a>`;
   document.getElementById('subs').innerHTML=g[1].map(s=>`<article class="sub"><h3>${esc(s[0])}</h3><p>${esc(s[2])}</p></article>`).join('');
 }
-tabs.addEventListener('click',e=>{const b=e.target.closest('.tab');if(b)show(+b.dataset.i)});
-tabs.addEventListener('keydown',e=>{const cur=[...tabs.children].findIndex(t=>t.getAttribute('aria-selected')==='true');let n=cur;if(e.key==='ArrowRight')n=Math.min(7,cur+1);if(e.key==='ArrowLeft')n=Math.max(0,cur-1);if(n!==cur){e.preventDefault();show(n);tabs.children[n].focus();tabs.children[n].scrollIntoView({block:'nearest',inline:'nearest'})}});
+map.addEventListener('click',e=>{const n=e.target.closest('.node');if(n)show(+n.dataset.i)});
+map.addEventListener('keydown',e=>{const n=e.target.closest('.node');if(!n)return;const i=+n.dataset.i;if(e.key==='Enter'||e.key===' '){e.preventDefault();show(i)}else if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();const k=Math.max(0,Math.min(7,i+(e.key==='ArrowRight'?1:-1)));show(k);nodes[k].focus()}});
 show(0);
 
 /* ціни */
@@ -535,13 +580,6 @@ document.getElementById('form').addEventListener('submit',e=>{
   ok.style.background='';ok.textContent='Дякуємо! Це прототип, тому заявка нікуди не надсилається. На робочому сайті тут буде підключення до CRM.';ok.classList.add('on');
 });
 
-/* мапа рівнів */
-const pts=[[90,450],[270,458],[458,420],[478,292],[292,272],[116,210],[208,92],[446,72]];
-const lab=['Scratch','Reels','VR Lab','Python','Roblox','Unreal','Стартап','Команда'];
-const above=[false,false,false,false,false,false,true,true];
-const d='M'+pts.map(p=>p.join(' ')).join(' L');
-const st=pts.map((p,i)=>{const [x,y]=p,last=i===7,ly=above[i]?y-54:y+64;return `<g transform="translate(${x} ${y})"><circle r="38" fill="${last?'var(--lime)':'#fff'}"/><svg x="-18" y="-18" width="36" height="36" style="color:#1d1d1f"><use href="#g${i+1}"/></svg><circle cx="28" cy="-28" r="13" fill="${last?'#1d1d1f':'var(--lime)'}"/><text x="28" y="-23" text-anchor="middle" font-family="Fixel Display,sans-serif" font-weight="600" font-size="14" fill="${last?'#bfee13':'#1d1d1f'}">${i+1}</text></g><text x="${x}" y="${ly}" text-anchor="middle" font-family="Fixel Display,sans-serif" font-weight="500" font-size="18" fill="#fff">${lab[i]}</text>`}).join('');
-document.getElementById('map').innerHTML=`<path d="${d}" fill="none" stroke="rgba(255,255,255,.14)" stroke-width="30" stroke-linejoin="round" stroke-linecap="round"/><path class="flow" d="${d}" fill="none" stroke="#bfee13" stroke-width="3" stroke-dasharray="10 8" stroke-linejoin="round" stroke-linecap="round"/>${st}`;
 }
 </script>
 </body>
