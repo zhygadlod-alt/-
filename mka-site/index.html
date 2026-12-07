@@ -87,12 +87,9 @@ a{color:inherit}
 .promise{background:var(--blue);color:#fff}
 .promise .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center}
 .promise p{font-size:18px;opacity:.92;margin-top:16px}
-.trophy{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:6px}
-.trophy span{aspect-ratio:1;border-radius:8px}
-.trophy-cap{margin-top:12px;font-weight:600;opacity:.85;font-size:14px}
 .author{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;margin-top:32px}
 .card{background:var(--panel);border-radius:24px;padding:28px;display:flex;flex-direction:column;gap:12px}
-.card .k{font:700 clamp(30px,4vw,40px)/1 Unbounded,sans-serif;color:var(--blue2)}
+.card .k{font:700 clamp(22px,2.6vw,30px)/1.1 Unbounded,sans-serif;color:var(--blue2)}
 .ways{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:20px}
 .way{border:1px solid var(--line);border-radius:20px;padding:18px}
 .way h3{font-size:16px;margin-bottom:6px}
@@ -112,6 +109,7 @@ a{color:inherit}
 .trial{background:var(--sun);color:#14163a}
 .trial .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:start}
 .steps{list-style:none;padding:0;margin:24px 0 0;display:grid;gap:14px}
+.promise .steps{margin:0}
 .steps li{display:grid;grid-template-columns:44px 1fr;gap:12px;align-items:start;font-size:17px}
 .steps b{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:#14163a;color:var(--sun);font-family:Unbounded,sans-serif}
 form{background:#fff;color:#14163a;border-radius:26px;padding:26px;display:grid;gap:14px}
@@ -145,7 +143,7 @@ footer h3{font-size:15px;margin-bottom:8px}
 footer p{font-size:14px;opacity:.85}
 .note{grid-column:1/-1;border-top:1px solid #2f3366;padding-top:16px;font-size:13px;opacity:.7}
 @media(max-width:900px){.nav{display:none}.hero .wrap,.manifest .wrap,.promise .wrap,.trial .wrap,.faq,.grade{grid-template-columns:minmax(0,1fr)}.pillars,.prices,.revs{grid-template-columns:minmax(0,1fr)}.ways{grid-template-columns:repeat(2,minmax(0,1fr))}footer .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:600px){.author,.two{grid-template-columns:minmax(0,1fr)}.row{grid-template-columns:minmax(0,1fr)}.ways{grid-template-columns:minmax(0,1fr)}footer .wrap{grid-template-columns:minmax(0,1fr)}.top .btn{display:none}.trophy{grid-template-columns:repeat(9,minmax(0,1fr));gap:4px}}
+@media(max-width:600px){.author,.two{grid-template-columns:minmax(0,1fr)}.row{grid-template-columns:minmax(0,1fr)}.ways{grid-template-columns:minmax(0,1fr)}footer .wrap{grid-template-columns:minmax(0,1fr)}.top .btn{display:none}}
 @media(prefers-reduced-motion:no-preference){.bot{animation:bob 3s ease-in-out infinite}}
 @keyframes bob{50%{transform:translateY(-8px)}}
 </style>
@@ -167,7 +165,7 @@ footer p{font-size:14px;opacity:.85}
     <div>
       <h1>Мала Комп'ютерна Академія</h1>
       <p class="triad"><span>ШІ — щоб випереджати.</span><span>Творчість — щоб вигадувати.</span><span>Інженерія — щоб втілювати.</span></p>
-      <p class="lead">IT-академія ITSTEP для дітей 1–8 класу. На кожному предметі дитина створює власний проєкт: гру, робота, сайт чи мультфільм.</p>
+      <p class="lead">Навчаємо дітей 1–8 класу створювати власні ігри, роботів, сайти й мультфільми за допомогою штучного інтелекту.</p>
       <div class="cta">
         <a class="btn" href="#trial">Записатися на пробний урок</a>
         <a class="btn ghost" href="#program">Подивитися програму</a>
@@ -185,7 +183,7 @@ footer p{font-size:14px;opacity:.85}
 <section class="manifest band">
   <div class="wrap">
     <h2>Навички майбутнього з&nbsp;першого класу</h2>
-    <p>ШІ вже генерує музику, відео й код. Дитині важливо вміти поставити йому задачу, перевірити результат і довести ідею до готового продукту. У Малій Комп'ютерній Академії цьому вчаться на практиці: щотижня новий проєкт, від мультфільму в 1 грейді до командного застосунку у 8-му.</p>
+    <p>ШІ вже генерує музику, відео й код. Дитині важливо вміти поставити йому задачу, перевірити результат і довести ідею до готового продукту. У Малій Комп'ютерній Академії цього вчаться з першого класу, крок за кроком ускладнюючи задачі.</p>
   </div>
 </section>
 
@@ -198,15 +196,15 @@ footer p{font-size:14px;opacity:.85}
 
 <section class="band" style="padding-top:0">
   <div class="wrap">
-    <h2>Три напрями в кожному грейді</h2>
-    <p class="lead" style="color:var(--soft);opacity:1">Кожен рік дитина вивчає всі три напрями: так ми бачимо, до чого в неї хист, ще до вибору професії.</p>
+    <h2>Три напрями навчання</h2>
+    <p class="lead" style="color:var(--soft);opacity:1">Щороку дитина пробує всі три і з часом розуміє, що їй до душі.</p>
     <div class="pillars" id="pillars"></div>
   </div>
 </section>
 
 <section class="band" id="program" style="background:var(--panel)">
   <div class="wrap">
-    <h2>Програма: 8 грейдів, 45 предметів</h2>
+    <h2>Програма навчання</h2>
     <div class="tabs" role="tablist" id="tabs" aria-label="Грейди"></div>
     <div class="grade">
       <div class="ginfo" id="ginfo"></div>
@@ -218,13 +216,16 @@ footer p{font-size:14px;opacity:.85}
 <section class="promise band">
   <div class="wrap">
     <div>
-      <h2>Наша обіцянка: 45 проєктів за 8 років</h2>
-      <p>Кожен предмет закінчується підготовкою і захистом особистого або командного проєкту. За вісім років це 45 робіт, які дитина може показати батькам, друзям і приймальній комісії. Наприкінці навчання видаємо диплом міжнародного зразка від Малої Комп'ютерної Академії.</p>
-      <div class="cta"><a class="btn" href="#trial">Побачити перший проєкт на пробному уроці</a></div>
+      <h2>Наша обіцянка: кожен предмет завершується проєктом</h2>
+      <p>Дитина готує і захищає особистий або командний проєкт, який може показати батькам, друзям і приймальній комісії. Наприкінці навчання видаємо диплом міжнародного зразка від Малої Комп'ютерної Академії.</p>
+      <div class="cta"><a class="btn" href="#trial">Записатися на пробний урок</a></div>
     </div>
     <div>
-      <div class="trophy" id="trophy" aria-hidden="true"></div>
-      <p class="trophy-cap">Кожна клітинка відповідає одному предмету і одному захищеному проєкту, колір позначає напрям.</p>
+      <ol class="steps">
+        <li><b>1</b><span><strong>Ідея.</strong> Дитина вирішує, що саме створить: гру, робота, сайт чи мультфільм.</span></li>
+        <li><b>2</b><span><strong>Створення.</strong> Разом із викладачем крок за кроком доводить ідею до робочої версії.</span></li>
+        <li><b>3</b><span><strong>Захист.</strong> Презентує проєкт групі та відповідає на запитання.</span></li>
+      </ol>
     </div>
   </div>
 </section>
@@ -241,13 +242,12 @@ footer p{font-size:14px;opacity:.85}
       <div class="card">
         <span class="k">Викладачі-практики</span>
         <p>Вони щодня працюють із технологіями: створюють ігри, роботів, дизайн, працюють зі штучним інтелектом і діляться цим із дітьми. Пояснюють просто, люблять несподівані запитання і допомагають довести проєкт до захисту.</p>
-        <p><b>Без нудних лекцій.</b> Тільки практика, командна робота і креатив.</p>
       </div>
     </div>
     <div class="ways">
       <div class="way"><h3>Гнучкий графік</h3><p>Будні або вихідні, офлайн або онлайн.</p></div>
-      <div class="way"><h3>Свій темп</h3><p>Завдання й темп підлаштовують і викладач, і учень.</p></div>
-      <div class="way"><h3>MyStat</h3><p>Записи уроків, домашки й матеріали онлайн. Батьки бачать успіхи дитини.</p></div>
+      <div class="way"><h3>Сучасні класи</h3><p>Нове обладнання і комфортні умови в кожному корпусі.</p></div>
+      <div class="way"><h3>Батьки в курсі</h3><p>Онлайн-сервіси академії показують успіхи дитини.</p></div>
       <div class="way"><h3>Команда</h3><p>Проєкти в командах вчать планувати, домовлятися і доводити до кінця.</p></div>
     </div>
   </div>
@@ -264,7 +264,7 @@ footer p{font-size:14px;opacity:.85}
 <section class="trial band" id="trial">
   <div class="wrap">
     <div>
-      <h2>Пробний урок безкоштовно. Дитина йде з&nbsp;першим проєктом.</h2>
+      <h2>Пробний урок безкоштовно</h2>
       <ol class="steps">
         <li><b>1</b><span>Залишаєте заявку, менеджер дзвонить і підбирає зручний корпус і час.</span></li>
         <li><b>2</b><span>Дитина приходить на урок і разом із викладачем створює свій перший проєкт.</span></li>
@@ -313,7 +313,7 @@ footer p{font-size:14px;opacity:.85}
 
 <section class="final band">
   <div class="wrap">
-    <h2>Перший проєкт дитина зробить уже на пробному уроці.</h2>
+    <h2>Підберемо грейд, корпус і зручний час.</h2>
     <a class="btn" href="#trial">Записатися на пробний урок</a>
   </div>
 </section>
@@ -343,12 +343,11 @@ const G=[
 ];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
-const CMP=[['Технології','Дитина користується готовими іграми й застосунками','Дитина сама створює ігри, відео і застосунки'],['ШІ на уроках','ШІ забороняють або ігнорують','Вчимо працювати з ШІ свідомо і безпечно з першого грейду'],['Результат','Конспекти і оцінки','Кожен предмет закінчується захистом власного проєкту'],['Темп','Однаковий для всіх','Темп підлаштовують викладач і учень'],['Пропущене заняття','Дитина відстає','Запис, домашка і матеріали чекають у MyStat']];
+const CMP=[['Технології','Дитина користується готовими іграми й застосунками','Дитина сама створює ігри, відео і застосунки'],['ШІ на уроках','ШІ забороняють або ігнорують','Вчимо працювати з ШІ свідомо і безпечно з першого грейду'],['Подача','Лекції і конспекти','Ігрова форма і практика на кожному занятті'],['Темп','Однаковий для всіх','Темп підлаштовують викладач і учень']];
 document.getElementById('cmp').innerHTML=CMP.map(r=>`<div class="row"><div class="was"><small>${r[0]}: як зазвичай</small>${r[1]}</div><div class="now"><small>Як у МКА</small>${r[2]}</div></div>`).join('');
 
-const all=G.flatMap((g,i)=>g[1].map(s=>({n:s[0],p:s[1],d:s[2],g:i+1})));
-const PD={ai:['ШІ — щоб випереджати','Генерують музику, відео й ілюстрації, пишуть промпти, а в старших грейдах створюють власного ШІ-помічника.'],cr:['Творчість — щоб вигадувати','Ігри від Scratch до Unreal Engine, сайти, дизайн, анімація і повний цикл відеопродакшену.'],en:['Інженерія — щоб втілювати','Роботи LEGO, гаджети на MicroBit і Arduino, 3D-друк, Python і основи кібербезпеки.']};
-document.getElementById('pillars').innerHTML=Object.keys(PD).map(k=>{const l=all.filter(s=>s.p===k);return `<article class="pil ${k}"><span class="n">${l.length}<small>${l.length<5?'предмети':'предметів'} у програмі 1–8 грейду</small></span><h3>${PD[k][0]}</h3><p>${PD[k][1]}</p><ul>${l.map(s=>`<li>${esc(s.n)}</li>`).join('')}</ul></article>`}).join('');
+const PD={ai:['Штучний інтелект','Генерують музику, відео й ілюстрації, пишуть промпти, а в старших грейдах створюють власного ШІ-помічника.'],cr:['Творчість','Ігри від Scratch до Unreal Engine, сайти, дизайн, анімація і повний цикл відеопродакшену.'],en:['Інженерія','Роботи LEGO, гаджети на MicroBit і Arduino, 3D-друк, Python і основи кібербезпеки.']};
+document.getElementById('pillars').innerHTML=Object.keys(PD).map(k=>`<article class="pil ${k}"><h3>${PD[k][0]}</h3><p>${PD[k][1]}</p></article>`).join('');
 
 const tabs=document.getElementById('tabs');
 tabs.innerHTML=G.map((g,i)=>`<button class="tab" role="tab" id="t${i+1}" aria-selected="${i===0}" data-i="${i}"><b>${i+1}</b>грейд</button>`).join('');
@@ -356,18 +355,17 @@ function show(i){
   for(const t of tabs.children)t.setAttribute('aria-selected',t.dataset.i==i);
   const g=G[i];
   const cnt={ai:0,cr:0,en:0};g[1].forEach(s=>cnt[s[1]]++);
-  document.getElementById('ginfo').innerHTML=`<span class="big">${i+1} грейд</span><h3>${esc(g[0])}</h3><p>${g[1].length} предметів, кожен з підсумковим проєктом.</p><div class="legend">${Object.keys(P).filter(k=>cnt[k]).map(k=>`<span><i style="background:${P[k].c}"></i>${P[k].n}: ${cnt[k]}</span>`).join('')}</div><a class="btn ghost" href="https://kyiv.itstep.org/small-computer-academy">Детальна програма</a>`;
+  document.getElementById('ginfo').innerHTML=`<span class="big">${i+1} грейд</span><h3>${esc(g[0])}</h3><div class="legend">${Object.keys(P).filter(k=>cnt[k]).map(k=>`<span><i style="background:${P[k].c}"></i>${P[k].n}</span>`).join('')}</div><a class="btn ghost" href="https://kyiv.itstep.org/small-computer-academy">Детальна програма</a>`;
   document.getElementById('subs').innerHTML=g[1].map(s=>`<article class="sub"><span class="tag" style="background:${P[s[1]].c};color:${P[s[1]].t}">${P[s[1]].n}</span><h3>${esc(s[0])}</h3><p>${esc(s[2])}</p></article>`).join('');
 }
 tabs.addEventListener('click',e=>{const b=e.target.closest('.tab');if(b)show(+b.dataset.i)});
 tabs.addEventListener('keydown',e=>{const cur=[...tabs.children].findIndex(t=>t.getAttribute('aria-selected')==='true');let n=cur;if(e.key==='ArrowRight')n=Math.min(7,cur+1);if(e.key==='ArrowLeft')n=Math.max(0,cur-1);if(n!==cur){show(n);tabs.children[n].focus();tabs.children[n].scrollIntoView({block:'nearest',inline:'nearest'})}});
 show(0);
 
-document.getElementById('trophy').innerHTML=all.map(s=>`<span title="${esc(s.n)}" style="background:${P[s.p].c}"></span>`).join('');
 
 const PR=[['Будні','1–8 клас','16:00–19:00',3940,17180,33670,false],['Вихідні','1–2 клас','09:00–12:00, 12:30–15:30, 16:00–19:00',3500,15280,29930,false],['Вихідні','3–8 клас','09:00–12:00, 12:30–15:30, 16:00–19:00',4150,18090,35470,true]];
 const f=n=>n.toLocaleString('uk-UA').replace(/\s/g,' ');
-document.getElementById('prices').innerHTML=PR.map(p=>`<article class="price${p[6]?' hit':''}"><h3>${p[0]}, ${p[1]}</h3><div class="sum">${f(p[3])} <small>грн/міс</small></div><dl><dt>Занять</dt><dd>72 на рік</dd><dt>Графік</dt><dd>раз на тиждень</dd><dt>Час</dt><dd>${p[2]}</dd></dl><div class="disc"><div><span>За семестр, −3%</span><b>${f(p[4])} грн</b></div><div><span>За рік, −5%</span><b>${f(p[5])} грн</b></div></div><a class="btn" href="#trial">Почати з пробного уроку</a></article>`).join('');
+document.getElementById('prices').innerHTML=PR.map(p=>`<article class="price${p[6]?' hit':''}"><h3>${p[0]}, ${p[1]}</h3><div class="sum">${f(p[3])} <small>грн/міс</small></div><dl><dt>Час</dt><dd>${p[2]}</dd></dl><div class="disc"><div><span>За семестр, −3%</span><b>${f(p[4])} грн</b></div><div><span>За рік, −5%</span><b>${f(p[5])} грн</b></div></div><a class="btn" href="#trial">Почати з пробного уроку</a></article>`).join('');
 
 const RV=[['Дитина з величезним задоволенням чекає на заняття і вже у 8 років створює свої перші сайти!','Вікторія Златова'],['Вже 2 місяці восьмирічна донька відвідує Школу і я бачу наступне: їй цікаво, вона чекає на заняття, все з більшим задоволенням робить практичні завдання дома.','Марія Алексеєнко'],['Мій брат навчається в академії і для нього це найулюбленіші заняття. Навіть домашнє завдання він робить з великим задоволенням!','Viktoria Manokha'],['Були у вас у таборі, 2 зміни поспіль… Вирішили займатися у вашій академії! Сучасна школа, просторі класи, класні викладачі!','Анна Козакова'],['Син закінчує другий рік навчання в МКА «STEP». На кожний урок йде з великим задоволенням.','Людмила Костенко'],['Мій син навчається в Комп’ютерній Академії STEP вже 10 семестрів. Йому подобається програма, викладачі, а також можливість подальшого власного розвитку.','Valery Matsibora']];
 document.getElementById('revs').innerHTML=RV.map(r=>`<figure class="rev" style="margin:0"><p>«${esc(r[0])}»</p><cite>${esc(r[1])}</cite></figure>`).join('');
