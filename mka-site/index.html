@@ -559,7 +559,7 @@ const CMP=[['Ігри й застосунки','Користується гот�
 document.getElementById('cmp').innerHTML=`<div class="col was"><h3><span style="background:var(--soft)"></span>Традиційне навчання</h3><ul>${CMP.map(r=>`<li><b>${r[0]}</b><span>${r[1]}</span></li>`).join('')}</ul></div><div class="col now"><h3><span style="background:var(--lime)"></span>Навчання в МКА</h3><ul>${CMP.map(r=>`<li><b>${r[0]}</b><span>${r[2]}</span></li>`).join('')}</ul></div>`;
 
 /* напрями */
-const PD=[['ai','i-ai','Штучний інтелект','Генерують музику, відео й ілюстрації, пишуть промпти, а в старших грейдах створюють власного ШІ-помічника.'],['cr','i-cr','Творчість','Ігри від Scratch до Unreal Engine, сайти, дизайн, анімація і повний цикл відеопродакшену.'],['en','i-en','Технології','Роботи LEGO, гаджети на MicroBit і Arduino, 3D-друк, Python і основи кібербезпеки.']];
+const PD=[['ai','i-ai','Штучний інтелект','Генерують музику, відео й ілюстрації, пишуть промпти, а в старших грейдах створюють власного ШІ-помічника.'],['cr','i-cr','Творчість','Ігри від Scratch до Unreal Engine, сайти, дизайн, анімація і повний цикл відеопродакшену.'],['en','i-en','Технології','Роботи LEGO, розумні гаджети на MicroBit і Arduino, 3D-моделювання і друк, VR та AR, мобільні застосунки, Python і кібербезпека.']];
 document.getElementById('pillars').innerHTML=PD.map(p=>`<article class="pil p-${p[0]}"><div class="art">${use(p[1])}</div><h3>${p[2]}</h3><p>${p[3]}</p></article>`).join('');
 
 /* програма і мапа рівнів */
