@@ -483,7 +483,7 @@ const use=id=>`<svg class="ico" aria-hidden="true"><use href="#${id}"/></svg>`;
 
 /* порівняння */
 const CMP=[['Технології','Дитина користується готовими іграми й застосунками','Дитина сама створює ігри, відео і застосунки'],['ШІ на уроках','ШІ забороняють або ігнорують','Вчимо працювати з ШІ свідомо і безпечно в кожному грейді'],['Подача','Лекції і конспекти','Ігрова форма і практика на кожному занятті'],['Темп','Однаковий для всіх','Темп підлаштовують викладач і учень']];
-document.getElementById('cmp').innerHTML=`<div class="col was"><h3><span style="background:var(--soft)"></span>Як зазвичай</h3><ul>${CMP.map(r=>`<li><b>${r[0]}</b><span>${r[1]}</span></li>`).join('')}</ul></div><div class="col now"><h3><span style="background:var(--lime)"></span>Як у МКА</h3><ul>${CMP.map(r=>`<li><b>${r[0]}</b><span>${r[2]}</span></li>`).join('')}</ul></div>`;
+document.getElementById('cmp').innerHTML=`<div class="col was"><h3><span style="background:var(--soft)"></span>Традиційне навчання</h3><ul>${CMP.map(r=>`<li><b>${r[0]}</b><span>${r[1]}</span></li>`).join('')}</ul></div><div class="col now"><h3><span style="background:var(--lime)"></span>Навчання в МКА</h3><ul>${CMP.map(r=>`<li><b>${r[0]}</b><span>${r[2]}</span></li>`).join('')}</ul></div>`;
 
 /* напрями */
 const PD=[['ai','i-ai','Штучний інтелект','Генерують музику, відео й ілюстрації, пишуть промпти, а в старших грейдах створюють власного ШІ-помічника.'],['cr','i-cr','Творчість','Ігри від Scratch до Unreal Engine, сайти, дизайн, анімація і повний цикл відеопродакшену.'],['en','i-en','Інженерія','Роботи LEGO, гаджети на MicroBit і Arduino, 3D-друк, Python і основи кібербезпеки.']];
