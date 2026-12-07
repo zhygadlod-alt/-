@@ -374,7 +374,7 @@ function show(i){
   for(const t of tabs.children)t.setAttribute('aria-selected',t.dataset.i==i);
   const g=G[i];
   const cnt={ai:0,cr:0,en:0};g[1].forEach(s=>cnt[s[1]]++);
-  document.getElementById('ginfo').innerHTML=`<span class="big">${i+1} грейд</span><p>Для учнів ${i+1} класу</p><h3>${esc(g[0])}</h3><div class="legend">${Object.keys(P).filter(k=>cnt[k]).map(k=>`<span><i style="background:${P[k].c}"></i>${P[k].n}</span>`).join('')}</div><a class="btn ghost" href="https://kyiv.itstep.org/small-computer-academy">Детальна програма</a>`;
+  document.getElementById('ginfo').innerHTML=`<span class="big">${i+1} грейд</span><h3>${esc(g[0])}</h3><div class="legend">${Object.keys(P).filter(k=>cnt[k]).map(k=>`<span><i style="background:${P[k].c}"></i>${P[k].n}</span>`).join('')}</div><a class="btn ghost" href="https://kyiv.itstep.org/small-computer-academy">Детальна програма</a>`;
   document.getElementById('subs').innerHTML=g[1].map(s=>`<article class="sub"><span class="tag" style="background:${P[s[1]].c};color:${P[s[1]].t}">${P[s[1]].n}</span><h3>${esc(s[0])}</h3><p>${esc(s[2])}</p></article>`).join('');
 }
 tabs.addEventListener('click',e=>{const b=e.target.closest('.tab');if(b)show(+b.dataset.i)});
