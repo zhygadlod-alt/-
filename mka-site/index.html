@@ -190,7 +190,7 @@ footer p{font-size:14px;opacity:.85}
 <section class="manifest band">
   <div class="wrap">
     <h2>Навички майбутнього з&nbsp;першого класу</h2>
-    <p>ШІ вже генерує музику, відео й код. Дитині важливо вміти поставити йому задачу, перевірити результат і довести ідею до готового продукту. У Малій Комп'ютерній Академії цього вчаться з першого класу, крок за кроком ускладнюючи задачі.</p>
+    <p>ШІ вже генерує музику, відео й код. Дитині важливо вміти поставити йому задачу, перевірити результат і довести ідею до готового продукту. У Малій Комп'ютерній Академії цього вчаться з 1 по 8 клас, і кожен грейд дає задачі під вік дитини.</p>
   </div>
 </section>
 
@@ -212,6 +212,7 @@ footer p{font-size:14px;opacity:.85}
 <section class="band" id="program" style="background:var(--panel)">
   <div class="wrap">
     <h2>Програма навчання</h2>
+    <p class="lead" style="color:var(--soft);opacity:1">Грейд відповідає класу дитини в школі: учень 3 класу навчається в 3 грейді.</p>
     <div class="tabs" role="tablist" id="tabs" aria-label="Грейди"></div>
     <div class="grade">
       <div class="ginfo" id="ginfo"></div>
@@ -286,7 +287,7 @@ footer p{font-size:14px;opacity:.85}
       <ol class="steps">
         <li><b>1</b><span>Залишаєте заявку, менеджер дзвонить і підбирає зручний корпус і час.</span></li>
         <li><b>2</b><span>Дитина приходить на урок і разом із викладачем створює свій перший проєкт.</span></li>
-        <li><b>3</b><span>Після уроку розповідаємо, який грейд і формат їй підходять.</span></li>
+        <li><b>3</b><span>Після уроку розповідаємо про програму її грейду і допомагаємо обрати формат і розклад.</span></li>
       </ol>
     </div>
     <form id="form" novalidate>
@@ -331,7 +332,7 @@ footer p{font-size:14px;opacity:.85}
 
 <section class="final band">
   <div class="wrap">
-    <h2>Підберемо грейд, корпус і зручний час.</h2>
+    <h2>Підберемо корпус, формат і зручний час.</h2>
     <a class="btn" href="#trial">Записатися на пробний урок</a>
   </div>
 </section>
@@ -361,7 +362,7 @@ const G=[
 ];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
-const CMP=[['Технології','Дитина користується готовими іграми й застосунками','Дитина сама створює ігри, відео і застосунки'],['ШІ на уроках','ШІ забороняють або ігнорують','Вчимо працювати з ШІ свідомо і безпечно з першого грейду'],['Подача','Лекції і конспекти','Ігрова форма і практика на кожному занятті'],['Темп','Однаковий для всіх','Темп підлаштовують викладач і учень']];
+const CMP=[['Технології','Дитина користується готовими іграми й застосунками','Дитина сама створює ігри, відео і застосунки'],['ШІ на уроках','ШІ забороняють або ігнорують','Вчимо працювати з ШІ свідомо і безпечно в кожному грейді'],['Подача','Лекції і конспекти','Ігрова форма і практика на кожному занятті'],['Темп','Однаковий для всіх','Темп підлаштовують викладач і учень']];
 document.getElementById('cmp').innerHTML=CMP.map(r=>`<div class="row"><div class="was"><small>${r[0]}: як зазвичай</small>${r[1]}</div><div class="now"><small>Як у МКА</small>${r[2]}</div></div>`).join('');
 
 const PD={ai:['Штучний інтелект','Генерують музику, відео й ілюстрації, пишуть промпти, а в старших грейдах створюють власного ШІ-помічника.'],cr:['Творчість','Ігри від Scratch до Unreal Engine, сайти, дизайн, анімація і повний цикл відеопродакшену.'],en:['Інженерія','Роботи LEGO, гаджети на MicroBit і Arduino, 3D-друк, Python і основи кібербезпеки.']};
@@ -373,7 +374,7 @@ function show(i){
   for(const t of tabs.children)t.setAttribute('aria-selected',t.dataset.i==i);
   const g=G[i];
   const cnt={ai:0,cr:0,en:0};g[1].forEach(s=>cnt[s[1]]++);
-  document.getElementById('ginfo').innerHTML=`<span class="big">${i+1} грейд</span><h3>${esc(g[0])}</h3><div class="legend">${Object.keys(P).filter(k=>cnt[k]).map(k=>`<span><i style="background:${P[k].c}"></i>${P[k].n}</span>`).join('')}</div><a class="btn ghost" href="https://kyiv.itstep.org/small-computer-academy">Детальна програма</a>`;
+  document.getElementById('ginfo').innerHTML=`<span class="big">${i+1} грейд</span><p>Для учнів ${i+1} класу</p><h3>${esc(g[0])}</h3><div class="legend">${Object.keys(P).filter(k=>cnt[k]).map(k=>`<span><i style="background:${P[k].c}"></i>${P[k].n}</span>`).join('')}</div><a class="btn ghost" href="https://kyiv.itstep.org/small-computer-academy">Детальна програма</a>`;
   document.getElementById('subs').innerHTML=g[1].map(s=>`<article class="sub"><span class="tag" style="background:${P[s[1]].c};color:${P[s[1]].t}">${P[s[1]].n}</span><h3>${esc(s[0])}</h3><p>${esc(s[2])}</p></article>`).join('');
 }
 tabs.addEventListener('click',e=>{const b=e.target.closest('.tab');if(b)show(+b.dataset.i)});
