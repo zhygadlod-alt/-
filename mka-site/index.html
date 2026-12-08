@@ -366,7 +366,25 @@ footer a:hover{color:var(--lime)}
 @media(max-width:600px){.ms-list{grid-template-columns:minmax(0,1fr)}.ms-art{border-radius:24px}.dip-box{border-radius:28px}}
 
 @media(max-width:900px){.pcards{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:900px){.facts{grid-template-columns:repeat(2,minmax(0,1fr))}.nav{display:none}.panel,.manifest .box,.trial .box,.faq .wrap,.grade,.people .grid,.cmp{grid-template-columns:minmax(0,1fr)}.pillars,.prices,.revs,.track{grid-template-columns:minmax(0,1fr)}.ways,.skills{grid-template-columns:minmax(0,1fr)}footer .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}.ginfo,.faq h2{position:static}.pil{min-height:0}.pil h3{margin-top:24px}}
+/* біжучий рядок інструментів */
+.tools{padding:clamp(28px,4vw,48px) 0 0;overflow:hidden}
+.tools-h{text-align:center;font-size:14px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--soft);margin-bottom:18px}
+.tk{display:flex;gap:10px;overflow:hidden;-webkit-mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.tk+.tk{margin-top:10px}
+.tk ul{list-style:none;margin:0;padding:0;display:flex;gap:10px;flex:none}
+.tk li{white-space:nowrap;font-weight:600;font-size:17px;padding:12px 22px;border-radius:999px;background:var(--grey);color:var(--ink);display:flex;align-items:center;gap:10px}
+.tk li::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--violet)}
+.tk li:nth-child(3n+2)::before{background:var(--lime)}
+.tk li:nth-child(3n)::before{background:var(--hot)}
+@keyframes mq{to{transform:translateX(calc(-100% - 10px))}}
+@media(prefers-reduced-motion:no-preference){.tk ul{animation:mq 48s linear infinite}.tk.tk-rev ul{animation-direction:reverse;animation-duration:56s}.tk:hover ul{animation-play-state:paused}}
+@media(prefers-reduced-motion:reduce){.tk{flex-wrap:wrap;justify-content:center;-webkit-mask:none;mask:none}.tk ul[aria-hidden]{display:none}.tk ul{flex-wrap:wrap;justify-content:center}}
+@media(max-width:600px){.tk li{font-size:15px;padding:10px 16px}}
+
+/* напрями: результат */
+.pil .k{font-size:14px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;opacity:.7;margin-top:40px}
+.pil .k+h3{margin-top:0}
+@media(max-width:900px){.facts{grid-template-columns:repeat(2,minmax(0,1fr))}.nav{display:none}.panel,.manifest .box,.trial .box,.faq .wrap,.grade,.people .grid,.cmp{grid-template-columns:minmax(0,1fr)}.pillars,.prices,.revs,.track{grid-template-columns:minmax(0,1fr)}.ways,.skills{grid-template-columns:minmax(0,1fr)}footer .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}.ginfo,.faq h2{position:static}.pil{min-height:0}.pil .k{margin-top:24px}}
 @media(max-width:600px){.pcards,.two{grid-template-columns:minmax(0,1fr)}footer .wrap{grid-template-columns:minmax(0,1fr)}.top .btn{display:none}.cta .btn{flex:1 1 100%}.facts{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.facts span{padding:16px;font-size:13px;border-radius:20px}.scene{height:400px}.c-game{width:88%}.c-chat{width:78%;top:46%}.c-bot{display:none}.scene{height:340px}.c-code{font-size:12px;top:-2%}.cmp li{grid-template-columns:minmax(0,1fr);gap:2px}.panel{border-radius:28px}.track .n{margin-bottom:8px}}
 </style>
 </head>
@@ -446,6 +464,12 @@ footer a:hover{color:var(--lime)}
       <span><b>Офлайн / онлайн</b>4 корпуси в Києві</span>
     </div>
   </div>
+</section>
+
+<section class="tools" aria-label="Інструменти, з якими працюють учні">
+  <p class="tools-h">Інструменти, з якими працюють учні</p>
+  <div class="tk "><ul><li>Scratch</li><li>Python</li><li>Unity</li><li>Roblox Studio</li><li>Unreal Engine</li><li>Minecraft Education</li><li>Construct 3</li><li>JavaScript</li><li>HTML5 / CSS3</li><li>Git</li><li>Tinkercad</li><li>CoSpaces</li><li>Blender</li><li>Kodu</li></ul><ul aria-hidden="true"><li>Scratch</li><li>Python</li><li>Unity</li><li>Roblox Studio</li><li>Unreal Engine</li><li>Minecraft Education</li><li>Construct 3</li><li>JavaScript</li><li>HTML5 / CSS3</li><li>Git</li><li>Tinkercad</li><li>CoSpaces</li><li>Blender</li><li>Kodu</li></ul></div>
+  <div class="tk tk-rev"><ul><li>ChatGPT</li><li>Suno</li><li>Runway</li><li>Adobe Firefly</li><li>Canva</li><li>Figma</li><li>Webflow</li><li>Photoshop</li><li>Krita</li><li>DaVinci Resolve</li><li>CapCut</li><li>LEGO Spike</li><li>MicroBit</li><li>Arduino</li></ul><ul aria-hidden="true"><li>ChatGPT</li><li>Suno</li><li>Runway</li><li>Adobe Firefly</li><li>Canva</li><li>Figma</li><li>Webflow</li><li>Photoshop</li><li>Krita</li><li>DaVinci Resolve</li><li>CapCut</li><li>LEGO Spike</li><li>MicroBit</li><li>Arduino</li></ul></div>
 </section>
 
 <section class="manifest band tight">
@@ -716,8 +740,8 @@ const CMP=[['Ігри й застосунки','Користується гот�
 document.getElementById('cmp').innerHTML=`<div class="col was"><h3><span style="background:var(--soft)"></span>Традиційне навчання</h3><ul>${CMP.map(r=>`<li><b>${r[0]}</b><span>${r[1]}</span></li>`).join('')}</ul></div><div class="col now"><h3><span style="background:var(--lime)"></span>Навчання в МКА</h3><ul>${CMP.map(r=>`<li><b>${r[0]}</b><span>${r[2]}</span></li>`).join('')}</ul></div>`;
 
 /* напрями */
-const PD=[['ai','i-ai','Штучний інтелект','Генерують музику, відео й ілюстрації, пишуть промпти, а в старших грейдах створюють власного ШІ-помічника.'],['cr','i-cr','Творчість','Ігри від Scratch до Unreal Engine, сайти, дизайн, анімація і повний цикл відеопродакшену.'],['en','i-en','Технології','Роботи LEGO, розумні гаджети на MicroBit і Arduino, 3D-моделювання і друк, VR та AR, мобільні застосунки, Python і кібербезпека.']];
-document.getElementById('pillars').innerHTML=PD.map(p=>`<article class="pil p-${p[0]}"><div class="art">${use(p[1])}</div><h3>${p[2]}</h3><p>${p[3]}</p></article>`).join('');
+const PD=[['ai','i-ai','Штучний інтелект','Впевнено працюють із ШІ','Генерують музику, відео й ілюстрації, пишуть промпти, а в старших грейдах створюють власного ШІ-помічника.'],['cr','i-cr','Творчість','Знаходять власний творчий стиль','Ігри від Scratch до Unreal Engine, сайти, дизайн, анімація і повний цикл відеопродакшену.'],['en','i-en','Технології','Розуміють, як працюють пристрої навколо','Роботи LEGO, розумні гаджети на MicroBit і Arduino, 3D-моделювання і друк, VR та AR, мобільні застосунки, Python і кібербезпека.']];
+document.getElementById('pillars').innerHTML=PD.map(p=>`<article class="pil p-${p[0]}"><div class="art">${use(p[1])}</div><span class="k">${p[2]}</span><h3>${p[3]}</h3><p>${p[4]}</p></article>`).join('');
 
 /* програма і мапа рівнів */
 const map=document.getElementById('map');
