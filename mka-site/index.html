@@ -90,10 +90,11 @@ a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible,su
 .c-bot span{display:block;font-weight:600;font-size:14px;margin-top:4px}
 .c-code{right:3%;top:0;background:#fff;color:var(--dark);padding:12px 16px;border-radius:16px;font:500 14px ui-monospace,SFMono-Regular,Menlo,monospace;transform:rotate(4deg);white-space:nowrap}
 .c-code b{color:var(--violet);font-weight:600}
-.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:12px}
-.facts span{display:flex;flex-direction:column;gap:6px;background:var(--grey);border-radius:24px;padding:22px 24px;color:var(--soft);font-size:15px}
-.facts .hl{background:var(--lime);color:#3a4a00}.facts .hl b{color:var(--dark)}
-.facts b{font-size:clamp(22px,2.1vw,28px);font-weight:700;color:var(--ink);letter-spacing:-.02em;line-height:1.1}
+.facts{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:12px}
+.facts span{display:flex;flex-direction:column;gap:6px;background:var(--grey);border-radius:24px;padding:20px;color:var(--soft);font-size:14px}
+.facts .hl{background:var(--lime);color:#3a4a00}
+@media(max-width:900px){.facts .hl{grid-column:1/-1}}.facts .hl b{color:var(--dark)}
+.facts b{font-size:clamp(20px,1.75vw,24px);font-weight:700;color:var(--ink);letter-spacing:-.02em;line-height:1.1}
 
 /* маніфест */
 .manifest .box{background:var(--lime);color:var(--dark);border-radius:36px;padding:clamp(32px,5vw,72px);display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:center}
@@ -463,6 +464,7 @@ footer a:hover{color:var(--lime)}
       <span><b>З 1999 року</b>Досвід в IT-освіті</span>
       <span><b>4.9 ★</b>600 відгуків у Google</span>
       <span><b>80&nbsp;% практики</b>Навчання через власні проєкти</span>
+      <span><b>Офлайн / онлайн</b>4 корпуси в Києві</span>
       <span class="hl"><b>Світло й тепло</b>Генератори та автономне опалення</span>
     </div>
   </div>
