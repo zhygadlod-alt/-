@@ -184,11 +184,12 @@ a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible,su
 .badge i{flex:none;width:44px;height:44px;border-radius:14px;background:var(--lime);padding:10px;color:var(--dark)}
 .badge span{font-size:15px}
 .badge b{font-weight:600}
-.ways{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:16px}
+.ways{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:16px}
 .way{display:flex;gap:16px;align-items:flex-start;border:1px solid var(--line);border-radius:24px;padding:20px}
 .way i{flex:none;width:48px;height:48px;border-radius:14px;padding:11px;background:var(--grey);color:var(--violet2)}
 .way h3{font-size:18px;margin-bottom:4px}
 .way p{font-size:15px;color:var(--soft)}
+.way.hot{background:var(--lime);border-color:var(--lime);color:var(--dark)}.way.hot i{background:var(--dark);color:var(--lime)}.way.hot p{color:#3a4a00}
 
 /* батькам */
 .parents{background:var(--grey)}
@@ -409,7 +410,7 @@ footer a:hover{color:var(--lime)}
     <symbol id="p4" viewBox="0 0 64 64"><path d="M20 4h10l2 16-8 4zM44 4H34l-2 16 8 4z" fill="currentColor" opacity=".55"/><circle cx="32" cy="40" r="20" fill="currentColor"/><circle cx="32" cy="40" r="12" fill="#fff" opacity=".9"/><path d="M32 33l2.4 4.8 5.3.8-3.8 3.7.9 5.3-4.8-2.5-4.8 2.5.9-5.3-3.8-3.7 5.3-.8z" fill="currentColor"/></symbol>
     <symbol id="w1" viewBox="0 0 64 64"><rect x="6" y="10" width="52" height="46" rx="8" fill="currentColor"/><rect x="6" y="10" width="52" height="12" rx="6" fill="currentColor" opacity=".6"/><rect x="16" y="4" width="6" height="12" rx="3" fill="currentColor"/><rect x="42" y="4" width="6" height="12" rx="3" fill="currentColor"/><rect x="14" y="30" width="10" height="8" rx="2" fill="#fff"/><rect x="27" y="30" width="10" height="8" rx="2" fill="#fff"/><rect x="40" y="30" width="10" height="8" rx="2" fill="#fff" opacity=".5"/><rect x="14" y="42" width="10" height="8" rx="2" fill="#fff" opacity=".5"/></symbol>
     <symbol id="w2" viewBox="0 0 64 64"><rect x="4" y="8" width="56" height="36" rx="6" fill="currentColor"/><rect x="10" y="14" width="44" height="24" rx="3" fill="#fff" opacity=".9"/><rect x="24" y="44" width="16" height="8" fill="currentColor"/><rect x="14" y="52" width="36" height="6" rx="3" fill="currentColor"/></symbol>
-    <symbol id="w3" viewBox="0 0 64 64"><circle cx="20" cy="20" r="10" fill="currentColor"/><circle cx="44" cy="20" r="10" fill="currentColor" opacity=".6"/><path d="M2 56c0-12 8-20 18-20s18 8 18 20z" fill="currentColor"/><path d="M26 56c0-12 8-20 18-20s18 8 18 20z" fill="currentColor" opacity=".6"/></symbol>
+    <symbol id="w4" viewBox="0 0 64 64"><path d="M36 2L10 36h18l-4 26 30-38H34z" fill="currentColor"/></symbol><symbol id="w3" viewBox="0 0 64 64"><circle cx="20" cy="20" r="10" fill="currentColor"/><circle cx="44" cy="20" r="10" fill="currentColor" opacity=".6"/><path d="M2 56c0-12 8-20 18-20s18 8 18 20z" fill="currentColor"/><path d="M26 56c0-12 8-20 18-20s18 8 18 20z" fill="currentColor" opacity=".6"/></symbol>
   </defs>
 </svg>
 
@@ -553,6 +554,7 @@ footer a:hover{color:var(--lime)}
     <div class="ways">
       <div class="way"><i><svg class="ico"><use href="#w1"/></svg></i><div><h3>Гнучкий графік</h3><p>Будні або вихідні, офлайн або онлайн.</p></div></div>
       <div class="way"><i><svg class="ico"><use href="#w2"/></svg></i><div><h3>Сучасні класи</h3><p>Нове обладнання і комфортні умови в кожному корпусі.</p></div></div>
+      <div class="way hot"><i><svg class="ico"><use href="#w4"/></svg></i><div><h3>Завжди світло й тепло</h3><p>Автономне опалення та генератори: заняття йдуть за розкладом навіть під час відключень.</p></div></div>
       </div>
   </div>
 </section>
