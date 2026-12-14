@@ -53,7 +53,7 @@ rep('.proof{display:grid;grid-template-columns:repeat(4,1fr);','.proof{display:g
 rep('.proof,.nums{grid-template-columns:1fr 1fr}','.proof,.nums{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.proof>div:nth-child(3){grid-column:1/-1}')
 # ---------- statement (word glow) ----------
 # ---------- bleed ----------
-rep('<h2 class="rv">Творці,<br>а не скролери.</h2>', '<h2 class="rv">Вісім років.<br>Вісім рівнів.</h2>')
+rep('<h2 class="rv">Творці,<br>а не скролери.</h2>', '<h2 class="rv">Кожен клас —<br>новий рівень.</h2>')
 rep('<p class="lead rv d1">Щороку — новий рівень і власний проєкт. Ось шлях дитини з 1 по 8 клас.</p>',
     '<p class="lead rv d1">Дитина опановує нові технології, розвиває навички та проходить шлях від Дослідника до Інженера.</p>')
 
