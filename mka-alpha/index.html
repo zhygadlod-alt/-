@@ -343,6 +343,8 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
 .wef-src{font-size:13px;color:var(--soft);margin-top:18px}
 .gen .lead .hl{color:var(--ink);font-weight:600;background:linear-gradient(transparent 55%,var(--lime) 55%)}
 @media(max-width:640px){.wef li{grid-template-columns:1fr;gap:8px;padding:22px 0}}
+.phead{display:flex;justify-content:space-between;align-items:flex-end;gap:24px 48px;flex-wrap:wrap}
+.phead .lead{max-width:420px}
 </style>
 </head>
 <body>
@@ -428,19 +430,6 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
   </div>
 </section>
 
-<section class="band" style="padding-top:0">
-  <div class="wrap">
-    <span class="kick">Три напрями</span>
-    <h2 class="h2">Творчість, технології та&nbsp;ШІ в&nbsp;кожному грейді</h2>
-    <p class="lead" style="margin-top:18px">Кожен грейд поєднує всі три напрями, щоб дитина могла розкрити свій потенціал і зрозуміти, що їй найбільше до вподоби.</p>
-    <div class="pillars">
-      <article class="pil rv" style="--c:#ee6a13"><div class="pic"><img src="img/m2.webp" alt="3D-світ, створений учнем"></div><div class="bd"><span class="k">Творчість</span><h3>Знаходять власний творчий стиль</h3><p>Ігри від Scratch до Unreal Engine, сайти, дизайн, анімація і повний цикл відеопродакшену.</p></div></article>
-      <article class="pil rv" style="--c:#4b39ed"><div class="pic"><img src="img/m3.webp" alt="Програма для робота LEGO"></div><div class="bd"><span class="k">Технології</span><h3>Збирають і програмують власні пристрої</h3><p>Роботи LEGO, розумні гаджети на MicroBit і Arduino, 3D-моделювання і друк, VR та AR, мобільні застосунки, Python і кібербезпека.</p></div></article>
-      <article class="pil rv" style="--c:#bfee13;--kc:#121118"><div class="pic"><img src="img/m1.webp" alt="Сайт і код, створені з ШІ"></div><div class="bd"><span class="k">Штучний інтелект</span><h3>Впевнено працюють із ШІ</h3><p>Генерують музику, відео й ілюстрації, пишуть промпти, а в старших грейдах створюють власного ШІ-помічника.</p></div></article>
-    </div>
-  </div>
-</section>
-
 <section class="band mf" id="manifest">
   <div class="wrap mf-in">
     <div class="mf-hd">
@@ -451,7 +440,7 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
     <ol class="rl">
       <li><span class="rn">01</span><div><h3>Спочатку думаю сам.</h3><p>Учень пропонує власну ідею, а потім разом зі ШІ розвиває її й перевіряє.</p></div></li>
       <li><span class="rn">02</span><div><h3>Створюю своє.</h3><p>Ігри, мультфільми, роботи й сайти, якими можна поділитися з друзями та родиною.</p></div></li>
-      <li><span class="rn">03</span><div><h3>Баг — це підказка.</h3><p>Помилка показує, що варто змінити. Знайшов, виправив, запустив знову.</p></div></li>
+      <li><span class="rn">03</span><div><h3>Пробую ще раз.</h3><p>Якщо щось не працює, учень шукає причину, виправляє й запускає знову.</p></div></li>
       <li><span class="rn">04</span><div><h3>Перевіряю, перш ніж довіряти.</h3><p>Відповіді ШІ й інформацію з інтернету звіряємо з іншими джерелами.</p></div></li>
       <li><span class="rn">05</span><div><h3>Можу пояснити — отже, розумію.</h3><p>Учень розповідає, як працює його код чи модель, крок за кроком.</p></div></li>
       <li><span class="rn">06</span><div><h3>Разом виходить краще.</h3><p>У командних проєктах кожен має свою роль. Хто розібрався швидше, підказує іншим.</p></div></li>
@@ -490,9 +479,10 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
 
 <section class="band" id="program">
   <div class="wrap">
-    <span class="kick">Шлях Альфа</span>
-    <h2 class="h2">Від першого робота до&nbsp;власного стартапу</h2>
-    <p class="lead" style="margin-top:18px">Чотири етапи, вісім грейдів. Грейд відповідає класу дитини в школі.</p>
+    <div class="phead">
+      <div><span class="kick">Шлях Альфа</span><h2 class="h2">Від першого робота<br>до&nbsp;власного продукту</h2></div>
+      <p class="lead">Чотири етапи, вісім років. Почати можна з будь-якого класу: грейд відповідає класу дитини в школі.</p>
+    </div>
     <div class="stg" id="stg"></div>
     <div class="tabs" id="tabs" role="tablist" aria-label="Грейди"></div>
     <div class="gcard" id="gcard" aria-live="polite"></div>
