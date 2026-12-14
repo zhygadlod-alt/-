@@ -121,7 +121,8 @@ rep('<p class="eyebrow">Чому нам довіряють</p><h2>Не лише 
 # ---------- price ----------
 rep('<span>Групи до 18 дітей</span><span>MyStat і паспорт навичок</span><span>Демо-дні та диплом</span>',
     '<span>Групи до 18 учнів</span><span>Платформа MyStat</span><span>Диплом міжнародного зразка</span>')
-rep('<p class="eyebrow">Вартість</p><h2>Прозора ціна.<br>Усе включено.</h2>', '<h2>Формати і вартість</h2><p class="lead" style="max-width:640px;margin:18px auto 0">Прозора ціна. Знижка за семестр і рік.</p>')
+rep('<p class="eyebrow">Вартість</p><h2>Прозора ціна.<br>Усе включено.</h2>', '<h2>Формати і вартість</h2><div class="pills"><span>Прозора ціна</span><span class="g">Знижка за семестр і рік</span></div>')
+rep('.mods{display:grid;grid-template-columns:1fr 1fr;gap:12px}','.mods{display:grid;grid-template-columns:1fr 1fr;gap:12px}\n.pills{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:22px}.pills span{background:#f5f5f7;color:#1d1d1f;border-radius:999px;padding:9px 18px;font-size:16px;font-weight:600;letter-spacing:-.01em}.pills span.g{background:#e3f7ea;color:#1a7f43}')
 
 # ---------- trial ----------
 rep('<p class="lead">Дитина створить свій перший проєкт разом із викладачем, а ви побачите, як вона думає і захоплюється.</p>',

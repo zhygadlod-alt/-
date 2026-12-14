@@ -201,6 +201,7 @@ header .btn{height:30px;padding:0 14px;font-size:13px}
 .gl .res{margin-top:28px;padding-top:24px;border-top:1px solid var(--line);font-weight:600;font-size:19px;letter-spacing:-.02em}
 .gl .res small{display:block;font-size:13px;color:var(--mute);font-weight:500;margin-bottom:6px;letter-spacing:0}
 .mods{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.pills{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:22px}.pills span{background:#f5f5f7;color:#1d1d1f;border-radius:999px;padding:9px 18px;font-size:16px;font-weight:600;letter-spacing:-.01em}.pills span.g{background:#e3f7ea;color:#1a7f43}
 .mod{background:#fff;border-radius:22px;padding:20px 22px}
 .mod .t{display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:600;margin-bottom:8px;color:var(--c)}
 .mod .nb{font-size:11px;font-weight:600;color:#fff;background:var(--blue);border-radius:999px;padding:2px 9px}
@@ -451,7 +452,7 @@ body>footer{background:var(--grey);color:var(--mute);font-size:13px;padding:30px
 <!-- PRICE -->
 <section class="center" id="price">
   <div class="wrap">
-    <div class="rv"><h2>Формати і вартість</h2><p class="lead" style="max-width:640px;margin:18px auto 0">Прозора ціна. Знижка за семестр і рік.</p></div>
+    <div class="rv"><h2>Формати і вартість</h2><div class="pills"><span>Прозора ціна</span><span class="g">Знижка за семестр і рік</span></div></div>
     <div class="seg" id="ptoggle" role="group" aria-label="Формат навчання">
       <button type="button" aria-pressed="true" data-k="wd">Будні · 1–8 клас</button>
       <button type="button" aria-pressed="false" data-k="we12">Вихідні · 1–2 клас</button>
