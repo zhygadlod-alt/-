@@ -32,7 +32,7 @@ rep('''<p class="eyebrow">27 років навчаємо дітей у Києв�
 rep('.hero .lead{max-width:720px;margin:0 auto 36px;opacity:0;animation:up 1s .5s forwards}',
     '.hero .lead{max-width:720px;margin:0 auto 36px;opacity:0;animation:up 1s .5s forwards}\n.hero h1.brand{font-size:clamp(60px,10vw,140px);letter-spacing:-.055em;line-height:.95;margin:4px 0 26px}\n.hero .tri{margin:0 0 30px;font-size:clamp(28px,3.4vw,48px);font-weight:700;letter-spacing:-.04em;line-height:1.12;color:#f5f5f7}\n.hero .tri>span{display:block;opacity:0;transform:translateY(30px);animation:up 1.1s cubic-bezier(.2,.7,.2,1) forwards}\n.hero .tri>span:nth-child(1){animation-delay:.15s}.hero .tri>span:nth-child(2){animation-delay:.25s}.hero .tri>span:nth-child(3){animation-delay:.35s}')
 rep('<p class="lead"><b class="prod">IT STEP Junior — IT-школа для дітей 1–8 класу.</b> Не гурток на сезон, а програма на кожен клас: щороку дитина створює власні ігри, роботів і проєкти з AI.</p>',
-    '<p class="lead">Щороку учні створюють власні ігри, роботів, мультфільми й сайти та працюють зі штучним інтелектом.</p>')
+    '<p class="lead">Навчаємо дітей програмувати, працювати зі штучним інтелектом, створювати власні ігри, роботів, сайти, мультфільми та командні технологічні проєкти.</p>')
 rep('<div><small>Для кого</small><b>1–8 клас</b><span>6–14 років, з будь-якого рівня</span></div>',
     '')
 rep('.facts{display:grid;grid-template-columns:repeat(4,1fr);','.facts{display:grid;grid-template-columns:repeat(3,1fr);')
@@ -170,9 +170,9 @@ PARENTS = """<!-- PARENTS -->
   <div class="wrap">
     <div class="center rv"><h2>Що важливо батькам</h2></div>
     <div class="care">
-      <div class="care-c rv"><i style="--g:var(--g-ai)"><svg viewBox="0 0 24 24"><path d="M12 2 4 5v6c0 5 3.4 9.3 8 11 4.6-1.7 8-6 8-11V5z"/><path d="m8.5 12 2.5 2.5 4.5-5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></i><h3>Безпека в мережі</h3><p>Учні вчаться берегти особисті дані, перевіряти інформацію й безпечно користуватися ШІ та інтернетом.</p></div>
+      <div class="care-c rv"><i style="--g:var(--g-ai)"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><rect x="7" y="2.5" width="2.4" height="5" rx="1.2"/><rect x="14.6" y="2.5" width="2.4" height="5" rx="1.2"/><path d="M12 11v3.2l2.2 1.4" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg></i><h3>Зручний розклад</h3><p>Одне заняття на тиждень, з 16:00 до 19:00. Легко поєднати зі школою та гуртками.</p></div>
       <div class="care-c rv d1"><i style="--g:var(--g-tech)"><svg viewBox="0 0 24 24"><path d="M4 9h16v9a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/><rect x="6" y="5" width="4" height="4" rx="1"/><rect x="14" y="5" width="4" height="4" rx="1"/></svg></i><h3>Здоровий баланс</h3><p>Програмування чергується з конструюванням: учні збирають роботів, гаджети й 3D-моделі та бачать, як їхній код працює в реальному світі.</p></div>
-      <div class="care-c rv d2"><i style="--g:var(--g-code)"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><circle cx="17" cy="9" r="2.6"/><path d="M2.5 19c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6z"/><path d="M15.5 19c0-2-.6-3.6-1.7-4.8 3.6-.6 7.7 1 7.7 4.8z"/></svg></i><h3>Увага кожному</h3><p>У групі до 18 учнів. Викладач знає сильні сторони кожного й допомагає їх розвивати.</p></div>
+      <div class="care-c rv d2"><i style="--g:var(--g-code)"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><circle cx="17" cy="9" r="2.6"/><path d="M2.5 19c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6z"/><path d="M15.5 19c0-2-.6-3.6-1.7-4.8 3.6-.6 7.7 1 7.7 4.8z"/></svg></i><h3>Увага кожному</h3><p>Викладач знає сильні сторони кожного учня й допомагає їх розвивати.</p></div>
       <div class="care-c rv d3"><i style="--g:linear-gradient(90deg,#ffb547,#ffd60a)"><svg viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></i><h3>Заняття за <span style="white-space:nowrap">будь-яких</span> умов</h3><p>Генератори та автономне опалення: у класах тепло й світло навіть під час відключень.</p></div>
     </div>
   </div>
@@ -182,7 +182,7 @@ PARENTS = """<!-- PARENTS -->
 <section class="dark mystat" id="mystat">
   <div class="wrap ms-grid">
     <div class="rv">
-      <p class="eyebrow">MyStat</p>
+      <p class="ms-chip"><span>MyStat</span></p>
       <h2>Власна навчальна <span class="gt" style="--g:var(--g-ai)">платформа</span></h2>
       <p class="lead">Записи уроків, домашні завдання, оцінки й матеріали зібрані в одному місці. Учень повторює тему в зручний час, а батьки стежать за успішністю та відвідуванням.</p>
       <ul class="ms-f">
@@ -216,7 +216,6 @@ PARENTS = """<!-- PARENTS -->
 <section class="grey diploma" id="diploma">
   <div class="wrap dp-grid">
     <div class="rv">
-      <p class="eyebrow">Після 8 класу</p>
       <h2>Диплом міжнародного зразка</h2>
       <p class="lead">Після завершення навчання учень отримує диплом IT STEP. Він стане перевагою під час вступу до профільної школи чи університету.</p>
     </div>
@@ -282,6 +281,7 @@ CSS = """
 .ms-video span svg{width:16px;height:16px;fill:#1d1d1f}
 .ms-video b{display:block;font-size:10px;color:#fff;margin:7px 2px 6px}
 .ms-video em{display:block;height:3px;border-radius:2px;background:#333;margin:0 2px}.ms-video em i{display:block;width:28%;height:100%;border-radius:2px;background:var(--g-tech)}
+.ms-chip{margin-bottom:22px}.ms-chip span{display:inline-block;padding:7px 16px;border-radius:999px;background:var(--g-ai);color:#fff;font-size:14px;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
 /* diploma */
 .dp-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:60px;align-items:center}
 .diploma h2{font-size:clamp(36px,4.6vw,60px);margin-bottom:22px}
