@@ -53,9 +53,9 @@ rep('.proof{display:grid;grid-template-columns:repeat(4,1fr);','.proof{display:g
 rep('.proof,.nums{grid-template-columns:1fr 1fr}','.proof,.nums{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.proof>div:nth-child(3){grid-column:1/-1}')
 # ---------- statement (word glow) ----------
 # ---------- bleed ----------
-rep('<h2 class="rv">Творці,<br>а не скролери.</h2>', '<h2 class="rv">Кожен клас —<br>новий рівень.</h2>')
+rep('<h2 class="rv">Творці,<br>а не скролери.</h2>', '<h2 class="rv">Кожен грейд —<br>новий рівень.</h2>')
 rep('<p class="lead rv d1">Щороку — новий рівень і власний проєкт. Ось шлях дитини з 1 по 8 клас.</p>',
-    '<p class="lead rv d1">Дитина опановує нові технології, розвиває навички та проходить шлях від Дослідника до Інженера.</p>')
+    '<p class="lead rv d1">Дитина опановує нові технології, розвиває навички та проходить шлях від Дослідника до Інженера.</p><p class="gnote rv d1"><b>Грейд</b> = клас дитини у школі</p>')
 
 rep('<p class="eyebrow rv" style="color:rgba(255,255,255,.8)">Що дитина вмітиме</p>','<p class="eyebrow rv" style="color:rgba(255,255,255,.8)">Шлях учня</p>')
 # ---------- path ----------
@@ -99,7 +99,7 @@ rep('<h3>Захищені акаунти</h3><p>Навчальні акаунт�
 rep('<a href="#promise">Безпечний AI</a>', '<a href="#promise">ШІ на заняттях</a>')
 
 # ---------- program ----------
-rep('<p class="eyebrow">Програма 1–8 клас</p><h2>Що дитина створить<br>цього року.</h2>', '<h2>Програма навчання</h2><p class="lead" style="max-width:640px;margin:18px auto 0">Навчальна програма побудована за грейдами, кожен з яких відповідає класу дитини у школі.</p>')
+rep('<p class="eyebrow">Програма 1–8 клас</p><h2>Що дитина створить<br>цього року.</h2>', '<h2>Програма навчання</h2><p class="lead" style="max-width:640px;margin:18px auto 0">Для кожного грейду своя програма: вона враховує вік дитини й поступово ускладнюється.</p>')
 rep("<div class=\"st\">${i+1} клас · ${stg}</div>","<div class=\"st\">${i+1} грейд · ${stg}</div>")
 rep("b.textContent=(i+1)+' клас';","b.textContent=(i+1)+' грейд';")
 rep('<p style="color:var(--mute);font-size:15px;margin-top:26px">72 заняття на рік, раз на тиждень. Почати можна з будь-якого класу.</p>',
@@ -160,7 +160,7 @@ rep("<p class=\"copy\">© 2027 Комп'ютерна Академія IT STEP. �
 # ---------- bleed: text wrapper (no blur) ----------
 rep('<div class="wrap">\n    <p class="eyebrow rv" style="color:rgba(255,255,255,.8)">Шлях учня</p>',
     '<div class="wrap"><div class="glass">\n    <p class="eyebrow rv" style="color:rgba(255,255,255,.8)">Шлях учня</p>')
-rep('від Дослідника до Інженера.</p>\n  </div>\n</section>', 'від Дослідника до Інженера.</p>\n  </div></div>\n</section>')
+rep('= клас дитини у школі</p>\n  </div>\n</section>', '= клас дитини у школі</p>\n  </div></div>\n</section>')
 rep('</style>', '.bleed .glass .lead{max-width:860px}\n.bleed h2,.bleed .lead{text-shadow:0 2px 28px rgba(0,0,0,.45)}\n</style>')
 
 
@@ -304,7 +304,7 @@ rep('</style>', CSS)
 
 # ---------- trial lesson -> free diagnostics ----------
 rep('<div class="sub-ann">Перший урок безкоштовний: учень створить власний проєкт разом із викладачем. <a href="#trial">Записатися ›</a></div>',
-    '<div class="sub-ann">Безкоштовна діагностика: підкажемо, з якого грейду почати. <a href="#trial">Записатися ›</a></div>')
+    '<div class="sub-ann">Безкоштовна діагностика: підкажемо, з чого почати навчання. <a href="#trial">Записатися ›</a></div>')
 rep('Записатися на пробний урок', 'Записатися на діагностику', 3)
 rep('<span>перший урок безкоштовно</span>', '<span>можна почати з пробного уроку</span>')
 rep('<b>27 років</b><span>навчаємо дітей у Києві</span>', '<b>27 років</b><span>досвіду в IT-освіті</span>')
@@ -317,6 +317,9 @@ rep('<ul><li>Знайомство з викладачем і групою</li><l
 rep('<h2>Перший урок безкоштовний.<br>Перший проєкт — того ж дня.</h2>', '<h2>Безкоштовна діагностика.<br>Підберемо грейд під дитину.</h2>')
 rep("'Чи можна прийти на пробне заняття?','Так. Перший урок безкоштовний: залиште заявку або зателефонуйте менеджеру.'",
     "'Як дізнатися, з якого грейду почати?','Запишіть дитину на безкоштовну діагностику: оцінимо рівень та інтереси й порадимо грейд. Залиште заявку або зателефонуйте менеджеру.'")
+for g in ['1–2','3–4','5–6','7–8']:
+    rep('<small>'+g+' клас</small>','<small>'+g+' грейд</small>')
+rep('</style>','.gnote{display:inline-block;margin-top:18px;padding:8px 16px;border-radius:999px;background:rgba(255,255,255,.16);backdrop-filter:blur(6px);color:#fff;font-size:15px}.gnote b{font-weight:600}\n</style>')
 assert 'WEF' not in s, 'WEF left'
 open('index.html', 'w', encoding='utf-8').write(s)
 print('ok', len(s))
