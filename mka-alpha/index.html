@@ -417,12 +417,13 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
       <div class="year">2010+</div>
       <h2 class="h2">Покоління, яке росте разом із&nbsp;технологіями</h2>
       <p class="lead">Покоління Альфа — діти, народжені після 2010 року. Смартфон, планшет і голосовий помічник для них звичні з раннього дитинства.</p>
-      <p class="lead">Користуватися технологіями вони вже вміють. Наше завдання — навчити <span class="hl">створювати власне й думати самостійно</span>: від першої ідеї до готового проєкту, яким можна поділитися.</p>
+      <p class="lead">Вони будуть першими, хто працюватиме поруч зі ШІ щодня. Наше завдання — навчити <span class="hl">створювати власне й думати самостійно</span>: від першої ідеї до готового проєкту, яким можна поділитися.</p>
     </div>
     <div class="rv">
       <ul class="wef">
         <li><b>№1</b><div><h3>ШІ та робота з даними — найшвидше зростаюча навичка</h3><p>Так вважають роботодавці у прогнозі до 2030 року.</p><em>→ У нас ШІ — один із трьох напрямів поруч із творчістю й технологіями</em></div></li>
         <li><b>39%</b><div><h3>ключових навичок зміняться до 2030 року</h3><p>Інструменти оновлюються швидше, ніж шкільні підручники.</p><em>→ Щороку нові предмети й нові інструменти</em></div></li>
+        <li><b>63%</b><div><h3>роботодавців називають нестачу навичок головною перешкодою для розвитку</h3><p>Диплом важливий, але цінують те, що людина вміє робити.</p><em>→ Кожен учень збирає портфоліо реальних проєктів</em></div></li>
         <li><b>7/10</b><div><h3>роботодавців називають аналітичне мислення головною навичкою</h3><p>Поруч із ним — креативність, гнучкість і вміння вчитися.</p><em>→ Учні аналізують, експериментують і захищають свої проєкти</em></div></li>
       </ul>
       <p class="wef-src">Джерело: World Economic Forum, Future of Jobs Report 2025.</p>
@@ -547,7 +548,7 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
     <div class="tr4 rv">
       <div><b>1999</b><p>Рік, з якого IT STEP навчає дітей і дорослих</p></div>
       <div><b>ООН</b><p>Відзначила програму як одну з найкращих у світі для розвитку потенціалу</p></div>
-      <div><b>д.п.н.</b><p>Програму розроблено під керівництвом доктора педагогічних наук Дмитра Корчевського</p></div>
+      <div><b>Наука</b><p>Програму розробили під керівництвом доктора педагогічних наук Дмитра Корчевського</p></div>
       <div><b>4.9 ★</b><p>600 відгуків у Google</p></div>
     </div>
     <div class="revs" id="revs"></div>
@@ -658,12 +659,12 @@ const ST=[['Дослідник','1–2','tablet-smile','Мультфільми �
 const RES=['Мультфільм у ScratchLab і робот LEGO, що виконує програму','Власне відео, робот із датчиками і світ у Minecraft','Сайт, аркадна гра і VR-сцена','Гаджет на MicroBit і перша гра на Python','Гра в Roblox Studio і AR-застосунок','Багаторівнева гра в Unreal Engine і сайт у Webflow','Гра в Unity і пітч власного стартапу','Командний сайт із мобільним застосунком'];
 const stg=document.getElementById('stg'),tabs=document.getElementById('tabs'),gc=document.getElementById('gcard');
 stg.innerHTML=ST.map((s,k)=>`<button type="button" class="st rv" data-k="${k}"><div class="pic"><img src="img/${s[2]}.webp" alt="" loading="lazy"></div><div class="bd"><div class="tt"><h3>${s[0]}</h3><span>${s[1]} грейд</span></div><p>${s[3]}</p></div></button>`).join('');
-tabs.innerHTML=G.map((g,i)=>`<button type="button" class="tab" role="tab" data-i="${i}">${i+1} грейд<span class="s">${ST[i>>1][0]}</span></button>`).join('');
+tabs.innerHTML=G.map((g,i)=>`<button type="button" class="tab" role="tab" data-i="${i}">${i+1} грейд</button>`).join('');
 function show(i){
   tabs.querySelectorAll('.tab').forEach((t,k)=>{t.classList.toggle('on',k===i);t.setAttribute('aria-selected',k===i)});
   stg.querySelectorAll('.st').forEach((t,k)=>t.classList.toggle('on',k===(i>>1)));
   const g=G[i];
-  gc.innerHTML=`<div><span class="gk">${i+1} грейд · ${ST[i>>1][0]}</span><h3>${esc(g[0])}</h3><p style="color:var(--soft)">${g[1].length} предметів, кожен завершується підсумковим проєктом.</p><div class="res"><small>Що буде в портфоліо</small><b>${RES[i]}</b></div></div><div class="subs">${g[1].map(s=>`<article class="sub"><span class="tg ${s[1]}">${TAG[s[1]]}</span><h4>${esc(s[0])}</h4><p>${esc(s[2])}</p></article>`).join('')}</div>`;
+  gc.innerHTML=`<div><span class="gk">${i+1} грейд</span><h3>${esc(g[0])}</h3><div class="res"><small>Що буде в портфоліо</small><b>${RES[i]}</b></div></div><div class="subs">${g[1].map(s=>`<article class="sub"><span class="tg ${s[1]}">${TAG[s[1]]}</span><h4>${esc(s[0])}</h4><p>${esc(s[2])}</p></article>`).join('')}</div>`;
 }
 tabs.addEventListener('click',e=>{const t=e.target.closest('.tab');if(t)show(+t.dataset.i)});
 stg.addEventListener('click',e=>{const t=e.target.closest('.st');if(t){show(+t.dataset.k*2);tabs.scrollIntoView({behavior:'smooth',block:'start'})}});
