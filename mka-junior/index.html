@@ -311,8 +311,9 @@ body>footer{background:var(--grey);color:var(--mute);font-size:13px;padding:30px
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.facts,.rv,.hero h1 span,.hero .tri span,.hero .lead,.hero .ctas{opacity:1!important;transform:none!important}}
 @media(max-width:640px){.facts{grid-template-columns:1fr}}
 .bleed:after{content:"";position:absolute;left:0;right:0;bottom:0;height:100%;z-index:1;pointer-events:none;background:linear-gradient(to top,rgba(0,0,0,.35),rgba(0,0,0,.15) 60%,transparent);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);-webkit-mask-image:linear-gradient(to top,#000 62%,transparent 92%);mask-image:linear-gradient(to top,#000 62%,transparent 92%)}
-@media(min-width:901px){.bleed:after{background:linear-gradient(to right,rgba(0,0,0,.35),transparent 70%);-webkit-mask-image:linear-gradient(to right,#000 42%,transparent 68%),linear-gradient(to top,#000 62%,transparent 92%);-webkit-mask-composite:source-in;mask-image:linear-gradient(to right,#000 42%,transparent 68%),linear-gradient(to top,#000 62%,transparent 92%);mask-composite:intersect}}
-.bleed .glass{max-width:720px}
+@media(min-width:901px){.bleed:after{background:linear-gradient(to right,rgba(0,0,0,.35),transparent 70%);-webkit-mask-image:linear-gradient(to right,#000 55%,transparent 80%),linear-gradient(to top,#000 62%,transparent 92%);-webkit-mask-composite:source-in;mask-image:linear-gradient(to right,#000 55%,transparent 80%),linear-gradient(to top,#000 62%,transparent 92%);mask-composite:intersect}}
+.bleed .glass{max-width:none}
+.bleed .glass .lead{max-width:860px}
 </style>
 </head>
 <body>
