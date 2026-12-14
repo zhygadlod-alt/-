@@ -55,7 +55,7 @@ rep('.proof,.nums{grid-template-columns:1fr 1fr}','.proof,.nums{grid-template-co
 # ---------- bleed ----------
 rep('<h2 class="rv">Творці,<br>а не скролери.</h2>', '<h2 class="rv">Вісім років.<br>Вісім рівнів.</h2>')
 rep('<p class="lead rv d1">Щороку — новий рівень і власний проєкт. Ось шлях дитини з 1 по 8 клас.</p>',
-    '<p class="lead rv d1">Щороку дитина опановує нові технології, розвиває навички та проходить шлях від Дослідника до Інженера.</p>')
+    '<p class="lead rv d1">Дитина опановує нові технології, розвиває навички та проходить шлях від Дослідника до Інженера.</p>')
 
 rep('<p class="eyebrow rv" style="color:rgba(255,255,255,.8)">Що дитина вмітиме</p>','<p class="eyebrow rv" style="color:rgba(255,255,255,.8)">Шлях учня</p>')
 # ---------- path ----------
@@ -124,7 +124,7 @@ rep('.mod{background:#fff;border-radius:22px;padding:24px}', '.mod{background:#f
 rep('<p class="eyebrow">Чому нам довіряють</p><h2>Не лише наші слова.</h2>','<h2>Чому нам довіряють</h2>')
 # ---------- price ----------
 rep('<span>Групи до 18 дітей</span><span>MyStat і паспорт навичок</span><span>Демо-дні та диплом</span>',
-    '<span>Групи до 18 учнів</span><span>Платформа MyStat</span><span>Диплом міжнародного зразка</span><span>Генератори та автономне опалення</span>')
+    '<span>Групи до 18 учнів</span><span>Платформа MyStat</span><span>Диплом міжнародного зразка</span>')
 rep('<p class="eyebrow">Вартість</p><h2>Прозора ціна.<br>Усе включено.</h2>', '<h2>Формати і вартість</h2><div class="pills"><span>Прозора ціна</span><span class="g">Знижка за семестр і рік</span></div>')
 rep('.mods{display:grid;grid-template-columns:1fr 1fr;gap:12px}','.mods{display:grid;grid-template-columns:1fr 1fr;gap:12px}\n.pills{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:22px}.pills span{background:#f5f5f7;color:#1d1d1f;border-radius:999px;padding:9px 18px;font-size:16px;font-weight:600;letter-spacing:-.01em}.pills span.g{background:#e3f7ea;color:#1a7f43}')
 
@@ -157,11 +157,148 @@ rep("<p class=\"copy\">© 2027 Комп'ютерна Академія IT STEP. �
     "<p class=\"copy\">© 1999–2026 Академія ITSTEP. Концепт редизайну: програму, ціни, відгуки й FAQ взято з kyiv.itstep.org/small-computer-academy. Форма в прототипі нікуди не надсилає заявку.</p>")
 
 
-# ---------- bleed: soft blur behind text ----------
+# ---------- bleed: text wrapper (no blur) ----------
 rep('<div class="wrap">\n    <p class="eyebrow rv" style="color:rgba(255,255,255,.8)">Шлях учня</p>',
     '<div class="wrap"><div class="glass">\n    <p class="eyebrow rv" style="color:rgba(255,255,255,.8)">Шлях учня</p>')
 rep('від Дослідника до Інженера.</p>\n  </div>\n</section>', 'від Дослідника до Інженера.</p>\n  </div></div>\n</section>')
-rep('</style>', '.bleed:after{content:\"\";position:absolute;left:0;right:0;bottom:0;height:100%;z-index:1;pointer-events:none;background:linear-gradient(to top,rgba(0,0,0,.35),rgba(0,0,0,.15) 60%,transparent);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);-webkit-mask-image:linear-gradient(to top,#000 62%,transparent 92%);mask-image:linear-gradient(to top,#000 62%,transparent 92%)}\n@media(min-width:901px){.bleed:after{background:linear-gradient(to right,rgba(0,0,0,.35),transparent 70%);-webkit-mask-image:linear-gradient(to right,#000 55%,transparent 80%),linear-gradient(to top,#000 62%,transparent 92%);-webkit-mask-composite:source-in;mask-image:linear-gradient(to right,#000 55%,transparent 80%),linear-gradient(to top,#000 62%,transparent 92%);mask-composite:intersect}}\n.bleed .glass{max-width:none}\n.bleed .glass .lead{max-width:860px}\n</style>')
+rep('</style>', '.bleed .glass .lead{max-width:860px}\n.bleed h2,.bleed .lead{text-shadow:0 2px 28px rgba(0,0,0,.45)}\n</style>')
+
+
+# ---------- new blocks after TRUST: parents, MyStat, diploma ----------
+PARENTS = """<!-- PARENTS -->
+<section id="parents">
+  <div class="wrap">
+    <div class="center rv"><h2>Що важливо батькам</h2></div>
+    <div class="care">
+      <div class="care-c rv"><i style="--g:var(--g-ai)"><svg viewBox="0 0 24 24"><path d="M12 2 4 5v6c0 5 3.4 9.3 8 11 4.6-1.7 8-6 8-11V5z"/><path d="m8.5 12 2.5 2.5 4.5-5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></i><h3>Безпека в мережі</h3><p>Учні вчаться берегти особисті дані, перевіряти інформацію й безпечно користуватися ШІ та інтернетом.</p></div>
+      <div class="care-c rv d1"><i style="--g:var(--g-tech)"><svg viewBox="0 0 24 24"><path d="M4 9h16v9a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/><rect x="6" y="5" width="4" height="4" rx="1"/><rect x="14" y="5" width="4" height="4" rx="1"/></svg></i><h3>Здоровий баланс</h3><p>Програмування чергується з конструюванням: учні збирають роботів, гаджети й 3D-моделі та бачать, як їхній код працює в реальному світі.</p></div>
+      <div class="care-c rv d2"><i style="--g:var(--g-code)"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><circle cx="17" cy="9" r="2.6"/><path d="M2.5 19c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6z"/><path d="M15.5 19c0-2-.6-3.6-1.7-4.8 3.6-.6 7.7 1 7.7 4.8z"/></svg></i><h3>Увага кожному</h3><p>У групі до 18 учнів. Викладач знає сильні сторони кожного й допомагає їх розвивати.</p></div>
+      <div class="care-c rv d3"><i style="--g:linear-gradient(90deg,#ffb547,#ffd60a)"><svg viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></i><h3>Заняття за <span style="white-space:nowrap">будь-яких</span> умов</h3><p>Генератори та автономне опалення: у класах тепло й світло навіть під час відключень.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- MYSTAT -->
+<section class="dark mystat" id="mystat">
+  <div class="wrap ms-grid">
+    <div class="rv">
+      <p class="eyebrow">MyStat</p>
+      <h2>Власна навчальна <span class="gt" style="--g:var(--g-ai)">платформа</span></h2>
+      <p class="lead">Записи уроків, домашні завдання, оцінки й матеріали зібрані в одному місці. Учень повторює тему в зручний час, а батьки стежать за успішністю та відвідуванням.</p>
+      <ul class="ms-f">
+        <li><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>Відеозаписи занять</li>
+        <li><svg viewBox="0 0 24 24"><path d="m5 12 4.5 4.5L19 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Домашні завдання</li>
+        <li><svg viewBox="0 0 24 24"><rect x="4" y="12" width="3.5" height="8" rx="1"/><rect x="10.25" y="6" width="3.5" height="14" rx="1"/><rect x="16.5" y="9" width="3.5" height="11" rx="1"/></svg>Оцінки й відвідування</li>
+        <li><svg viewBox="0 0 24 24"><path d="M6 2h8l5 5v13a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z"/></svg>Матеріали уроків</li>
+      </ul>
+    </div>
+    <div class="ms-dev rv d1" aria-hidden="true">
+      <div class="ms-lap">
+        <div class="ms-bar"><i></i><i></i><i></i><span>mystat</span></div>
+        <div class="ms-body">
+          <div class="ms-side"><b>MyStat</b><em></em><em></em><em></em><em></em></div>
+          <div class="ms-main">
+            <div class="ms-kpi"><div class="k1"><small>Відвідуваність</small><b>96%</b></div><div><small>Середній бал</small><b>11<sub>/12</sub></b></div><div><small>Домашні завдання</small><b>24<sub>/25</sub></b></div></div>
+            <div class="ms-row">
+              <div class="ms-chart"><small>Успішність за семестр</small><div class="bars"><i style="height:45%"></i><i style="height:60%"></i><i style="height:52%"></i><i style="height:72%"></i><i style="height:66%"></i><i style="height:84%"></i><i style="height:92%"></i></div></div>
+              <div class="ms-hw"><small>Домашні завдання</small><p><s></s>Гра в Construct 3</p><p><s></s>Робот LEGO Spike</p><p><s></s>Сайт із ШІ</p></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="ms-phone"><small>Заняття 12</small><b>Матеріали уроку</b><p><s style="background:#ff7a59"></s>Презентація</p><p><s style="background:#8e6bff"></s>Відео</p><p><s style="background:#34c77b"></s>Завдання</p></div>
+      <div class="ms-video"><div><span><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></div><b>Відеозапис заняття</b><em><i></i></em></div>
+    </div>
+  </div>
+</section>
+
+<!-- DIPLOMA -->
+<section class="grey diploma" id="diploma">
+  <div class="wrap dp-grid">
+    <div class="rv">
+      <p class="eyebrow">Після 8 класу</p>
+      <h2>Диплом міжнародного зразка</h2>
+      <p class="lead">Після завершення навчання учень отримує диплом IT STEP. Він стане перевагою під час вступу до профільної школи чи університету.</p>
+    </div>
+    <div class="dp-card rv d1" aria-hidden="true">
+      <span class="dp-tag">Зразок</span>
+      <i class="dp-logo"></i>
+      <b class="dp-title">Диплом</b>
+      <small>IT STEP Junior</small>
+      <p class="dp-name">Ім'я Прізвище</p>
+      <small>пройшов(-ла) навчання за програмою 1–8 класів</small>
+      <div class="dp-foot"><svg viewBox="0 0 120 30"><path d="M4 22c8-14 14-14 16-4s8 8 14-6 12-6 14 4 10 6 18-8 14 2 20 0" fill="none" stroke="#0071e3" stroke-width="2.4" stroke-linecap="round"/></svg><span class="dp-seal">IT STEP</span></div>
+    </div>
+  </div>
+</section>
+
+"""
+rep('<!-- PRICE -->', PARENTS + '<!-- PRICE -->')
+CSS = """
+/* parents */
+.care{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin-top:70px}
+.care-c{background:var(--grey);border-radius:28px;padding:30px 28px 34px}
+.care-c i{display:flex;width:52px;height:52px;border-radius:16px;background:var(--g);align-items:center;justify-content:center;margin-bottom:26px}
+.care-c i svg{width:26px;height:26px;fill:#fff}
+.care-c h3{font-size:21px;letter-spacing:-.02em;line-height:1.2;margin-bottom:10px}
+.care-c p{font-size:16px;color:var(--mute);line-height:1.5}
+/* mystat */
+.ms-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:60px;align-items:center}
+.mystat h2{font-size:clamp(36px,4.6vw,60px);margin-bottom:22px}
+.mystat .lead{font-size:clamp(17px,1.5vw,20px)}
+.ms-f{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:34px}
+.ms-f li{display:flex;align-items:center;gap:12px;background:#1d1d1f;border-radius:16px;padding:14px 16px;font-size:15px;font-weight:500}
+.ms-f svg{width:30px;height:30px;padding:7px;border-radius:9px;background:var(--g-ai);fill:#fff;color:#fff;flex:none}
+.ms-dev{position:relative;padding:30px 30px 60px;border-radius:32px;background:radial-gradient(120% 90% at 80% 10%,#4facfe55,transparent 60%),radial-gradient(90% 80% at 10% 100%,#8e6bff66,transparent 60%),#111}
+.ms-lap{background:#fff;border:10px solid #1d1d1f;border-radius:16px;color:#1d1d1f;overflow:hidden;box-shadow:0 30px 60px rgba(0,0,0,.5)}
+.ms-bar{display:flex;align-items:center;gap:5px;padding:7px 10px;background:#f5f5f7;font-size:9px;color:var(--mute2)}
+.ms-bar i{width:7px;height:7px;border-radius:50%;background:#ff5f57}.ms-bar i+i{background:#febc2e}.ms-bar i+i+i{background:#28c840}
+.ms-bar span{margin:0 auto;background:#fff;border-radius:6px;padding:1px 24px}
+.ms-body{display:grid;grid-template-columns:70px 1fr;min-height:220px}
+.ms-side{padding:12px 10px;border-right:1px solid #eee}
+.ms-side b{display:block;font-size:11px;color:#0071e3;margin-bottom:12px}
+.ms-side em{display:block;height:7px;border-radius:4px;background:#eef0f5;margin-bottom:8px}
+.ms-side em:first-of-type{background:#dbe7ff}
+.ms-main{padding:12px;display:grid;gap:10px}
+.ms-kpi{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.ms-kpi div{background:#f5f5f7;border-radius:10px;padding:9px 10px}
+.ms-kpi small,.ms-chart small,.ms-hw small{display:block;font-size:8px;color:var(--mute2);margin-bottom:4px}
+.ms-kpi b{font-size:18px;letter-spacing:-.03em}.ms-kpi sub{font-size:9px;color:var(--mute2);vertical-align:baseline}
+.ms-kpi .k1{background:var(--g-ai);color:#fff}.ms-kpi .k1 small{color:rgba(255,255,255,.8)}
+.ms-row{display:grid;grid-template-columns:1.3fr 1fr;gap:8px}
+.ms-chart,.ms-hw{background:#f5f5f7;border-radius:10px;padding:9px 10px}
+.bars{display:flex;align-items:flex-end;gap:6px;height:70px}
+.bars i{flex:1;border-radius:4px 4px 0 0;background:linear-gradient(180deg,#8e6bff,#4facfe)}
+.bars i:last-child{background:var(--g-tech)}
+.ms-hw p{display:flex;align-items:center;gap:6px;font-size:9px;margin-top:6px}
+.ms-hw s,.ms-phone s{width:10px;height:10px;border-radius:3px;background:#34c77b;flex:none}
+.ms-phone{position:absolute;right:8px;bottom:20px;width:31%;background:#fff;color:#1d1d1f;border:7px solid #1d1d1f;border-radius:24px;padding:16px 10px 14px;box-shadow:0 20px 40px rgba(0,0,0,.5)}
+.ms-phone small{display:block;font-size:8px;color:var(--mute2)}
+.ms-phone b{display:block;font-size:12px;margin:2px 0 8px}
+.ms-phone p{display:flex;align-items:center;gap:6px;font-size:10px;background:#f5f5f7;border-radius:8px;padding:7px 8px;margin-top:6px}
+.ms-video{position:absolute;left:4px;bottom:16px;width:34%;background:#1d1d1f;border-radius:14px;padding:7px 7px 9px;box-shadow:0 20px 40px rgba(0,0,0,.5)}
+.ms-video div{aspect-ratio:16/9;border-radius:9px;background:linear-gradient(135deg,#3b2b8f,#1f3d7a);display:flex;align-items:center;justify-content:center}
+.ms-video span{width:34px;height:34px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center}
+.ms-video span svg{width:16px;height:16px;fill:#1d1d1f}
+.ms-video b{display:block;font-size:10px;color:#fff;margin:7px 2px 6px}
+.ms-video em{display:block;height:3px;border-radius:2px;background:#333;margin:0 2px}.ms-video em i{display:block;width:28%;height:100%;border-radius:2px;background:var(--g-tech)}
+/* diploma */
+.dp-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:60px;align-items:center}
+.diploma h2{font-size:clamp(36px,4.6vw,60px);margin-bottom:22px}
+.diploma .lead{font-size:clamp(17px,1.5vw,20px)}
+.dp-card{position:relative;background:#fffdf7;border-radius:22px;padding:46px 40px 34px;text-align:center;box-shadow:0 30px 70px rgba(0,0,0,.12),inset 0 0 0 10px #fff,inset 0 0 0 11px #e8e3d5;transform:rotate(-2.5deg)}
+.dp-tag{position:absolute;top:22px;right:24px;font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#0071e3;border:1px solid #0071e3;border-radius:999px;padding:3px 10px}
+.dp-logo{display:block;width:44px;height:44px;border-radius:12px;margin:0 auto 18px;background:var(--g-ai)}
+.dp-title{display:block;font-size:clamp(30px,3.4vw,44px);font-weight:800;letter-spacing:.18em;text-transform:uppercase;line-height:1}
+.dp-card small{display:block;font-size:12px;color:var(--mute);margin-top:8px}
+.dp-name{font-size:22px;font-weight:600;margin:24px auto 0;padding-bottom:10px;border-bottom:1px solid #d8d2c2;max-width:260px}
+.dp-foot{display:flex;align-items:center;justify-content:space-between;margin-top:22px}
+.dp-foot svg{width:110px;height:30px}
+.dp-seal{display:flex;align-items:center;justify-content:center;width:62px;height:62px;border-radius:50%;background:var(--g-tech);color:#fff;font-size:10px;font-weight:800;box-shadow:0 0 0 5px rgba(52,199,123,.18)}
+@media(max-width:900px){.care{grid-template-columns:1fr 1fr}.ms-grid,.dp-grid{grid-template-columns:1fr;gap:44px}}
+@media(max-width:640px){.care{grid-template-columns:1fr;gap:12px;margin-top:44px}.ms-f{grid-template-columns:1fr}.ms-dev{padding:16px 12px 44px;border-radius:24px}.ms-body{grid-template-columns:1fr}.ms-side{display:none}.ms-kpi b{font-size:14px}.ms-phone{width:40%}.ms-video{width:44%}.dp-card{padding:40px 22px 28px}}
+</style>"""
+rep('</style>', CSS)
 
 # ---------- AI -> ШІ in remaining body copy (nav, alt texts handled above) ----------
 assert 'WEF' not in s, 'WEF left'
