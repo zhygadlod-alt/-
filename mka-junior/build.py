@@ -157,11 +157,11 @@ rep("<p class=\"copy\">© 2027 Комп'ютерна Академія IT STEP. �
     "<p class=\"copy\">© 1999–2026 Академія ITSTEP. Концепт редизайну: програму, ціни, відгуки й FAQ взято з kyiv.itstep.org/small-computer-academy. Форма в прототипі нікуди не надсилає заявку.</p>")
 
 
-# ---------- bleed: frosted-glass panel behind text ----------
+# ---------- bleed: soft blur behind text ----------
 rep('<div class="wrap">\n    <p class="eyebrow rv" style="color:rgba(255,255,255,.8)">Шлях учня</p>',
     '<div class="wrap"><div class="glass">\n    <p class="eyebrow rv" style="color:rgba(255,255,255,.8)">Шлях учня</p>')
 rep('від Дослідника до Інженера.</p>\n  </div>\n</section>', 'від Дослідника до Інженера.</p>\n  </div></div>\n</section>')
-rep('</style>', '.bleed .glass{max-width:680px;padding:34px 40px 38px;border-radius:28px;background:rgba(16,16,18,.42);-webkit-backdrop-filter:blur(24px) saturate(140%);backdrop-filter:blur(24px) saturate(140%);border:1px solid rgba(255,255,255,.14)}\n.bleed .glass h2{margin-bottom:22px}\n.bleed .glass .lead{margin-top:0}\n@media(max-width:640px){.bleed .glass{padding:24px 22px 26px;border-radius:22px}.bleed .glass h2{margin-bottom:16px}}\n</style>')
+rep('</style>', '.bleed:after{content:\"\";position:absolute;left:0;right:0;bottom:0;height:100%;z-index:1;pointer-events:none;background:linear-gradient(to top,rgba(0,0,0,.35),rgba(0,0,0,.15) 60%,transparent);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);-webkit-mask-image:linear-gradient(to top,#000 62%,transparent 92%);mask-image:linear-gradient(to top,#000 62%,transparent 92%)}\n@media(min-width:901px){.bleed:after{background:linear-gradient(to right,rgba(0,0,0,.35),transparent 70%);-webkit-mask-image:linear-gradient(to right,#000 42%,transparent 68%),linear-gradient(to top,#000 62%,transparent 92%);-webkit-mask-composite:source-in;mask-image:linear-gradient(to right,#000 42%,transparent 68%),linear-gradient(to top,#000 62%,transparent 92%);mask-composite:intersect}}\n.bleed .glass{max-width:720px}\n</style>')
 
 # ---------- AI -> ШІ in remaining body copy (nav, alt texts handled above) ----------
 assert 'WEF' not in s, 'WEF left'
