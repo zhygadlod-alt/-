@@ -117,12 +117,7 @@ rep('.mods{display:grid;grid-template-columns:1fr 1fr;gap:20px}', '.mods{display
 rep('.mod{background:#fff;border-radius:22px;padding:24px}', '.mod{background:#fff;border-radius:22px;padding:20px 22px}')
 
 # ---------- trust ----------
-rep('<b class="gt" style="--g:var(--g-ai)">ООН</b><p>відзначила програму як одну з найкращих у світі для розвитку дітей</p>',
-    '<b class="gt" style="--g:var(--g-ai)">ООН</b><p>відзначила програму як одну з найкращих у світі для розвитку потенціалу</p>')
-rep('<b class="gt" style="--g:var(--g-tech)">2000+</b><p>відгуків батьків: 600 у Google і 1400 у Facebook</p>',
-    '<b class="gt" style="--g:var(--g-tech)">д.п.н.</b><p>програму розроблено під керівництвом доктора педагогічних наук Дмитра Корчевського</p>')
-rep('<b>4.9★</b><p>середня оцінка батьків у Google</p>', '<b>4.9★</b><p>600 відгуків у Google і 5/5 у 1400 відгуках на Facebook</p>')
-
+rep('<p class="eyebrow">Чому нам довіряють</p><h2>Не лише наші слова.</h2>','<h2>Чому нам довіряють</h2>')
 # ---------- price ----------
 rep('<span>Групи до 18 дітей</span><span>MyStat і паспорт навичок</span><span>Демо-дні та диплом</span>',
     '<span>Групи до 18 учнів</span><span>Платформа MyStat</span><span>Диплом міжнародного зразка</span>')
