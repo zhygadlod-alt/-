@@ -42,8 +42,8 @@ rep('<div><small>Вартість</small><b>від 3 500 грн/міс</b><span>
 rep('<div class="rv d2"><b>2000+</b><span>відгуків батьків</span></div>',
     '<div class="rv d2"><b>2000+</b><span>відгуків у Google і Facebook</span></div>')
 rep('<div class="rv d3"><b>4</b><span>корпуси та онлайн</span></div>',
-    '<div class="rv d3"><b class="bolt"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>Автономність</b><span>Генератори та автономне опалення</span></div>')
-rep('.proof span{font-size:15px;color:var(--mute2)}','.proof span{font-size:15px;color:var(--mute2)}\n.proof b.bolt{font-size:clamp(20px,2.4vw,34px);white-space:nowrap;display:flex;align-items:center;justify-content:center;gap:.08em}.proof b.bolt svg{width:.78em;height:.78em;fill:#ffd60a;flex:none}')
+    '<div class="rv d3"><b class="bolt">Автономність</b><span>Генератори та автономне опалення</span></div>')
+rep('.proof span{font-size:15px;color:var(--mute2)}','.proof span{font-size:15px;color:var(--mute2)}\n.proof b.bolt{font-size:clamp(20px,2.4vw,34px);white-space:nowrap;display:flex;align-items:center;justify-content:center;gap:.08em}')
 
 rep('.hero h1{font-size:clamp(38px,11.4vw,54px)}','.hero h1{font-size:clamp(38px,11.4vw,54px)}.hero h1.brand{font-size:clamp(44px,13.5vw,64px)}.hero .tri{font-size:clamp(24px,7vw,32px)}')
 rep('.hero h1 span,.hero .lead,.hero .ctas{opacity:1!important;transform:none!important}','.hero h1 span,.hero .tri span,.hero .lead,.hero .ctas{opacity:1!important;transform:none!important}')
