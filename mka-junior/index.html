@@ -74,11 +74,11 @@ header .btn{height:30px;padding:0 14px;font-size:13px}
 .hshot .frame{border-radius:28px;overflow:hidden;transform-origin:50% 0;will-change:transform;aspect-ratio:16/8.4;position:relative}
 .hshot img{width:100%;height:100%;object-fit:cover}
 .hshot .frame:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 60%,rgba(0,0,0,.55))}
-.proof{display:grid;grid-template-columns:repeat(4,1fr);max-width:1080px;margin:0 auto;padding:60px 24px 120px;gap:20px}
+.proof{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));max-width:1080px;margin:0 auto;padding:60px 24px 120px;gap:20px}
 .proof div{text-align:center}
 .proof b{display:block;font-size:clamp(34px,4vw,52px);font-weight:700;letter-spacing:-.04em;color:#f5f5f7}
 .proof span{font-size:15px;color:var(--mute2)}
-.proof b.bolt{display:flex;align-items:center;justify-content:center;gap:.08em}.proof b.bolt svg{width:.78em;height:.78em;fill:#ffd60a;flex:none}
+.proof b.bolt{font-size:clamp(20px,2.4vw,34px);white-space:nowrap;display:flex;align-items:center;justify-content:center;gap:.08em}.proof b.bolt svg{width:.78em;height:.78em;fill:#ffd60a;flex:none}
 
 /* statement */
 .state{padding:160px 0 170px}
@@ -276,7 +276,7 @@ body>footer{background:var(--grey);color:var(--mute);font-size:13px;padding:30px
 
 @media(max-width:1000px){
  nav{display:none}
- .proof,.nums{grid-template-columns:1fr 1fr}
+ .proof,.nums{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
  .cmp-grid,.plat,.gpanel,.arch,.arch2,.arch3,.tgrid{grid-template-columns:1fr}
  .tile.half{grid-column:span 6}
  .rules{grid-template-columns:1fr 1fr}
@@ -347,7 +347,7 @@ body>footer{background:var(--grey);color:var(--mute);font-size:13px;padding:30px
     <div class="rv"><b>27 років</b><span>навчаємо дітей у Києві</span></div>
     <div class="rv d1"><b>4.9 ★</b><span>рейтинг у Google</span></div>
     <div class="rv d2"><b>2000+</b><span>відгуків у Google і Facebook</span></div>
-    <div class="rv d3"><b class="bolt"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>Світло</b><span>і тепло: генератори та автономне опалення</span></div>
+    <div class="rv d3"><b class="bolt"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>Автономність</b><span>Генератори та автономне опалення</span></div>
   </div>
 </section>
 
