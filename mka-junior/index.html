@@ -387,7 +387,7 @@ body>footer{background:var(--grey);color:var(--mute);font-size:13px;padding:30px
     <a class="btn btn-blue" href="#trial">Пробний урок</a>
   </div>
 </header>
-<div class="sub-ann">Безкоштовна діагностика: підкажемо, з чого почати навчання. <a href="#trial">Записатися ›</a></div>
+<div class="sub-ann">Безкоштовна діагностика: підкажемо, з якого грейду почати. <a href="#trial">Записатися ›</a></div>
 
 <!-- HERO -->
 <section class="hero dark" id="top">
@@ -483,7 +483,7 @@ body>footer{background:var(--grey);color:var(--mute);font-size:13px;padding:30px
 <!-- PROGRAM -->
 <section class="grey center" id="program">
   <div class="wrap">
-    <div class="rv"><h2>Програма навчання</h2><p class="lead" style="max-width:640px;margin:18px auto 0">Для кожного класу своя програма: вона враховує вік дитини й поступово ускладнюється.</p></div>
+    <div class="rv"><h2>Програма навчання</h2><p class="lead" style="max-width:640px;margin:18px auto 0">Навчальна програма побудована за грейдами, кожен з яких відповідає класу дитини у школі.</p></div>
     <div class="seg" id="grades" role="tablist" aria-label="Програма за класами"></div>
     <div class="gpanel" id="gpanel" role="tabpanel"></div>
     <p style="color:var(--mute);font-size:15px;margin-top:26px">72 заняття на рік, раз на тиждень. <a class="link" href="https://kyiv.itstep.org/small-computer-academy">Детальна програма ›</a></p>
@@ -607,7 +607,7 @@ body>footer{background:var(--grey);color:var(--mute);font-size:13px;padding:30px
       <p class="eyebrow" style="color:rgba(255,255,255,.7)">Безкоштовна діагностика</p>
       <h2>З чого<br>почати<br>навчання?</h2>
       <p class="lead">Знайомимося з дитиною, перевіряємо логіку, інтереси й базові навички.</p>
-      <ul><li>Менеджер зателефонує і підбере зручний корпус і час</li><li>Діагностика проходить в ігровому форматі, без оцінок і стресу</li><li>Після зустрічі розповімо про результат і порадимо напрям, формат і розклад</li></ul>
+      <ul><li>Менеджер зателефонує і підбере зручний корпус і час</li><li>Діагностика проходить в ігровому форматі, без оцінок і стресу</li><li>Після зустрічі розповімо про результат і порадимо грейд, формат і розклад</li></ul>
     </div>
     <div class="form rv d1">
       <div id="fields">
@@ -639,7 +639,7 @@ body>footer{background:var(--grey);color:var(--mute);font-size:13px;padding:30px
   </div>
 </section>
 
-<div class="fcta grey"><h2>Безкоштовна діагностика.<br>Підберемо навчання під дитину.</h2><a class="btn btn-blue" href="#trial">Записатися на діагностику</a></div>
+<div class="fcta grey"><h2>Безкоштовна діагностика.<br>Підберемо грейд під дитину.</h2><a class="btn btn-blue" href="#trial">Записатися на діагностику</a></div>
 <footer>
   <div class="wrap">
     <div class="fcols">
@@ -680,7 +680,7 @@ const FAQ=[
  ['Чи безпечно дітям працювати з ШІ?','Так. Учні працюють із ШІ під наглядом викладача і з перших занять вчаться берегти особисті дані й перевіряти інформацію.'],
  ['Дитина й так багато часу проводить за екраном. Навіщо ще?','На заняттях екран стає інструментом: учні збирають роботів, програмують гаджети, створюють ігри та презентують проєкти команді. Програмування чергується з конструюванням.'],
  ['Скільки дітей у групі?','Групи формуються до 18 учнів, щоб викладач міг приділити увагу кожному.'],
- ['Що таке безкоштовна діагностика?','Це знайомство з дитиною в ігровому форматі: оцінимо рівень та інтереси й підкажемо, з чого почати. Залиште заявку або зателефонуйте менеджеру.'],
+ ['Як дізнатися, з якого грейду почати?','Запишіть дитину на безкоштовну діагностику: оцінимо рівень та інтереси й порадимо грейд. Залиште заявку або зателефонуйте менеджеру.'],
  ['Що робити, якщо дитина пропустила заняття?','Відпрацювати самостійно на платформі MyStat, де є запис, домашнє завдання і всі матеріали до уроку. Або взяти індивідуальне заняття з викладачем (оплачується окремо).'],
  ['Чи можна змінити графік?','Так, якщо є група в інші дні чи час.'],
  ['Які документи потрібні для вступу?','Паспорт замовника віком від 18 років і оплата відповідно до обраної форми навчання та графіка платежів.']
@@ -714,10 +714,10 @@ const gEl=$('grades'),pEl=$('gpanel');
 function show(i){
   const [stg,t,goal,res,m]=G[i];
   [...gEl.children].forEach((b,j)=>b.setAttribute('aria-selected',j===i));
-  pEl.innerHTML=`<div class="gl"><div class="st">${i+1} клас · ${stg}</div><h3>${t}</h3><p class="goal">${goal}</p><div class="res"><small>Підсумкові проєкти</small>${res}</div></div>
+  pEl.innerHTML=`<div class="gl"><div class="st">${i+1} грейд · ${stg}</div><h3>${t}</h3><p class="goal">${goal}</p><div class="res"><small>Підсумкові проєкти</small>${res}</div></div>
    <div class="mods">${m.map(x=>`<div class="mod" style="--c:${C[x[0]][1]}"><div class="t">${C[x[0]][0]}${x[3]?'<span class="nb">Нове</span>':''}</div><h4>${x[1]}</h4><p>${x[2]}</p></div>`).join('')}</div>`;
 }
-G.forEach((_,i)=>{const b=document.createElement('button');b.type='button';b.setAttribute('role','tab');b.textContent=(i+1)+' клас';b.onclick=()=>show(i);gEl.appendChild(b)});
+G.forEach((_,i)=>{const b=document.createElement('button');b.type='button';b.setAttribute('role','tab');b.textContent=(i+1)+' грейд';b.onclick=()=>show(i);gEl.appendChild(b)});
 show(0);
 
 document.querySelectorAll('#ptoggle button').forEach(b=>b.onclick=()=>{
