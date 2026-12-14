@@ -95,7 +95,7 @@ rep('<h3>Захищені акаунти</h3><p>Навчальні акаунт�
 rep('<a href="#promise">Безпечний AI</a>', '<a href="#promise">ШІ на заняттях</a>')
 
 # ---------- program ----------
-rep('<h2>Що дитина створить<br>цього року.</h2>', '<h2>Що учень створить<br>цього року.</h2>')
+rep('<p class="eyebrow">Програма 1–8 клас</p><h2>Що дитина створить<br>цього року.</h2>', '<h2>Програма навчання</h2>')
 rep('<p style="color:var(--mute);font-size:15px;margin-top:26px">72 заняття на рік, раз на тиждень. Почати можна з будь-якого класу.</p>',
     '<p style="color:var(--mute);font-size:15px;margin-top:26px">72 заняття на рік, раз на тиждень. Грейд відповідає класу дитини в школі. <a class="link" href="https://kyiv.itstep.org/small-computer-academy">Детальна програма ›</a></p>')
 i = s.index("const C={"); j = s.index('];', s.index('const G=[', i)) + 2
