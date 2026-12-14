@@ -156,6 +156,13 @@ rep('<p>IT-школа для дітей 1–8 класу.</p>', '<p>IT-школ�
 rep("<p class=\"copy\">© 2027 Комп'ютерна Академія IT STEP. Дані про ринок праці: WEF Future of Jobs Report 2027.</p>",
     "<p class=\"copy\">© 1999–2026 Академія ITSTEP. Концепт редизайну: програму, ціни, відгуки й FAQ взято з kyiv.itstep.org/small-computer-academy. Форма в прототипі нікуди не надсилає заявку.</p>")
 
+
+# ---------- bleed: frosted-glass panel behind text ----------
+rep('<div class="wrap">\n    <p class="eyebrow rv" style="color:rgba(255,255,255,.8)">Шлях учня</p>',
+    '<div class="wrap"><div class="glass">\n    <p class="eyebrow rv" style="color:rgba(255,255,255,.8)">Шлях учня</p>')
+rep('від Дослідника до Інженера.</p>\n  </div>\n</section>', 'від Дослідника до Інженера.</p>\n  </div></div>\n</section>')
+rep('</style>', '.bleed .glass{max-width:680px;padding:34px 40px 38px;border-radius:28px;background:rgba(16,16,18,.42);-webkit-backdrop-filter:blur(24px) saturate(140%);backdrop-filter:blur(24px) saturate(140%);border:1px solid rgba(255,255,255,.14)}\n.bleed .glass h2{margin-bottom:22px}\n.bleed .glass .lead{margin-top:0}\n@media(max-width:640px){.bleed .glass{padding:24px 22px 26px;border-radius:22px}.bleed .glass h2{margin-bottom:16px}}\n</style>')
+
 # ---------- AI -> ШІ in remaining body copy (nav, alt texts handled above) ----------
 assert 'WEF' not in s, 'WEF left'
 open('index.html', 'w', encoding='utf-8').write(s)

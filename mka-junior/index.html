@@ -310,6 +310,10 @@ body>footer{background:var(--grey);color:var(--mute);font-size:13px;padding:30px
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.facts,.rv,.hero h1 span,.hero .tri span,.hero .lead,.hero .ctas{opacity:1!important;transform:none!important}}
 @media(max-width:640px){.facts{grid-template-columns:1fr}}
+.bleed .glass{max-width:680px;padding:34px 40px 38px;border-radius:28px;background:rgba(16,16,18,.42);-webkit-backdrop-filter:blur(24px) saturate(140%);backdrop-filter:blur(24px) saturate(140%);border:1px solid rgba(255,255,255,.14)}
+.bleed .glass h2{margin-bottom:22px}
+.bleed .glass .lead{margin-top:0}
+@media(max-width:640px){.bleed .glass{padding:24px 22px 26px;border-radius:22px}.bleed .glass h2{margin-bottom:16px}}
 </style>
 </head>
 <body>
@@ -359,10 +363,10 @@ body>footer{background:var(--grey);color:var(--mute);font-size:13px;padding:30px
 <!-- BLEED -->
 <section class="bleed">
   <img src="img/hands-up-2.jpg" alt="Учениця піднімає руку на занятті" loading="lazy" style="object-position:50% 30%">
-  <div class="wrap">
+  <div class="wrap"><div class="glass">
     <p class="eyebrow rv" style="color:rgba(255,255,255,.8)">Шлях учня</p><h2 class="rv">Вісім років.<br>Вісім рівнів.</h2>
     <p class="lead rv d1">Щороку нові предмети й новий підсумковий проєкт. За вісім років учень проходить шлях від Дослідника до Інженера.</p>
-  </div>
+  </div></div>
 </section>
 
 <!-- PATH -->
