@@ -42,7 +42,8 @@ rep('<div><small>Вартість</small><b>від 3 500 грн/міс</b><span>
 rep('<div class="rv d2"><b>2000+</b><span>відгуків батьків</span></div>',
     '<div class="rv d2"><b>2000+</b><span>відгуків у Google і Facebook</span></div>')
 rep('<div class="rv d3"><b>4</b><span>корпуси та онлайн</span></div>',
-    '<div class="rv d3"><b>Генератори</b><span>і автономне опалення в корпусах</span></div>')
+    '<div class="rv d3"><b class="sm">Енерго&shy;незалежне навчання</b><span>Генератори та автономне опалення</span></div>')
+rep('.proof span{font-size:15px;color:var(--mute2)}','.proof span{font-size:15px;color:var(--mute2)}\n.proof b.sm{font-size:clamp(19px,1.8vw,26px);line-height:1.08;letter-spacing:-.03em;min-height:2.16em;display:flex;align-items:center;justify-content:center}')
 
 rep('.hero h1{font-size:clamp(38px,11.4vw,54px)}','.hero h1{font-size:clamp(38px,11.4vw,54px)}.hero h1.brand{font-size:clamp(44px,13.5vw,64px)}.hero .tri{font-size:clamp(24px,7vw,32px)}')
 rep('.hero h1 span,.hero .lead,.hero .ctas{opacity:1!important;transform:none!important}','.hero h1 span,.hero .tri span,.hero .lead,.hero .ctas{opacity:1!important;transform:none!important}')
