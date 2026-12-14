@@ -74,11 +74,10 @@ header .btn{height:30px;padding:0 14px;font-size:13px}
 .hshot .frame{border-radius:28px;overflow:hidden;transform-origin:50% 0;will-change:transform;aspect-ratio:16/8.4;position:relative}
 .hshot img{width:100%;height:100%;object-fit:cover}
 .hshot .frame:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 60%,rgba(0,0,0,.55))}
-.proof{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));max-width:1080px;margin:0 auto;padding:60px 24px 120px;gap:20px}
+.proof{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));max-width:1080px;margin:0 auto;padding:60px 24px 120px;gap:20px}
 .proof div{text-align:center}
 .proof b{display:block;font-size:clamp(34px,4vw,52px);font-weight:700;letter-spacing:-.04em;color:#f5f5f7}
 .proof span{font-size:15px;color:var(--mute2)}
-.proof b.bolt{font-size:clamp(20px,2.4vw,34px);white-space:nowrap;display:flex;align-items:center;justify-content:center;gap:.08em}
 
 /* statement */
 .state{padding:160px 0 170px}
@@ -276,7 +275,7 @@ body>footer{background:var(--grey);color:var(--mute);font-size:13px;padding:30px
 
 @media(max-width:1000px){
  nav{display:none}
- .proof,.nums{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+ .proof,.nums{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.proof>div:nth-child(3){grid-column:1/-1}
  .cmp-grid,.plat,.gpanel,.arch,.arch2,.arch3,.tgrid{grid-template-columns:1fr}
  .tile.half{grid-column:span 6}
  .rules{grid-template-columns:1fr 1fr}
@@ -347,7 +346,7 @@ body>footer{background:var(--grey);color:var(--mute);font-size:13px;padding:30px
     <div class="rv"><b>27 років</b><span>навчаємо дітей у Києві</span></div>
     <div class="rv d1"><b>4.9 ★</b><span>рейтинг у Google</span></div>
     <div class="rv d2"><b>2000+</b><span>відгуків у Google і Facebook</span></div>
-    <div class="rv d3"><b class="bolt">Автономність</b><span>Генератори та автономне опалення</span></div>
+    
   </div>
 </section>
 
@@ -463,7 +462,7 @@ body>footer{background:var(--grey);color:var(--mute);font-size:13px;padding:30px
       <div class="price grey"><div class="l">За семестр <em>−3%</em></div><div class="s"><span id="ps">17 180</span> <small>грн</small></div><p>Одним платежем</p></div>
       <div class="price best"><div class="l">За рік <em>−5%</em></div><div class="s"><span id="py">33 670</span> <small>грн</small></div><p>Найвигідніше</p></div>
     </div>
-    <div class="incl"><span>72 заняття на рік</span><span>1 раз на тиждень</span><span id="pt">16:00–19:00</span><span>Групи до 18 учнів</span><span>Платформа MyStat</span><span>Диплом міжнародного зразка</span></div>
+    <div class="incl"><span>72 заняття на рік</span><span>1 раз на тиждень</span><span id="pt">16:00–19:00</span><span>Групи до 18 учнів</span><span>Платформа MyStat</span><span>Диплом міжнародного зразка</span><span>Генератори та автономне опалення</span></div>
   </div>
 </section>
 

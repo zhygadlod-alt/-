@@ -42,13 +42,12 @@ rep('<div><small>Вартість</small><b>від 3 500 грн/міс</b><span>
 rep('<div class="rv d2"><b>2000+</b><span>відгуків батьків</span></div>',
     '<div class="rv d2"><b>2000+</b><span>відгуків у Google і Facebook</span></div>')
 rep('<div class="rv d3"><b>4</b><span>корпуси та онлайн</span></div>',
-    '<div class="rv d3"><b class="bolt">Автономність</b><span>Генератори та автономне опалення</span></div>')
-rep('.proof span{font-size:15px;color:var(--mute2)}','.proof span{font-size:15px;color:var(--mute2)}\n.proof b.bolt{font-size:clamp(20px,2.4vw,34px);white-space:nowrap;display:flex;align-items:center;justify-content:center;gap:.08em}')
+    '')
 
 rep('.hero h1{font-size:clamp(38px,11.4vw,54px)}','.hero h1{font-size:clamp(38px,11.4vw,54px)}.hero h1.brand{font-size:clamp(44px,13.5vw,64px)}.hero .tri{font-size:clamp(24px,7vw,32px)}')
 rep('.hero h1 span,.hero .lead,.hero .ctas{opacity:1!important;transform:none!important}','.hero h1 span,.hero .tri span,.hero .lead,.hero .ctas{opacity:1!important;transform:none!important}')
-rep('.proof{display:grid;grid-template-columns:repeat(4,1fr);','.proof{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));')
-rep('.proof,.nums{grid-template-columns:1fr 1fr}','.proof,.nums{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}')
+rep('.proof{display:grid;grid-template-columns:repeat(4,1fr);','.proof{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));')
+rep('.proof,.nums{grid-template-columns:1fr 1fr}','.proof,.nums{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.proof>div:nth-child(3){grid-column:1/-1}')
 # ---------- statement (word glow) ----------
 # ---------- bleed ----------
 rep('<h2 class="rv">Творці,<br>а не скролери.</h2>', '<h2 class="rv">Вісім років.<br>Вісім рівнів.</h2>')
@@ -122,7 +121,7 @@ rep('.mod{background:#fff;border-radius:22px;padding:24px}', '.mod{background:#f
 rep('<p class="eyebrow">Чому нам довіряють</p><h2>Не лише наші слова.</h2>','<h2>Чому нам довіряють</h2>')
 # ---------- price ----------
 rep('<span>Групи до 18 дітей</span><span>MyStat і паспорт навичок</span><span>Демо-дні та диплом</span>',
-    '<span>Групи до 18 учнів</span><span>Платформа MyStat</span><span>Диплом міжнародного зразка</span>')
+    '<span>Групи до 18 учнів</span><span>Платформа MyStat</span><span>Диплом міжнародного зразка</span><span>Генератори та автономне опалення</span>')
 rep('<p class="eyebrow">Вартість</p><h2>Прозора ціна.<br>Усе включено.</h2>', '<h2>Формати і вартість</h2><div class="pills"><span>Прозора ціна</span><span class="g">Знижка за семестр і рік</span></div>')
 rep('.mods{display:grid;grid-template-columns:1fr 1fr;gap:12px}','.mods{display:grid;grid-template-columns:1fr 1fr;gap:12px}\n.pills{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:22px}.pills span{background:#f5f5f7;color:#1d1d1f;border-radius:999px;padding:9px 18px;font-size:16px;font-weight:600;letter-spacing:-.01em}.pills span.g{background:#e3f7ea;color:#1a7f43}')
 
