@@ -488,7 +488,7 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
       <li><b>1999</b><h3>Комп'ютер удома</h3><p>IT STEP починає навчати дітей і дорослих.</p></li>
       <li><b>2010-ті</b><h3>Інтернет і смартфони</h3><p>Діти вчаться створювати сайти, ігри й писати перший код.</p></li>
       <li><b>2020-ті</b><h3>Роботи, 3D і ШІ</h3><p>У програмі з'являються робототехніка, VR, 3D-друк і генеративний ШІ.</p></li>
-      <li><b>Сьогодні</b><h3>IT STEP Alpha</h3><p>Новий етап технологічної освіти дітей. Поєднуємо технології, ШІ, творчість і критичне мислення в єдиній програмі навчання. Чотири основні етапи. Почати можна з будь-якого класу: грейд відповідає класу дитини в школі.</p></li>
+      <li><b>Сьогодні</b><h3>IT STEP Alpha</h3><p>Новий етап технологічної освіти дітей. Поєднуємо технології, ШІ, творчість і критичне мислення в єдиній програмі навчання.</p></li>
     </ol>
     <div class="wide rv"><img src="img/circle-talk.webp" alt="Учні обговорюють проєкт з викладачем" loading="lazy"></div>
   </div>
@@ -498,7 +498,7 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
   <div class="wrap">
     <div class="phead">
       <div><span class="kick">Шлях Альфа</span><h2 class="h2">Від першого робота<br>до&nbsp;власного продукту</h2></div>
-      <p class="lead">Чотири етапи, вісім років. Почати можна з будь-якого класу: грейд відповідає класу дитини в школі.</p>
+      <p class="lead">Чотири основні етапи. Почати можна з будь-якого класу: грейд відповідає класу дитини в школі.</p>
     </div>
     <div class="cred">
       <div><i>ООН</i><p><b>Відзнака ООН.</b> Програму визнали однією з найкращих у світі для розвитку потенціалу дітей.</p></div>
@@ -672,7 +672,7 @@ const TAG={cr:'Творчість',en:'Технології',ai:'ШІ'};
 if(!matchMedia('(prefers-reduced-motion: reduce)').matches)setInterval(()=>{el.style.opacity=0;setTimeout(()=>{k=(k+1)%N.length;el.textContent=N[k];el.style.opacity=1},300)},3200)}
 
 /* program */
-const ST=[['Дослідник','1–2','tablet-smile','Мультфільми й ігри у ScratchLab, роботи LEGO, перші 3D-сцени у стилі Minecraft.'],['Творець','3–4','girl-orange','Сайти з ШІ, аркадні ігри, VR, гаджети на MicroBit і перший Python.'],['Розробник','5–6','code-screens','Roblox, AR-застосунки, Arduino, Unreal Engine і вебдизайн.'],['Інженер','7–8','teen-code','Unity, Blender, власний стартап, командні проєкти й кібербезпека.']];
+const ST=[['Дослідник','1–2','kids-pc','Мультфільми й ігри у ScratchLab, роботи LEGO, перші 3D-сцени у стилі Minecraft.'],['Творець','3–4','boys-3d','Сайти з ШІ, аркадні ігри, VR, гаджети на MicroBit і перший Python.'],['Розробник','5–6','robot-team','Roblox, AR-застосунки, Arduino, Unreal Engine і вебдизайн.'],['Інженер','7–8','teen-code','Unity, Blender, власний стартап, командні проєкти й кібербезпека.']];
 const RES=['Мультфільм у ScratchLab і робот LEGO, що виконує програму','Власне відео, робот із датчиками і світ у Minecraft','Сайт, аркадна гра і VR-сцена','Гаджет на MicroBit і перша гра на Python','Гра в Roblox Studio і AR-застосунок','Багаторівнева гра в Unreal Engine і сайт у Webflow','Гра в Unity і пітч власного стартапу','Командний сайт із мобільним застосунком'];
 const stg=document.getElementById('stg'),tabs=document.getElementById('tabs'),gc=document.getElementById('gcard');
 stg.innerHTML=ST.map((s,k)=>`<button type="button" class="st rv" data-k="${k}"><div class="pic"><img src="img/${s[2]}.webp" alt="" loading="lazy"></div><div class="bd"><div class="tt"><h3>${s[0]}</h3><span>${s[1]} грейд</span></div><p>${s[3]}</p></div></button>`).join('');
