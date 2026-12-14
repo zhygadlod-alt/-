@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IT STEP Alpha — академія для покоління Альфа</title>
+<meta name="description" content="IT STEP Alpha (раніше Мала Комп'ютерна Академія): діти 1–8 класів створюють ігри, роботів, мультфільми й сайти, програмують і працюють зі штучним інтелектом. 4 корпуси в Києві та онлайн.">
+<style>
+@font-face{font-family:"Fixel Display";src:url(fonts/FixelDisplay-Regular.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Fixel Display";src:url(fonts/FixelDisplay-Medium.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"Fixel Display";src:url(fonts/FixelDisplay-SemiBold.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"Fixel Display";src:url(fonts/FixelDisplay-Bold.woff2) format("woff2");font-weight:700;font-display:swap}
+:root{--violet:#4b39ed;--violet2:#8f80ff;--lime:#bfee13;--ink:#121118;--dark:#16151d;--cream:#f4f1ea;--cream2:#ebe6db;--soft:#6b6a78;--line:rgba(18,17,24,.12)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;font-family:"Fixel Display",system-ui,sans-serif;color:var(--ink);background:var(--cream);font-size:17px;line-height:1.5;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3{margin:0;font-weight:700;letter-spacing:-.03em;line-height:1.02}
+p{margin:0}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(18px,4vw,40px)}
+.band{padding:clamp(64px,9vw,128px) 0}
+.kick{display:inline-flex;align-items:center;gap:12px;font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--soft);margin-bottom:20px}
+.kick::before{content:"";width:28px;height:1.5px;background:currentColor}
+.h2{font-size:clamp(36px,5.4vw,72px)}
+.lead{font-size:clamp(17px,1.5vw,20px);color:var(--soft);max-width:34em}
+.hl{background:linear-gradient(transparent 58%,var(--lime) 58%,var(--lime) 92%,transparent 92%)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:0 28px;border-radius:999px;font:600 16px "Fixel Display",sans-serif;text-decoration:none;border:0;cursor:pointer;white-space:nowrap;transition:transform .15s,background .15s,box-shadow .15s}
+.btn:active{transform:scale(.98)}
+.btn.lime{background:var(--lime);color:var(--ink)}.btn.lime:hover{background:#cff43f}
+.btn.ghost{background:transparent;color:inherit;box-shadow:inset 0 0 0 1.5px currentColor}.btn.ghost:hover{background:rgba(255,255,255,.08)}
+.btn.dark{background:var(--ink);color:#fff}.btn.dark:hover{background:#000}
+.btn.violet{background:var(--violet);color:#fff}.btn.violet:hover{background:#3a29d6}
+.btn svg{width:18px;height:18px}
+.ico{width:100%;height:100%;fill:currentColor}
+:focus-visible{outline:3px solid var(--lime);outline-offset:3px}
+
+/* header */
+.top{position:sticky;top:0;z-index:50;background:rgba(22,21,29,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);color:#fff}
+.top .wrap{display:flex;align-items:center;gap:24px;min-height:68px}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none}
+.logo i{width:40px;height:40px;border-radius:12px;background:var(--violet);display:grid;place-items:center;font-style:normal;font-weight:700;font-size:24px;line-height:1}
+.logo b{display:block;font-size:17px;letter-spacing:-.01em}
+.logo small{display:block;font-size:12px;color:#a9a7bb;line-height:1.2}
+.nav{display:flex;gap:26px;margin-left:auto}
+.nav a{font-size:15px;color:#cfcde0;text-decoration:none}.nav a:hover{color:#fff}
+.top .btn{min-height:44px;padding:0 20px;font-size:15px}
+
+/* hero */
+.hero{background:radial-gradient(ellipse 50% 60% at 85% 10%,rgba(75,57,237,.55),transparent 70%),radial-gradient(ellipse 40% 50% at 10% 100%,rgba(75,57,237,.25),transparent 70%),var(--dark);color:#fff;padding:clamp(40px,6vw,88px) 0 clamp(36px,4vw,56px);overflow:hidden}
+.hero-g{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(28px,4vw,64px);align-items:center}
+.badge{display:inline-flex;align-items:center;gap:10px;border:1px solid rgba(255,255,255,.16);border-radius:999px;padding:6px 14px 6px 6px;font-size:14px;color:#cfcde0;margin-bottom:26px}
+.badge b{background:var(--lime);color:var(--ink);border-radius:999px;padding:3px 10px;font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+.hero h1{font-size:clamp(56px,9vw,128px);line-height:.88;letter-spacing:-.045em}
+.hero h1 em{font-style:normal;color:var(--violet2);display:block}
+.hero .sub{font-size:clamp(22px,2.4vw,32px);font-weight:600;letter-spacing:-.02em;margin-top:22px}
+.hero .lead{color:#bdbbd0;margin-top:16px}
+.hero .lead b{color:#fff;font-weight:600}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.hero-art{position:relative;aspect-ratio:1/1;max-width:560px;justify-self:end;width:100%}
+.hero-art .ph{position:absolute;inset:6% 6% 6% 6%;border-radius:48% 48% 40px 40px;overflow:hidden}
+.hero-art .ph img{width:100%;height:100%;object-fit:cover}
+.hero-art .ring{position:absolute;inset:0;border-radius:50%;border:1.5px solid rgba(143,128,255,.6);animation:spin 40s linear infinite}
+.hero-art .ring::after{content:"";position:absolute;top:8%;right:13%;width:14px;height:14px;border-radius:50%;background:var(--lime);box-shadow:0 0 0 6px rgba(191,238,19,.2)}
+.hero-art .alpha{position:absolute;left:-2%;bottom:10%;width:96px;height:96px;border-radius:28px;background:var(--violet);display:grid;place-items:center;font-size:62px;font-weight:700;line-height:1;box-shadow:0 20px 40px -16px rgba(75,57,237,.8);animation:bob 5s ease-in-out infinite}
+.now{position:absolute;right:-2%;bottom:14%;background:#fff;color:var(--ink);border-radius:18px;padding:12px 16px;box-shadow:0 20px 40px -20px rgba(0,0,0,.6);min-width:210px}
+.now small{display:flex;align-items:center;gap:8px;font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--violet)}
+.now small::before{content:"";width:8px;height:8px;border-radius:50%;background:#ee3f13;animation:pulse 1.4s ease-in-out infinite}
+.now b{display:block;font-size:15px;margin-top:4px;transition:opacity .3s}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes bob{50%{transform:translateY(-10px)}}
+@keyframes pulse{50%{opacity:.3}}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:clamp(40px,5vw,72px);border-top:1px solid rgba(255,255,255,.14)}
+.stats div{padding:22px 20px 0 0}
+.stats div+div{padding-left:20px;border-left:1px solid rgba(255,255,255,.14)}
+.stats b{display:block;font-size:clamp(26px,2.6vw,38px);letter-spacing:-.03em;line-height:1.1}
+.stats span{font-size:14px;color:#a9a7bb}
+.stats .lm b{color:var(--lime)}
+
+/* alpha generation */
+.gen-g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,96px)}
+.year{font-size:clamp(72px,11vw,160px);font-weight:700;letter-spacing:-.05em;line-height:.85;color:var(--violet)}
+.gen h2{margin:18px 0 22px}
+.gen .lead+.lead{margin-top:14px}
+.needs{list-style:none;margin:0;padding:0;border-top:1.5px solid var(--ink)}
+.needs li{display:grid;grid-template-columns:56px minmax(0,1fr);gap:18px;padding:22px 0;border-bottom:1px solid var(--line)}
+.needs i{width:56px;height:56px;border-radius:18px;display:grid;place-items:center;font-style:normal;padding:14px}
+.needs h3{font-size:21px;letter-spacing:-.02em;margin-bottom:4px}
+.needs p{color:var(--soft);font-size:16px}
+
+/* pillars */
+.pillars{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:clamp(32px,4vw,52px)}
+.pil{background:var(--dark);color:#fff;border-radius:32px;overflow:hidden;display:flex;flex-direction:column}
+.pil .pic{aspect-ratio:4/3;display:grid;place-items:center;padding:22px 22px 0;background:radial-gradient(circle at 50% 70%,var(--c,#4b39ed),transparent 65%)}
+.pil .pic img{max-height:100%;width:auto;filter:drop-shadow(0 24px 30px rgba(0,0,0,.45));transition:transform .5s}
+.pil:hover .pic img{transform:translateY(-6px) rotate(-1.5deg)}
+.pil .bd{padding:24px 28px 30px}
+.pil .k{display:inline-block;font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;padding:5px 12px;border-radius:999px;background:var(--c);color:var(--kc,#fff);margin-bottom:16px}
+.pil h3{font-size:clamp(24px,2.2vw,30px);margin-bottom:10px}
+.pil p{color:#b4b2c7;font-size:16px}
+
+/* manifest */
+.mf{background:var(--violet);color:#fff}
+.mf .kick{color:var(--lime)}
+.mf-in{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:clamp(24px,5vw,80px)}
+.mf-hd{position:sticky;top:110px;align-self:start}
+.mf-hd h2{font-size:clamp(36px,4.6vw,60px);margin-bottom:18px}
+.mf-hd p{color:#d8d3ff;font-size:18px}
+.rl{list-style:none;margin:0;padding:0;border-top:1px solid rgba(255,255,255,.22)}
+.rl li{display:grid;grid-template-columns:56px minmax(0,1fr);gap:12px;padding:clamp(22px,2.6vw,34px) 0;border-bottom:1px solid rgba(255,255,255,.22);opacity:.3;transition:opacity .6s}
+.rl li.in{opacity:1}
+.rn{font-size:15px;font-weight:600;color:var(--lime);padding-top:.7em}
+.rl h3{font-size:clamp(28px,3.8vw,52px);margin-bottom:10px}
+.rl p{color:#dcd8ff;max-width:32em}
+
+/* compare */
+.cmp{margin-top:clamp(32px,4vw,52px);border-top:1.5px solid var(--ink)}
+.cmp .hd,.cmp .r{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:24px}
+.cmp .hd{padding:16px 0;font-size:13px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--soft);border-bottom:1px solid var(--line)}
+.cmp .hd span+span{color:var(--violet)}
+.cmp .r{padding:22px 0;border-bottom:1px solid var(--line);align-items:start}
+.cmp .was{color:var(--soft);text-decoration:line-through;text-decoration-color:rgba(18,17,24,.25)}
+.cmp .now2{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px}
+.cmp .now2 i{font-style:normal;font-weight:700;color:var(--violet);font-size:20px;line-height:1.2}
+.cmp .now2 b{display:block;font-size:20px;letter-spacing:-.02em}
+.cmp .now2 span{color:var(--soft);font-size:16px}
+
+/* timeline */
+.why{background:var(--dark);color:#fff}
+.why .kick{color:#a9a7bb}
+.why h2{max-width:16em}
+.tl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:clamp(36px,5vw,64px);border-top:1px solid rgba(255,255,255,.16)}
+.tl li{list-style:none;padding:28px 22px 0 0;position:relative}
+.tl li+li{padding-left:22px;border-left:1px solid rgba(255,255,255,.12)}
+.tl li::before{content:"";position:absolute;top:-6px;left:0;width:11px;height:11px;border-radius:50%;background:#fff}
+.tl li+li::before{left:-6px}
+.tl li:last-child::before{background:var(--lime);box-shadow:0 0 0 6px rgba(191,238,19,.2)}
+.tl ol{display:contents}
+.tl b{display:block;font-size:clamp(34px,3.6vw,52px);letter-spacing:-.04em;line-height:1;color:rgba(255,255,255,.35)}
+.tl li:last-child b{color:var(--lime)}
+.tl h3{font-size:19px;margin:14px 0 8px;letter-spacing:-.01em}
+.tl p{font-size:15px;color:#a9a7bb}
+.why .wide{margin-top:clamp(40px,5vw,72px);border-radius:32px;overflow:hidden;aspect-ratio:21/8}
+.why .wide img{width:100%;height:100%;object-fit:cover;object-position:50% 35%}
+
+/* program */
+.stg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:clamp(32px,4vw,52px)}
+.st{background:#fff;border-radius:26px;overflow:hidden;border:0;padding:0;text-align:left;font:inherit;color:inherit;cursor:pointer;transition:transform .2s,box-shadow .2s;outline-offset:3px}
+.st:hover{transform:translateY(-4px);box-shadow:0 22px 40px -26px rgba(18,17,24,.4)}
+.st .pic{aspect-ratio:16/10;overflow:hidden}
+.st .pic img{width:100%;height:100%;object-fit:cover}
+.st .bd{padding:18px 20px 22px}
+.st .tt{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:8px}
+.st h3{font-size:22px}
+.st .tt span{font-size:13px;font-weight:600;color:var(--violet);white-space:nowrap}
+.st p{font-size:15px;color:var(--soft)}
+.st.on{box-shadow:inset 0 0 0 2px var(--violet)}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:clamp(32px,4vw,48px) 0 14px}
+.tab{border:1.5px solid var(--ink);background:transparent;border-radius:999px;padding:8px 16px;font:600 15px "Fixel Display",sans-serif;cursor:pointer;color:var(--ink)}
+.tab.on{background:var(--ink);color:#fff}
+.tab .s{font-weight:500;opacity:.6;margin-left:6px}
+.gcard{background:#fff;border-radius:32px;padding:clamp(22px,3vw,40px);display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr);gap:clamp(20px,3vw,40px)}
+.gcard .gk{font-size:13px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--violet)}
+.gcard h3{font-size:clamp(28px,3vw,40px);margin:12px 0 14px}
+.gcard .res{margin-top:22px;background:var(--lime);border-radius:20px;padding:16px 18px}
+.gcard .res small{display:block;font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase}
+.gcard .res b{font-size:17px}
+.subs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-content:start}
+.sub{border:1px solid var(--line);border-radius:20px;padding:16px 18px}
+.sub .tg{font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase}
+.sub .tg.cr{color:#d9480f}.sub .tg.en{color:#2f8a12}.sub .tg.ai{color:var(--violet)}
+.sub h4{margin:4px 0 4px;font-size:18px;letter-spacing:-.01em}
+.sub p{font-size:14px;color:var(--soft)}
+.pnote{font-size:14px;color:var(--soft);margin-top:14px}
+
+/* projects */
+.proj{background:var(--cream2)}
+.proj-g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
+.proj .ph{border-radius:32px;overflow:hidden;aspect-ratio:4/3.4}
+.proj .ph img{width:100%;height:100%;object-fit:cover}
+.track{list-style:none;margin:28px 0 0;padding:0;counter-reset:t}
+.track li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:16px;padding:16px 0;border-bottom:1px solid var(--line)}
+.track li::before{counter-increment:t;content:counter(t);width:44px;height:44px;border-radius:50%;background:var(--ink);color:var(--lime);display:grid;place-items:center;font-weight:700}
+.track h3{font-size:20px;margin-bottom:2px}
+.track p{color:var(--soft);font-size:16px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+.chips span{background:#fff;border-radius:999px;padding:8px 14px;font-size:14px;font-weight:500}
+.chips small{display:block;width:100%;font-size:13px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--soft);margin-bottom:2px}
+
+/* parents */
+.pcards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:clamp(32px,4vw,52px)}
+.pc{background:#fff;border-radius:26px;padding:24px}
+.pc i{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;padding:13px;margin-bottom:22px}
+.pc h3{font-size:21px;letter-spacing:-.02em;margin-bottom:8px}
+.pc p{font-size:15px;color:var(--soft)}
+.pc.hot{background:var(--lime)}.pc.hot p{color:#3a4a00}
+.duo{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:14px;margin-top:14px}
+.ms{background:var(--dark);color:#fff;border-radius:32px;padding:clamp(24px,3vw,40px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:center;overflow:hidden}
+.ms small,.dp small{font-size:13px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--lime)}
+.ms h3,.dp h3{font-size:clamp(26px,2.6vw,34px);margin:10px 0 12px}
+.ms p{color:#b4b2c7;font-size:16px}
+.ms ul{list-style:none;padding:0;margin:18px 0 0;display:flex;flex-wrap:wrap;gap:6px}
+.ms li{font-size:13px;border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:6px 12px}
+.dash{background:#22212b;border-radius:20px;padding:16px;display:grid;gap:10px;font-size:12px}
+.dash .kp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.dash .kp div{background:#2c2b37;border-radius:12px;padding:10px}
+.dash .kp div:first-child{background:var(--violet)}
+.dash .kp small{display:block;color:#b4b2c7;font-size:10px;letter-spacing:0;text-transform:none;font-weight:500}
+.dash .kp div:first-child small{color:#dcd8ff}
+.dash .kp b{font-size:20px}
+.dash .bars{background:#2c2b37;border-radius:12px;padding:10px;display:flex;align-items:end;gap:6px;height:90px}
+.dash .bars i{flex:1;background:var(--lime);border-radius:4px 4px 2px 2px;height:4%;transition:height 1s cubic-bezier(.2,.8,.2,1)}
+.dash.live .bars i{height:var(--h)}
+.dp{background:linear-gradient(135deg,var(--violet),#7c6cff 55%,var(--lime));color:#fff;border-radius:32px;padding:clamp(24px,3vw,40px);display:flex;flex-direction:column}
+.dp small{color:#fff}
+.dp p{color:#eeebff;font-size:16px}
+.dp .paper{margin-top:auto;padding-top:22px}
+.dp .paper div{background:#fffdf7;color:var(--ink);border-radius:14px;padding:16px 18px;box-shadow:0 20px 40px -20px rgba(20,10,80,.6);transform:rotate(-2deg);display:grid;gap:2px;text-align:center}
+.dp .paper b{font-size:22px;letter-spacing:-.02em}
+.dp .paper span{font-size:12px;color:var(--soft)}
+.dp .paper em{font-style:normal;font-size:16px;font-weight:600;border-bottom:1px solid var(--line);padding:6px 0 4px;margin:4px 20px}
+
+/* trust */
+.trust{background:var(--cream2)}
+.tr4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1.5px solid var(--ink);margin-top:clamp(28px,4vw,48px)}
+.tr4 div{padding:22px 20px 0 0}
+.tr4 div+div{padding-left:20px;border-left:1px solid var(--line)}
+.tr4 b{display:block;font-size:clamp(34px,4vw,56px);letter-spacing:-.04em;line-height:1}
+.tr4 p{font-size:15px;color:var(--soft);margin-top:10px}
+.revs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:clamp(40px,5vw,64px)}
+.rev{margin:0;background:#fff;border-radius:26px;padding:24px;display:flex;flex-direction:column;gap:18px}
+.rev .st5{color:#f2a900;letter-spacing:2px;font-size:14px}
+.rev p{font-size:16px;flex:1}
+.rev cite{font-style:normal;font-weight:600;font-size:15px}
+.rev:nth-child(1){background:var(--dark);color:#fff}
+.rev:nth-child(1) p{font-size:20px;font-weight:600;letter-spacing:-.01em;line-height:1.3}
+.gal{display:grid;grid-template-columns:2fr 1fr 1fr;grid-template-rows:200px 200px;gap:14px;margin-top:14px}
+.gal div{border-radius:26px;overflow:hidden}
+.gal div:first-child{grid-row:span 2}
+.gal img{width:100%;height:100%;object-fit:cover}
+
+/* prices */
+.ptabs{display:inline-flex;border:1.5px solid var(--ink);border-radius:999px;padding:4px;gap:4px;margin-top:clamp(28px,4vw,44px)}
+.ptabs button{border:0;background:transparent;border-radius:999px;padding:9px 16px;font:600 15px "Fixel Display",sans-serif;cursor:pointer;color:var(--ink)}
+.ptabs button.on{background:var(--ink);color:#fff}
+.pr3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:16px}
+.pr{background:#fff;border-radius:26px;padding:24px 26px;display:flex;flex-direction:column}
+.pr .h{display:flex;justify-content:space-between;align-items:center;font-weight:600}
+.pr .off{background:var(--lime);color:var(--ink);border-radius:999px;padding:3px 10px;font-size:13px;font-weight:700}
+.pr .sum{font-size:clamp(38px,4vw,52px);font-weight:700;letter-spacing:-.04em;margin:18px 0 4px}
+.pr .sum small{font-size:15px;font-weight:500;color:var(--soft);letter-spacing:0;margin-left:4px}
+.pr .n{font-size:15px;color:var(--soft)}
+.pr.hit{background:var(--violet);color:#fff}.pr.hit .n,.pr.hit .sum small{color:#dcd8ff}
+.ptime{margin-top:14px;font-size:15px;color:var(--soft)}
+.ptime b{color:var(--ink);font-weight:600}
+
+/* trial */
+.trial-box{background:var(--dark);color:#fff;border-radius:40px;overflow:hidden;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)}
+.trial-box .ph{position:relative;min-height:420px}
+.trial-box .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.trial-box .ph span{position:absolute;left:20px;bottom:20px;right:20px;max-width:300px;background:var(--lime);color:var(--ink);border-radius:18px;padding:14px 16px;font-weight:600;font-size:15px;line-height:1.35}
+.trial-in{padding:clamp(26px,4vw,56px)}
+.trial-in h2{font-size:clamp(34px,4vw,54px)}
+.trial-in>p{color:#b4b2c7;margin-top:12px}
+.steps{list-style:none;padding:0;margin:22px 0 26px;display:grid;gap:10px}
+.steps li{display:flex;gap:12px;font-size:15px;color:#dcdbe8}
+.steps li::before{content:"α";color:var(--lime);font-weight:700}
+form{display:grid;gap:12px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+label{display:grid;gap:6px;font-size:13px;font-weight:600;color:#cfcde0}
+input,select{font:500 16px "Fixel Display",sans-serif;background:#22212b;border:1px solid rgba(255,255,255,.14);border-radius:14px;color:#fff;padding:14px;min-height:52px;width:100%}
+input::placeholder{color:#76748a}
+input:focus,select:focus{outline:2px solid var(--lime);outline-offset:0;border-color:transparent}
+.chk{display:flex;align-items:center;gap:10px;font-weight:500;font-size:13px;color:#a9a7bb}
+.chk input{width:18px;height:18px;min-height:0;accent-color:var(--lime)}
+.ok{font-size:15px;color:var(--lime);min-height:1.2em}
+.fnote{font-size:13px;color:#76748a}
+
+/* faq */
+.faq-g{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:clamp(24px,5vw,80px)}
+.faq-g h2{position:sticky;top:110px;align-self:start}
+details{border-bottom:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:16px;padding:20px 0;font-size:19px;font-weight:600;letter-spacing:-.01em}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--violet);font-size:26px;line-height:1;transition:transform .2s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{padding:0 40px 22px 0;color:var(--soft)}
+
+/* final + footer */
+.final{background:var(--dark);color:#fff}
+.final .in{display:flex;align-items:end;justify-content:space-between;gap:32px;flex-wrap:wrap;padding-bottom:clamp(40px,5vw,64px);border-bottom:1px solid rgba(255,255,255,.14)}
+.final h2{font-size:clamp(38px,5.4vw,76px);max-width:12em}
+footer{display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;gap:24px;padding-top:36px;font-size:15px;color:#a9a7bb}
+footer h3{font-size:16px;color:#fff;margin-bottom:10px;letter-spacing:-.01em}
+footer a{text-decoration:none}footer a:hover{color:#fff}
+.note{grid-column:1/-1;font-size:12px;color:#6f6d82;margin-top:16px}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(24px);transition:opacity .8s ease,transform .8s ease}
+.rv.in{opacity:1;transform:none}
+
+@media(max-width:1000px){
+ .nav{display:none}
+ .hero-g,.gen-g,.mf-in,.proj-g,.faq-g,.trial-box,.gcard,.duo,.ms{grid-template-columns:minmax(0,1fr)}
+ .hero-art{max-width:440px;justify-self:center}
+ .stats,.tl,.tr4{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .stats div:nth-child(3),.tl li:nth-child(3),.tr4 div:nth-child(3){border-left:0;padding-left:0}
+ .tl li:nth-child(3)::before{left:0}
+ .pillars,.revs{grid-template-columns:minmax(0,1fr)}
+ .stg,.pcards{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .mf-hd,.faq-g h2{position:static}
+ .pr3{grid-template-columns:minmax(0,1fr)}
+ footer{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .why .wide{aspect-ratio:16/9}
+}
+@media(max-width:600px){
+ body{font-size:16px}
+ .top .btn{display:none}
+ .cta .btn{flex:1 1 100%}
+ .stats b{font-size:24px}
+ .stg,.pcards,.subs,.two{grid-template-columns:minmax(0,1fr)}
+ .cmp .hd{display:none}
+ .cmp .r{grid-template-columns:minmax(0,1fr);gap:6px}
+ .gal{grid-template-columns:1fr 1fr;grid-template-rows:180px 120px 120px}
+ .gal div:first-child{grid-column:span 2;grid-row:auto}
+ .gal div:nth-child(n+4){display:none}
+ .ptabs{display:flex;flex-wrap:wrap;border-radius:22px}
+ .ptabs button{flex:1 1 auto}
+ .trial-box{border-radius:28px}
+ .trial-box .ph{min-height:260px}
+ .hero-art .alpha{width:72px;height:72px;font-size:46px;border-radius:22px}
+ .now{min-width:0;max-width:60%}
+ footer{grid-template-columns:minmax(0,1fr)}
+ .tl b{font-size:30px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv,.rl li{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-ai" viewBox="0 0 64 64"><path d="M28 6c2 12 6 16 18 18-12 2-16 6-18 18-2-12-6-16-18-18 12-2 16-6 18-18z" fill="currentColor"/><path d="M48 36c1 6 3 8 9 9-6 1-8 3-9 9-1-6-3-8-9-9 6-1 8-3 9-9z" fill="currentColor"/><circle cx="14" cy="50" r="4" fill="currentColor"/></symbol>
+    <symbol id="i-cr" viewBox="0 0 64 64"><path d="M32 6C17 6 6 17 6 31s11 27 24 27c5 0 6-3 5-6-1-4 0-7 5-7h6c7 0 12-5 12-12C58 18 46 6 32 6z" fill="currentColor"/><circle cx="20" cy="26" r="5" style="fill:var(--dot,#fff)"/><circle cx="32" cy="17" r="5" style="fill:var(--dot,#fff)"/><circle cx="45" cy="24" r="5" style="fill:var(--dot,#fff)"/><circle cx="18" cy="40" r="5" style="fill:var(--dot,#fff)"/></symbol>
+    <symbol id="i-en" viewBox="0 0 64 64"><g fill="currentColor"><rect x="27" y="4" width="10" height="14" rx="3"/><rect x="27" y="46" width="10" height="14" rx="3"/><rect x="4" y="27" width="14" height="10" rx="3"/><rect x="46" y="27" width="14" height="10" rx="3"/><rect x="27" y="4" width="10" height="14" rx="3" transform="rotate(45 32 32)"/><rect x="27" y="46" width="10" height="14" rx="3" transform="rotate(45 32 32)"/><rect x="4" y="27" width="14" height="10" rx="3" transform="rotate(45 32 32)"/><rect x="46" y="27" width="14" height="10" rx="3" transform="rotate(45 32 32)"/><circle cx="32" cy="32" r="18"/></g><circle cx="32" cy="32" r="7" fill="#fff"/></symbol>
+    <symbol id="g1" viewBox="0 0 64 64"><path d="M8 16h12l4 5h8l4-5h20a4 4 0 0 1 4 4v10a4 4 0 0 1-4 4H36l-4 5h-8l-4-5H8a4 4 0 0 1-4-4V20a4 4 0 0 1 4-4z" fill="currentColor"/><path d="M8 38h12l4 5h8l4-5h12a4 4 0 0 1 4 4v6a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4v-6a4 4 0 0 1 4-4z" fill="currentColor" opacity=".55"/><rect x="12" y="23" width="20" height="4" rx="2" fill="#fff"/></symbol>
+    <symbol id="g2" viewBox="0 0 64 64"><rect x="6" y="26" width="52" height="30" rx="5" fill="currentColor"/><path d="M6 14l48-8 2 12-48 8z" fill="currentColor"/><path d="M14 13l6 11M26 11l6 11M38 9l6 11" stroke="#fff" stroke-width="4"/><path d="M28 34v14l12-7z" fill="#fff"/></symbol>
+    <symbol id="g3" viewBox="0 0 64 64"><path d="M4 30h4M56 30h4" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><path d="M8 20h48a4 4 0 0 1 4 4v14a8 8 0 0 1-8 8H40l-4-6h-8l-4 6H12a8 8 0 0 1-8-8V24a4 4 0 0 1 4-4z" fill="currentColor"/><circle cx="20" cy="32" r="6" fill="#fff"/><circle cx="44" cy="32" r="6" fill="#fff"/></symbol>
+    <symbol id="g4" viewBox="0 0 64 64"><rect x="4" y="10" width="56" height="44" rx="7" fill="currentColor"/><circle cx="12" cy="17" r="2.5" fill="#fff"/><circle cx="19" cy="17" r="2.5" fill="#fff"/><path d="M14 30l9 7-9 7" stroke="#fff" stroke-width="4.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><rect x="28" y="42" width="16" height="4.5" rx="2" fill="#fff"/></symbol>
+    <symbol id="g5" viewBox="0 0 64 64"><path d="M32 4l26 14-26 14L6 18z" fill="currentColor" opacity=".55"/><path d="M6 18l26 14v28L6 46z" fill="currentColor"/><path d="M58 18L32 32v28l26-14z" fill="currentColor" opacity=".8"/></symbol>
+    <symbol id="g6" viewBox="0 0 64 64"><path d="M16 16h32c8 0 12 6 13 14l2 14c1 8-7 12-12 6l-6-6H19l-6 6c-5 6-13 2-12-6l2-14c1-8 5-14 13-14z" fill="currentColor"/><path d="M18 26v12M12 32h12" stroke="#fff" stroke-width="4.5" stroke-linecap="round"/><circle cx="44" cy="28" r="3.5" fill="#fff"/><circle cx="50" cy="35" r="3.5" fill="#fff"/></symbol>
+    <symbol id="g7" viewBox="0 0 64 64"><path d="M32 4c10 8 14 20 12 34H20C18 24 22 12 32 4z" fill="currentColor"/><circle cx="32" cy="22" r="6" fill="#fff"/><path d="M20 30l-10 12 2 6 9-4zM44 30l10 12-2 6-9-4z" fill="currentColor" opacity=".7"/><path d="M25 42h14l-3 14h-8z" fill="currentColor" opacity=".45"/></symbol>
+    <symbol id="g8" viewBox="0 0 64 64"><path d="M18 6h28v14c0 9-6 16-14 16s-14-7-14-16z" fill="currentColor"/><path d="M18 12H8c0 10 5 15 12 15M46 12h10c0 10-5 15-12 15" stroke="currentColor" stroke-width="5" fill="none"/><rect x="28" y="36" width="8" height="10" fill="currentColor"/><rect x="18" y="46" width="28" height="10" rx="3" fill="currentColor"/><path d="M32 13l2.5 5 5.5.8-4 3.9 1 5.5-5-2.6-5 2.6 1-5.5-4-3.9 5.5-.8z" fill="#fff"/></symbol>
+    <symbol id="p1" viewBox="0 0 64 64"><rect x="6" y="36" width="12" height="20" rx="3" fill="currentColor" opacity=".5"/><rect x="26" y="24" width="12" height="32" rx="3" fill="currentColor" opacity=".75"/><rect x="46" y="10" width="12" height="46" rx="3" fill="currentColor"/></symbol>
+    <symbol id="p2" viewBox="0 0 64 64"><path d="M32 4l24 9v17c0 15-10 25-24 30C18 55 8 45 8 30V13z" fill="currentColor"/><path d="M21 32l8 8 15-16" stroke="#fff" stroke-width="5.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="p3" viewBox="0 0 64 64"><rect x="4" y="24" width="56" height="30" rx="5" fill="currentColor"/><rect x="10" y="12" width="14" height="14" rx="4" fill="currentColor"/><rect x="40" y="12" width="14" height="14" rx="4" fill="currentColor"/><rect x="4" y="38" width="56" height="4" fill="#fff" opacity=".35"/></symbol>
+    <symbol id="p4" viewBox="0 0 64 64"><path d="M20 4h10l2 16-8 4zM44 4H34l-2 16 8 4z" fill="currentColor" opacity=".55"/><circle cx="32" cy="40" r="20" fill="currentColor"/><circle cx="32" cy="40" r="12" fill="#fff" opacity=".9"/><path d="M32 33l2.4 4.8 5.3.8-3.8 3.7.9 5.3-4.8-2.5-4.8 2.5.9-5.3-3.8-3.7 5.3-.8z" fill="currentColor"/></symbol>
+    <symbol id="w1" viewBox="0 0 64 64"><rect x="6" y="10" width="52" height="46" rx="8" fill="currentColor"/><rect x="6" y="10" width="52" height="12" rx="6" fill="currentColor" opacity=".6"/><rect x="16" y="4" width="6" height="12" rx="3" fill="currentColor"/><rect x="42" y="4" width="6" height="12" rx="3" fill="currentColor"/><rect x="14" y="30" width="10" height="8" rx="2" fill="#fff"/><rect x="27" y="30" width="10" height="8" rx="2" fill="#fff"/><rect x="40" y="30" width="10" height="8" rx="2" fill="#fff" opacity=".5"/><rect x="14" y="42" width="10" height="8" rx="2" fill="#fff" opacity=".5"/></symbol>
+    <symbol id="w2" viewBox="0 0 64 64"><rect x="4" y="8" width="56" height="36" rx="6" fill="currentColor"/><rect x="10" y="14" width="44" height="24" rx="3" fill="#fff" opacity=".9"/><rect x="24" y="44" width="16" height="8" fill="currentColor"/><rect x="14" y="52" width="36" height="6" rx="3" fill="currentColor"/></symbol>
+    <symbol id="w4" viewBox="0 0 64 64"><path d="M36 2L10 36h18l-4 26 30-38H34z" fill="currentColor"/></symbol><symbol id="w3" viewBox="0 0 64 64"><circle cx="20" cy="20" r="10" fill="currentColor"/><circle cx="44" cy="20" r="10" fill="currentColor" opacity=".6"/><path d="M2 56c0-12 8-20 18-20s18 8 18 20z" fill="currentColor"/><path d="M26 56c0-12 8-20 18-20s18 8 18 20z" fill="currentColor" opacity=".6"/></symbol>
+  </defs>
+</svg>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#top"><i>α</i><span><b>IT STEP Alpha</b><small>раніше Мала Комп'ютерна Академія</small></span></a>
+    <nav class="nav" aria-label="Розділи">
+      <a href="#gen">Покоління Альфа</a><a href="#manifest">Маніфест</a><a href="#program">Програма</a><a href="#parents">Батькам</a><a href="#price">Вартість</a><a href="#faq">Питання</a>
+    </nav>
+    <a class="btn lime" href="#trial">Пробний урок</a>
+  </div>
+</header>
+
+<main>
+<section class="hero" id="top">
+  <div class="wrap">
+    <div class="hero-g">
+      <div>
+        <span class="badge"><b>Нова назва</b>Раніше — Мала Комп'ютерна Академія</span>
+        <h1>IT STEP <em>Alpha</em></h1>
+        <p class="sub">Академія для покоління Альфа</p>
+        <p class="lead">Діти <b>1–8 класів</b> створюють власні ігри, роботів, мультфільми й сайти. Програмують, конструюють і працюють зі штучним інтелектом. <b>4 корпуси в Києві та онлайн.</b></p>
+        <div class="cta">
+          <a class="btn lime" href="#trial">Безкоштовний пробний урок <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a class="btn ghost" href="#program">Подивитися програму</a>
+        </div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="ring"></div>
+        <div class="ph"><img src="img/hand-up.webp" alt="" fetchpriority="high"></div>
+        <div class="alpha">α</div>
+        <div class="now"><small>Зараз на занятті</small><b id="now">Гра в Roblox Studio · 5 грейд</b></div>
+      </div>
+    </div>
+    <div class="stats">
+      <div><b>З 1999 року</b><span>досвід в IT-освіті</span></div>
+      <div><b>4.9 ★</b><span>600 відгуків у Google</span></div>
+      <div><b>4 корпуси</b><span>у Києві та онлайн</span></div>
+      <div class="lm"><b>Енерго&shy;незалежно</b><span>генератори та автономне опалення</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band gen" id="gen">
+  <div class="wrap gen-g">
+    <div class="rv">
+      <span class="kick">Хто такі Альфа</span>
+      <div class="year">2010+</div>
+      <h2 class="h2">Ваша дитина зростає разом із&nbsp;технологіями</h2>
+      <p class="lead">Покоління Альфа — діти, народжені після 2010 року. Планшет, голосовий помічник і ШІ для них звичні з раннього дитинства.</p>
+      <p class="lead">Саме тому їм важливо навчитися створювати власне: від першої гри до робота, який виконує їхню програму.</p>
+    </div>
+    <ul class="needs rv">
+      <li><i style="background:var(--lime);color:var(--ink)"><svg class="ico"><use href="#g8"/></svg></i><div><h3>Бачити результат</h3><p>Кожен предмет завершується підсумковим проєктом, який можна показати друзям і родині.</p></div></li>
+      <li><i style="background:var(--violet);color:#fff"><svg class="ico"><use href="#g5"/></svg></i><div><h3>Вчитися граючи</h3><p>Програма побудована на гейміфікації та практиці, тому на заняття хочеться повертатися.</p></div></li>
+      <li><i style="background:var(--ink);color:var(--lime)"><svg class="ico"><use href="#i-ai"/></svg></i><div><h3>Думати самостійно</h3><p>Спершу власна ідея, потім ШІ як помічник, який допомагає її розвинути.</p></div></li>
+      <li><i style="background:#fff;color:var(--violet)"><svg class="ico"><use href="#i-cr"/></svg></i><div><h3>Пробувати різне</h3><p>Щороку 4–6 предметів: від мультиплікації й дизайну до робототехніки та Python.</p></div></li>
+    </ul>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0">
+  <div class="wrap">
+    <span class="kick">Три напрями</span>
+    <h2 class="h2">Творчість, технології та&nbsp;ШІ в&nbsp;кожному грейді</h2>
+    <p class="lead" style="margin-top:18px">Кожен грейд поєднує всі три напрями, щоб дитина могла розкрити свій потенціал і зрозуміти, що їй найбільше до вподоби.</p>
+    <div class="pillars">
+      <article class="pil rv" style="--c:#ee6a13"><div class="pic"><img src="img/m2.webp" alt="3D-світ, створений учнем"></div><div class="bd"><span class="k">Творчість</span><h3>Знаходять власний творчий стиль</h3><p>Ігри від Scratch до Unreal Engine, сайти, дизайн, анімація і повний цикл відеопродакшену.</p></div></article>
+      <article class="pil rv" style="--c:#4b39ed"><div class="pic"><img src="img/m3.webp" alt="Програма для робота LEGO"></div><div class="bd"><span class="k">Технології</span><h3>Збирають і програмують власні пристрої</h3><p>Роботи LEGO, розумні гаджети на MicroBit і Arduino, 3D-моделювання і друк, VR та AR, мобільні застосунки, Python і кібербезпека.</p></div></article>
+      <article class="pil rv" style="--c:#bfee13;--kc:#121118"><div class="pic"><img src="img/m1.webp" alt="Сайт і код, створені з ШІ"></div><div class="bd"><span class="k">Штучний інтелект</span><h3>Впевнено працюють із ШІ</h3><p>Генерують музику, відео й ілюстрації, пишуть промпти, а в старших грейдах створюють власного ШІ-помічника.</p></div></article>
+    </div>
+  </div>
+</section>
+
+<section class="band mf" id="manifest">
+  <div class="wrap mf-in">
+    <div class="mf-hd">
+      <span class="kick">Маніфест Альфа</span>
+      <h2>Шість правил наших занять</h2>
+      <p>Вони однакові для першокласника і для восьмикласника. Змінюються тільки інструменти.</p>
+    </div>
+    <ol class="rl">
+      <li><span class="rn">01</span><div><h3>Спочатку думаю сам.</h3><p>Учень пропонує власну ідею, а потім разом зі ШІ розвиває її й перевіряє.</p></div></li>
+      <li><span class="rn">02</span><div><h3>Створюю своє.</h3><p>Ігри, мультфільми, роботи й сайти, якими можна поділитися з друзями та родиною.</p></div></li>
+      <li><span class="rn">03</span><div><h3>Баг — це підказка.</h3><p>Помилка показує, що варто змінити. Знайшов, виправив, запустив знову.</p></div></li>
+      <li><span class="rn">04</span><div><h3>Перевіряю, перш ніж довіряти.</h3><p>Відповіді ШІ й інформацію з інтернету звіряємо з іншими джерелами.</p></div></li>
+      <li><span class="rn">05</span><div><h3>Можу пояснити — отже, розумію.</h3><p>Учень розповідає, як працює його код чи модель, крок за кроком.</p></div></li>
+      <li><span class="rn">06</span><div><h3>Разом виходить краще.</h3><p>У командних проєктах кожен має свою роль. Хто розібрався швидше, підказує іншим.</p></div></li>
+    </ol>
+  </div>
+</section>
+
+<section class="band" id="how">
+  <div class="wrap">
+    <span class="kick">Чим ми відрізняємось</span>
+    <h2 class="h2">Ті самі технології. <span class="hl">Інший підхід.</span></h2>
+    <div class="cmp rv">
+      <div class="hd"><span>Звичний формат</span><span>IT STEP Alpha</span></div>
+      <div class="r"><span class="was">Гурток з одного напряму</span><div class="now2"><i>α</i><div><b>Шлях з 1 по 8 грейд</b><span>4–6 предметів щороку, програма росте разом з учнем.</span></div></div></div>
+      <div class="r"><span class="was">Готові ігри й застосунки</span><div class="now2"><i>α</i><div><b>Власні проєкти</b><span>Ігри, відео, роботи й застосунки, створені своїми руками.</span></div></div></div>
+      <div class="r"><span class="was">ШІ забороняють або ігнорують</span><div class="now2"><i>α</i><div><b>ШІ як помічник</b><span>Вчимо працювати з ним свідомо і безпечно в кожному грейді.</span></div></div></div>
+      <div class="r"><span class="was">Лекції й конспекти</span><div class="now2"><i>α</i><div><b>Гра і практика</b><span>Ігрова форма й практичні завдання на кожному занятті.</span></div></div></div>
+      <div class="r"><span class="was">Оцінки тільки в щоденнику</span><div class="now2"><i>α</i><div><b>Усе в MyStat</b><span>Записи уроків, домашні завдання, оцінки й відвідування в одному місці.</span></div></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="band why">
+  <div class="wrap">
+    <span class="kick">Чому нова назва</span>
+    <h2 class="h2">Кожне покоління відкриває свої технології. Ми поруч з&nbsp;1999&nbsp;року.</h2>
+    <ol class="tl">
+      <li><b>1999</b><h3>Комп'ютер удома</h3><p>IT STEP починає навчати дітей і дорослих.</p></li>
+      <li><b>2010-ті</b><h3>Інтернет і смартфони</h3><p>Діти вчаться створювати сайти, ігри й писати перший код.</p></li>
+      <li><b>2020-ті</b><h3>Роботи, 3D і ШІ</h3><p>У програмі з'являються робототехніка, VR, 3D-друк і генеративний ШІ.</p></li>
+      <li><b>Сьогодні</b><h3>IT STEP Alpha</h3><p>Ті самі корпуси, викладачі й програма. Нова назва для покоління, яке зростає разом із технологіями.</p></li>
+    </ol>
+    <div class="wide rv"><img src="img/circle-talk.webp" alt="Учні обговорюють проєкт з викладачем" loading="lazy"></div>
+  </div>
+</section>
+
+<section class="band" id="program">
+  <div class="wrap">
+    <span class="kick">Шлях Альфа</span>
+    <h2 class="h2">Від першого робота до&nbsp;власного стартапу</h2>
+    <p class="lead" style="margin-top:18px">Чотири етапи, вісім грейдів. Грейд відповідає класу дитини в школі.</p>
+    <div class="stg" id="stg"></div>
+    <div class="tabs" id="tabs" role="tablist" aria-label="Грейди"></div>
+    <div class="gcard" id="gcard" aria-live="polite"></div>
+    <p class="pnote">72 заняття на рік, 1 раз на тиждень. <a href="https://kyiv.itstep.org/small-computer-academy">Детальна програма кожного грейду</a></p>
+  </div>
+</section>
+
+<section class="band proj">
+  <div class="wrap proj-g">
+    <div class="ph rv"><img src="img/teacher-girls.webp" alt="Викладачка допомагає ученицям з проєктом" loading="lazy"></div>
+    <div>
+      <span class="kick">Підсумковий проєкт</span>
+      <h2 class="h2" style="font-size:clamp(32px,4vw,54px)">Кожен предмет завершується проєктом</h2>
+      <p class="lead" style="margin-top:16px">Учень готує і захищає особистий або командний проєкт, який може показати батькам, друзям і приймальній комісії.</p>
+      <ol class="track">
+        <li><div><h3>Ідея</h3><p>Вирішує, що саме зробить: гру, робота, сайт чи мультфільм.</p></div></li>
+        <li><div><h3>Створення</h3><p>Разом із викладачем крок за кроком доводить ідею до робочої версії.</p></div></li>
+        <li><div><h3>Захист</h3><p>Презентує проєкт групі та відповідає на запитання.</p></div></li>
+      </ol>
+      <div class="chips"><small>Soft skills, які прокачує кожен проєкт</small><span>Командна робота</span><span>Планування</span><span>Публічний виступ</span><span>Критичне мислення</span><span>Креативність</span><span>Відповідальність</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="parents">
+  <div class="wrap">
+    <span class="kick">Батькам</span>
+    <h2 class="h2">Що важливо батькам</h2>
+    <div class="pcards">
+      <article class="pc rv"><i style="background:var(--ink);color:var(--lime)"><svg class="ico"><use href="#p2"/></svg></i><h3>Безпека в мережі</h3><p>Діти вчаться берегти особисті дані, перевіряти інформацію й безпечно користуватися ШІ та інтернетом.</p></article>
+      <article class="pc rv"><i style="background:var(--lime);color:var(--ink)"><svg class="ico"><use href="#p3"/></svg></i><h3>Здоровий баланс</h3><p>Програмування чергується з конструюванням: учні збирають роботів, гаджети й 3D-моделі та бачать, як їхній код працює в реальному світі.</p></article>
+      <article class="pc rv"><i style="background:var(--violet);color:#fff"><svg class="ico"><use href="#w3"/></svg></i><h3>Увага кожному</h3><p>Викладач знає сильні сторони кожного учня і допомагає розвивати саме їх.</p></article>
+      <article class="pc hot rv"><i style="background:var(--ink);color:var(--lime)"><svg class="ico"><use href="#w4"/></svg></i><h3>Заняття за <span style="white-space:nowrap">будь-яких</span> умов</h3><p>Автономне опалення та генератори: у класах тепло й світло навіть під час відключень.</p></article>
+    </div>
+    <div class="duo">
+      <div class="ms rv">
+        <div>
+          <small>MyStat</small>
+          <h3>Власна навчальна платформа</h3>
+          <p>Записи уроків, домашні завдання, оцінки й матеріали зібрані в одному місці. Учень повторює тему в зручний час, а батьки стежать за успішністю та відвідуванням.</p>
+          <ul><li>Відеозаписи занять</li><li>Домашні завдання</li><li>Оцінки й відвідування</li><li>Матеріали уроків</li></ul>
+        </div>
+        <div class="dash" id="dash" aria-hidden="true">
+          <div class="kp"><div><small>Відвідуваність</small><b><span data-n="96">0</span>%</b></div><div><small>Середній бал</small><b><span data-n="11">0</span>/12</b></div><div><small>Домашні</small><b><span data-n="24">0</span>/25</b></div></div>
+          <div class="bars"><i style="--h:55%"></i><i style="--h:70%"></i><i style="--h:62%"></i><i style="--h:80%"></i><i style="--h:74%"></i><i style="--h:90%"></i><i style="--h:86%"></i><i style="--h:96%"></i></div>
+        </div>
+      </div>
+      <div class="dp rv">
+        <small>Після навчання</small>
+        <h3>Диплом міжнародного зразка</h3>
+        <p>Він стане перевагою при вступі до престижної школи чи університету.</p>
+        <div class="paper" aria-hidden="true"><div><span>IT STEP Alpha</span><b>Диплом</b><em>Ім'я Прізвище</em><span>Зразок</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band trust" id="reviews">
+  <div class="wrap">
+    <span class="kick">Чому нам довіряють</span>
+    <h2 class="h2">Нова назва. Той самий досвід.</h2>
+    <div class="tr4 rv">
+      <div><b>1999</b><p>Рік, з якого IT STEP навчає дітей і дорослих</p></div>
+      <div><b>ООН</b><p>Відзначила програму як одну з найкращих у світі для розвитку потенціалу</p></div>
+      <div><b>д.п.н.</b><p>Програму розроблено під керівництвом доктора педагогічних наук Дмитра Корчевського</p></div>
+      <div><b>4.9 ★</b><p>600 відгуків у Google</p></div>
+    </div>
+    <div class="revs" id="revs"></div>
+    <div class="gal rv">
+      <div><img src="img/girls-pc.webp" alt="Учениці працюють за комп'ютерами" loading="lazy"></div>
+      <div><img src="img/girl-orange.webp" alt="Учениця на занятті" loading="lazy"></div>
+      <div><img src="img/hands-up-2.webp" alt="Учні піднімають руки" loading="lazy"></div>
+      <div><img src="img/teen-code.webp" alt="Підлітки програмують гру" loading="lazy"></div>
+      <div><img src="img/online.webp" alt="Онлайн-заняття" loading="lazy"></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="price">
+  <div class="wrap">
+    <span class="kick">Вартість</span>
+    <h2 class="h2">Прозора ціна</h2>
+    <div class="ptabs" id="ptabs" role="tablist" aria-label="Формат навчання"></div>
+    <div class="pr3" id="pr3"></div>
+    <p class="ptime" id="ptime"></p>
+    <div class="chips"><span>72 заняття на рік</span><span>1 раз на тиждень</span><span>Групи до 18 учнів</span><span>MyStat</span><span>Диплом після навчання</span></div>
+  </div>
+</section>
+
+<section class="band" id="trial" style="padding-top:0">
+  <div class="wrap">
+    <div class="trial-box">
+      <div class="ph"><img src="img/teacher-tablet.webp" alt="Викладач з ученицею" loading="lazy"><span>Перший урок — перший власний проєкт. Ви побачите його того ж дня.</span></div>
+      <div class="trial-in">
+        <h2>Пробний урок безкоштовно</h2>
+        <p>Учень знайомиться з викладачем і групою та разом створює свій перший проєкт.</p>
+        <ul class="steps">
+          <li>Менеджер зателефонує і підбере зручний корпус і час</li>
+          <li>Після уроку розповімо про програму відповідного грейду</li>
+          <li>Допоможемо обрати формат і розклад</li>
+        </ul>
+        <form id="form" novalidate>
+          <div class="two">
+            <label for="f-name">Ваше ім'я<input id="f-name" name="name" autocomplete="name" placeholder="Олена" required></label>
+            <label for="f-phone">Телефон<input id="f-phone" name="phone" type="tel" autocomplete="tel" placeholder="+38 (0__) ___-__-__" required></label>
+          </div>
+          <div class="two">
+            <label for="f-grade">Клас дитини<select id="f-grade" name="grade"></select></label>
+            <label for="f-place">Де зручно<select id="f-place" name="place">
+              <option>вул. Закревського, 42 (Троєщина)</option>
+              <option>вул. Хорива, 11А (м. Контрактова площа)</option>
+              <option>вул. В. Черчилля, 29А (м. Дарниця)</option>
+              <option>просп. В. Івасюка, 10В</option>
+              <option>Онлайн</option>
+            </select></label>
+          </div>
+          <label class="chk" for="f-ok"><input id="f-ok" type="checkbox" checked> Погоджуюсь на обробку персональних даних</label>
+          <button class="btn lime" type="submit">Записатися на пробний урок</button>
+          <p class="ok" id="ok" role="status"></p>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="faq" style="padding-top:0">
+  <div class="wrap faq-g">
+    <h2 class="h2">Питання і&nbsp;відповіді</h2>
+    <div id="faqs"></div>
+  </div>
+</section>
+</main>
+
+<section class="band final">
+  <div class="wrap">
+    <div class="in">
+      <h2>Почніть із пробного уроку. Перший проєкт — того ж дня.</h2>
+      <a class="btn lime" href="#trial">Записатися безкоштовно</a>
+    </div>
+    <footer>
+      <div><a class="logo" href="#top" style="color:#fff"><i>α</i><span><b>IT STEP Alpha</b><small>раніше Мала Комп'ютерна Академія</small></span></a><p style="margin-top:14px">Академія ITSTEP, Київ. Навчаємо з 1999 року.</p></div>
+      <div><h3>Корпуси</h3><p>вул. Закревського, 42<br>вул. Хорива, 11А<br>вул. В. Черчилля, 29А<br>просп. В. Івасюка, 10В</p></div>
+      <div><h3>Приймальна комісія</h3><p><a href="tel:+380445372260">+38 (044) 537-22-60</a><br><a href="tel:+380737978820">+38 (073) 797-88-20</a><br>пн–пт: 10:00–19:00</p></div>
+      <div><h3>Пошта</h3><p><a href="mailto:office_kiev@itstep.org">office_kiev@itstep.org</a></p></div>
+      <p class="note">Концепт редизайну. Програму, ціни, відгуки й FAQ взято з kyiv.itstep.org/small-computer-academy. Форма в прототипі нікуди не надсилає заявку. Шрифт Fixel Display (MacPaw), ліцензія SIL OFL 1.1.</p>
+    </footer>
+  </div>
+</section>
+
+<script>
+const G=[
+ ['Перші ігри, мультфільми і роботи',[['ScratchLab','cr','Створення гри, мультфільму та історії у ScratchLab; основи блокового програмування у Tynker; озвучка персонажів; музика в Suno AI.'],['3D-мейкер','en','3D-сцени у стилі Minecraft; моделі з вокселів; робота з кольором і світлом.'],['Мультиплікація','ai','Інтерактивні мультфільми з Runway та Adobe Firefly.'],['LEGO Kids','en','Конструювання і програмування роботів Lego WeDo; алгоритми поведінки; ШІ Brickit.'],['SoundLab','ai','Подкасти в Spotify; генерація треків у Soundraw та Suno; саундтреки; обкладинки.'],['МегаАрт 2D','ai','Стікери, комікси, ілюстрації у Hotpot AI; оживлення персонажів у sketch.metademolab.com.']]],
+ ['Відео, роботи з датчиками і Minecraft',[['Reels Studio','ai','Відео для соцмереж з Pika Labs, Lumalabs AI; озвучка; Stop Motion; зйомка реклами.'],['RoboМайстер','en','Роботи з датчиками; програмування; ШІ Brickit.'],['CodeCraft','cr','Ігри в Minecraft Education; унікальні скіни.'],['3D-скульптинг','en','3D-фігури, анімація, підготовка до друку; Krea AI.'],['Дизайн-студія Express','cr','Логотипи, постери, міні-сайт у Adobe Express + ШІ.'],['МультіАйТі','ai','Створення мультсеріалу з Animatron, Kaiber, Genmo.']]],
+ ['Сайти з ШІ, VR та аркадні ігри',[['AI Design','ai','Сайти, блоги, портфоліо у Wix, Canva; ШІ Gamma, Jimdo.'],['Робототехніка AI','en','Lego Spike; сенсори; робосумо.'],['Ігровий дизайн','cr','Концепти у GIMP, Photoshop; сценарії для 2D-ігор.'],['3D Game Creator','cr','Ігри у Kodu, Struckd; сценарії з ChatGPT, Grok.'],['VR Lab','en','Моделювання у Tinkercad; VR-ігри у CoSpaces.'],['Arcade Lab','cr','Аркадні ігри у Construct 3, GDevelop.']]],
+ ['Перший Python і розумні гаджети',[['Smart Gadgets Lab','en','Гаджети на MicroBit; JavaScript; датчики.'],['PhotoLab','ai','Мобільна фотозйомка; Remini, Lensa AI.'],['Python AI','ai','Основи Python; інтерактивні ігри з ШІ.'],['DesignRoom 3D','cr','Інтер’єри у Roomstyler; VR-перегляд.'],['WEB Art','cr','Сайт-портфоліо (HTML5, CSS3); ШІ ChatGPT, DALL-E.'],['Minecraft AI','en','Просунуті скрипти, будівництво світів.']]],
+ ['Roblox, AR-застосунки й Arduino',[['Мобільні застосунки AR','en','AR-додатки, музичний плеєр із Suno AI.'],['Python Lab','en','Ігри, застосунки, боти; ChatGPT, DALL-E.'],['Roblox','cr','3D-гра в Roblox Studio; Lua-скрипти.'],['Concept Art','cr','Концепт-арт у Krita.'],['Блогінг','ai','Reels, TikTok; монтаж у CapCut; аватари HeyGen.'],['SmartTech Lab','en','Гаджети на Arduino, IoT-керування.']]],
+ ['Unreal Engine, вебдизайн і відеопродакшн',[['Unreal Engine','cr','Багаторівнева гра; ШІ-логіка; генерація контенту.'],['Digital Art','cr','Бренд-стиль у Illustrator, Inkscape; генерація елементів.'],['Вебдизайн','cr','Прототипи у Figma; сайти у Webflow.'],['VideoLab','cr','Повний цикл відеопродакшену у DaVinci Resolve.'],['Анімація та мультиплікація','ai','Короткий аніме-фільм; Toons.ai.'],['Python Pro Lab','en','ООП, Git, БД, автоматизація.']]],
+ ['Unity, Blender і власний стартап',[['AI-геймплей (Unity)','ai','Ігрові додатки; командна робота.'],['Стартап і фріланс','cr','Бізнес-ідея, стратегія, пітч.'],['Blender Pro','en','Полігональні об’єкти, VFX, Python-скрипти.'],['Інноваційні технології','ai','AR, блокчейн, ШІ-проєкти.'],['AI Assistant','ai','ШІ-помічник на Python + Dialogflow.']]],
+ ['Командні проєкти і кібербезпека',[['Design Teamwork','cr','Командний проєкт, айдентика, маркетинг.'],['Tech Teamwork','en','Розумні пристрої, 3D-друк, IoT.'],['Dev Teamwork','en','Командний сайт + мобільний застосунок.'],['Cybersecurity','en','Основи інформаційної безпеки, робота з паролями, шифруванням, захистом даних, етичний хакінг, кібергігієна та безпечна поведінка онлайн.']]]
+];
+const PR=[['Будні','1–8 клас','16:00–19:00',3940,17180,33670,false],['Вихідні','1–2 клас','09:00–12:00, 12:30–15:30, 16:00–19:00',3500,15280,29930,false],['Вихідні','3–8 клас','09:00–12:00, 12:30–15:30, 16:00–19:00',4150,18090,35470,true]];
+const RV=[['Дитина з величезним задоволенням чекає на заняття і вже у 8 років створює свої перші сайти!','Вікторія Златова'],['Вже 2 місяці восьмирічна донька відвідує Школу і я бачу наступне: їй цікаво, вона чекає на заняття, все з більшим задоволенням робить практичні завдання дома.','Марія Алексеєнко'],['Мій брат навчається в академії і для нього це найулюбленіші заняття. Навіть домашнє завдання він робить з великим задоволенням!','Viktoria Manokha'],['Були у вас у таборі, 2 зміни поспіль… Вирішили займатися у вашій академії! Сучасна школа, просторі класи, класні викладачі!','Анна Козакова'],['Син закінчує другий рік навчання в МКА «STEP». На кожний урок йде з великим задоволенням.','Людмила Костенко'],['Мій син навчається в Комп’ютерній Академії STEP вже 10 семестрів. Йому подобається програма, викладачі, а також можливість подальшого власного розвитку.','Valery Matsibora']];
+const FQ=[['Скільки дітей у групі?','Групи формуються до 18 учнів, щоб викладач міг приділити увагу кожній дитині.'],['Чи можна прийти на пробне заняття?','Так. Перед початком навчання дитину можна записати на безкоштовний пробний урок: залиште заявку або зателефонуйте менеджеру.'],['У яких програмах працюють діти?','Kodu Game Lab, Unity, Construct 3, Wix, Canva, Roblox Studio, Figma, Blender, Python та інші. Повний перелік є в програмі кожного грейду.'],['Що робити, якщо дитина пропустила заняття?','Відпрацювати самостійно на платформі MyStat, де є запис, домашнє завдання і всі матеріали до уроку. Або взяти індивідуальне заняття з викладачем (оплачується окремо).'],['Чи можна змінити графік?','Так, якщо є група в інші дні чи час.'],['Які документи потрібні для вступу?','Паспорт замовника віком від 18 років і оплата відповідно до обраної форми навчання та графіка платежів.'],['Чи обов’язкові домашні завдання?','Так, домашка це практика. Якщо щось не виходить, викладачі завжди допоможуть розібратися.']];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const TAG={cr:'Творчість',en:'Технології',ai:'ШІ'};
+
+/* hero ticker */
+{const N=['Гра в Roblox Studio · 5 грейд','Робот LEGO WeDo · 1 грейд','Сайт-портфоліо · 4 грейд','Мультфільм у Scratch · 1 грейд','AR-застосунок · 5 грейд','Гаджет на MicroBit · 4 грейд'];let k=0;const el=document.getElementById('now');
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches)setInterval(()=>{el.style.opacity=0;setTimeout(()=>{k=(k+1)%N.length;el.textContent=N[k];el.style.opacity=1},300)},3200)}
+
+/* program */
+const ST=[['Дослідник','1–2','tablet-smile','Мультфільми й ігри у ScratchLab, роботи LEGO, перші 3D-сцени у стилі Minecraft.'],['Творець','3–4','girl-orange','Сайти з ШІ, аркадні ігри, VR, гаджети на MicroBit і перший Python.'],['Розробник','5–6','code-screens','Roblox, AR-застосунки, Arduino, Unreal Engine і вебдизайн.'],['Інженер','7–8','teen-code','Unity, Blender, власний стартап, командні проєкти й кібербезпека.']];
+const RES=['Мультфільм у ScratchLab і робот LEGO, що виконує програму','Власне відео, робот із датчиками і світ у Minecraft','Сайт, аркадна гра і VR-сцена','Гаджет на MicroBit і перша гра на Python','Гра в Roblox Studio і AR-застосунок','Багаторівнева гра в Unreal Engine і сайт у Webflow','Гра в Unity і пітч власного стартапу','Командний сайт із мобільним застосунком'];
+const stg=document.getElementById('stg'),tabs=document.getElementById('tabs'),gc=document.getElementById('gcard');
+stg.innerHTML=ST.map((s,k)=>`<button type="button" class="st rv" data-k="${k}"><div class="pic"><img src="img/${s[2]}.webp" alt="" loading="lazy"></div><div class="bd"><div class="tt"><h3>${s[0]}</h3><span>${s[1]} грейд</span></div><p>${s[3]}</p></div></button>`).join('');
+tabs.innerHTML=G.map((g,i)=>`<button type="button" class="tab" role="tab" data-i="${i}">${i+1} грейд<span class="s">${ST[i>>1][0]}</span></button>`).join('');
+function show(i){
+  tabs.querySelectorAll('.tab').forEach((t,k)=>{t.classList.toggle('on',k===i);t.setAttribute('aria-selected',k===i)});
+  stg.querySelectorAll('.st').forEach((t,k)=>t.classList.toggle('on',k===(i>>1)));
+  const g=G[i];
+  gc.innerHTML=`<div><span class="gk">${i+1} грейд · ${ST[i>>1][0]}</span><h3>${esc(g[0])}</h3><p style="color:var(--soft)">${g[1].length} предметів, кожен завершується підсумковим проєктом.</p><div class="res"><small>Що буде в портфоліо</small><b>${RES[i]}</b></div></div><div class="subs">${g[1].map(s=>`<article class="sub"><span class="tg ${s[1]}">${TAG[s[1]]}</span><h4>${esc(s[0])}</h4><p>${esc(s[2])}</p></article>`).join('')}</div>`;
+}
+tabs.addEventListener('click',e=>{const t=e.target.closest('.tab');if(t)show(+t.dataset.i)});
+stg.addEventListener('click',e=>{const t=e.target.closest('.st');if(t){show(+t.dataset.k*2);tabs.scrollIntoView({behavior:'smooth',block:'start'})}});
+show(0);
+
+/* reviews */
+document.getElementById('revs').innerHTML=RV.slice(0,3).map(r=>`<figure class="rev rv"><span class="st5">★★★★★</span><p>«${esc(r[0])}»</p><cite>${esc(r[1])}</cite></figure>`).join('');
+
+/* prices */
+const f=n=>n.toLocaleString('uk-UA').replace(/\s/g,' ');
+const pt=document.getElementById('ptabs'),p3=document.getElementById('pr3'),ptime=document.getElementById('ptime');
+pt.innerHTML=PR.map((p,i)=>`<button type="button" role="tab" data-i="${i}">${p[0]} · ${p[1]}</button>`).join('');
+function price(i){const p=PR[i];pt.querySelectorAll('button').forEach((b,k)=>{b.classList.toggle('on',k===i);b.setAttribute('aria-selected',k===i)});
+p3.innerHTML=`<article class="pr"><div class="h">Щомісяця</div><div class="sum">${f(p[3])}<small>грн/міс</small></div><p class="n">Оплата частинами</p></article><article class="pr"><div class="h">За семестр <span class="off">−3%</span></div><div class="sum">${f(p[4])}<small>грн</small></div><p class="n">Одним платежем</p></article><article class="pr hit"><div class="h">За рік <span class="off">−5%</span></div><div class="sum">${f(p[5])}<small>грн</small></div><p class="n">Найвигідніше</p></article>`;
+ptime.innerHTML='Час занять: '+p[2].split(', ').map(t=>`<b>${t}</b>`).join(', ')}
+pt.addEventListener('click',e=>{const b=e.target.closest('button');if(b)price(+b.dataset.i)});price(0);
+
+/* faq */
+const FQ2=[["Це та сама Мала Комп'ютерна Академія?","Так. Ті самі корпуси, викладачі та програма. Змінилася назва: IT STEP Alpha — академія для покоління Альфа."],["Чому «Альфа»?","Так називають покоління дітей, народжених після 2010 року. Саме вони зараз навчаються в 1–8 класах."]].concat(FQ);
+document.getElementById('faqs').innerHTML=FQ2.map((q,i)=>`<details${i===0?' open':''}><summary>${q[0]}</summary><p>${q[1]}</p></details>`).join('');
+
+/* form */
+document.getElementById('f-grade').innerHTML=[1,2,3,4,5,6,7,8].map(n=>`<option>${n} клас</option>`).join('');
+document.getElementById('form').addEventListener('submit',e=>{e.preventDefault();const n=document.getElementById('f-name'),ph=document.getElementById('f-phone'),ok=document.getElementById('ok');
+if(!n.value.trim()||ph.value.replace(/\D/g,'').length<10){ok.textContent='Вкажіть, будь ласка, ім\'я та номер телефону.';(n.value.trim()?ph:n).focus();return}
+ok.textContent='Дякуємо! Менеджер зателефонує протягом робочого дня.';e.target.reset()});
+
+/* reveal, manifest, dashboard */
+{const io=new IntersectionObserver(es=>es.forEach(x=>{if(!x.isIntersecting)return;const t=x.target;t.classList.add('in');io.unobserve(t);
+ if(t.id==='dash'){t.classList.add('live');t.querySelectorAll('[data-n]').forEach(s=>{const N=+s.dataset.n;let v=0;const st=performance.now();const tick=now=>{v=Math.min(1,(now-st)/1100);s.textContent=Math.round(N*v);if(v<1)requestAnimationFrame(tick)};requestAnimationFrame(tick)})}}),{rootMargin:'0px 0px -18% 0px'});
+document.querySelectorAll('.rv,.rl li,#dash').forEach(el=>io.observe(el))}
+</script>
+</body>
+</html>
