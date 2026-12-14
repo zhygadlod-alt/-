@@ -34,7 +34,10 @@ rep('.hero .lead{max-width:720px;margin:0 auto 36px;opacity:0;animation:up 1s .5
 rep('<p class="lead"><b class="prod">IT STEP Junior — IT-школа для дітей 1–8 класу.</b> Не гурток на сезон, а програма на кожен клас: щороку дитина створює власні ігри, роботів і проєкти з AI.</p>',
     '<p class="lead">Щороку учні створюють власні ігри, роботів, мультфільми й сайти та працюють зі штучним інтелектом.</p>')
 rep('<div><small>Для кого</small><b>1–8 клас</b><span>6–14 років, з будь-якого рівня</span></div>',
-    '<div><small>Для кого</small><b>1–8 клас</b><span>грейд відповідає класу в школі</span></div>')
+    '')
+rep('.facts{display:grid;grid-template-columns:repeat(4,1fr);','.facts{display:grid;grid-template-columns:repeat(3,1fr);')
+rep('@media(max-width:900px){.facts{grid-template-columns:1fr 1fr}','@media(max-width:900px){.facts{grid-template-columns:repeat(3,1fr)}')
+rep('</style>','@media(max-width:640px){.facts{grid-template-columns:1fr}}\n</style>')
 rep('<div><small>Результат року</small><b>Гра, робот, проєкт</b><span>у портфоліо дитини</span></div>',
     '<div><small>Результат</small><b>Підсумковий проєкт</b><span>після кожного предмета</span></div>')
 rep('<div><small>Вартість</small><b>від 3 500 грн/міс</b><span>можна почати з пробного уроку</span></div>',
