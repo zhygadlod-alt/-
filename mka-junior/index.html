@@ -352,7 +352,7 @@ body>footer{background:var(--grey);color:var(--mute);font-size:13px;padding:30px
 
 <!-- STATEMENT -->
 <section class="dark state">
-  <div class="wrap"><p id="state">Діти рано вчаться користуватися технологіями. <span data-blu>У нас вони вчаться їх створювати.</span></p></div>
+  <div class="wrap"><p id="state">Школа готує дітей до світу, який був. <span data-blu>Ми — до світу, який настає.</span></p></div>
 </section>
 
 <!-- BLEED -->
@@ -565,7 +565,7 @@ document.querySelectorAll('.rv').forEach(el=>io.observe(el));
 
 /* заява: слова світяться під час прокрутки */
 const st=$('state');
-const A='Діти рано вчаться користуватися технологіями.',B='У нас вони вчаться їх створювати.';
+const A='Школа готує дітей до світу, який був.',B='Ми — до світу, який настає.';
 st.innerHTML=A.split(' ').map(w=>`<span class="w">${w}</span>`).join(' ')+' '+B.split(' ').map(w=>`<span class="w blu">${w}</span>`).join(' ');
 const words=[...st.querySelectorAll('.w')];
 const frame=$('hframe');

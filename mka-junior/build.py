@@ -48,11 +48,6 @@ rep('.proof span{font-size:15px;color:var(--mute2)}','.proof span{font-size:15px
 rep('.hero h1{font-size:clamp(38px,11.4vw,54px)}','.hero h1{font-size:clamp(38px,11.4vw,54px)}.hero h1.brand{font-size:clamp(44px,13.5vw,64px)}.hero .tri{font-size:clamp(24px,7vw,32px)}')
 rep('.hero h1 span,.hero .lead,.hero .ctas{opacity:1!important;transform:none!important}','.hero h1 span,.hero .tri span,.hero .lead,.hero .ctas{opacity:1!important;transform:none!important}')
 # ---------- statement (word glow) ----------
-rep('<p id="state">Школа готує дітей до світу, який був. <span data-blu>Ми — до світу, який настає.</span></p>',
-    '<p id="state">Діти рано вчаться користуватися технологіями. <span data-blu>У нас вони вчаться їх створювати.</span></p>')
-rep("const A='Школа готує дітей до світу, який був.',B='Ми — до світу, який настає.';",
-    "const A='Діти рано вчаться користуватися технологіями.',B='У нас вони вчаться їх створювати.';")
-
 # ---------- bleed ----------
 rep('<h2 class="rv">Творці,<br>а не скролери.</h2>', '<h2 class="rv">Вісім років.<br>Вісім рівнів.</h2>')
 rep('<p class="lead rv d1">Щороку — новий рівень і власний проєкт. Ось шлях дитини з 1 по 8 клас.</p>',
