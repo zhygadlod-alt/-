@@ -157,6 +157,8 @@ a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible,su
 .hc .scene .o1{width:100cqw;height:100cqw}.hc .scene .o2{width:70cqw;height:70cqw}
 .hc .scene .orbit .sat b{font-size:1.15cqw;padding:.5cqw 1.1cqw;opacity:.7;filter:blur(.6px)}
 .hc .scene .glow{width:60cqw;height:60cqw;opacity:.7}
+.hc-loc{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:22px;font-size:15px;font-weight:500;color:#5b5b6e}
+.hc-loc svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 /* light hero */
 .panel.hc{background:radial-gradient(ellipse 60% 70% at 12% 18%,#dcd6ff 0,rgba(220,214,255,0) 60%),radial-gradient(ellipse 50% 60% at 90% 85%,#e9f9b0 0,rgba(233,249,176,0) 60%),#f3f1ff;color:var(--dark)}
 .hc h1{color:var(--dark)}
@@ -481,7 +483,7 @@ footer a:hover{color:var(--lime)}
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
     <symbol id="i-ai" viewBox="0 0 64 64"><path d="M28 6c2 12 6 16 18 18-12 2-16 6-18 18-2-12-6-16-18-18 12-2 16-6 18-18z" fill="currentColor"/><path d="M48 36c1 6 3 8 9 9-6 1-8 3-9 9-1-6-3-8-9-9 6-1 8-3 9-9z" fill="currentColor"/><circle cx="14" cy="50" r="4" fill="currentColor"/></symbol>
-    <symbol id="i-cr" viewBox="0 0 64 64"><path d="M32 6C17 6 6 17 6 31s11 27 24 27c5 0 6-3 5-6-1-4 0-7 5-7h6c7 0 12-5 12-12C58 18 46 6 32 6z" fill="currentColor"/><circle cx="20" cy="26" r="5" fill="#fff"/><circle cx="32" cy="17" r="5" fill="#fff"/><circle cx="45" cy="24" r="5" fill="#fff"/><circle cx="18" cy="40" r="5" fill="#fff"/></symbol>
+    <symbol id="i-cr" viewBox="0 0 64 64"><path d="M32 6C17 6 6 17 6 31s11 27 24 27c5 0 6-3 5-6-1-4 0-7 5-7h6c7 0 12-5 12-12C58 18 46 6 32 6z" fill="currentColor"/><circle cx="20" cy="26" r="5" style="fill:var(--dot,#fff)"/><circle cx="32" cy="17" r="5" style="fill:var(--dot,#fff)"/><circle cx="45" cy="24" r="5" style="fill:var(--dot,#fff)"/><circle cx="18" cy="40" r="5" style="fill:var(--dot,#fff)"/></symbol>
     <symbol id="i-en" viewBox="0 0 64 64"><g fill="currentColor"><rect x="27" y="4" width="10" height="14" rx="3"/><rect x="27" y="46" width="10" height="14" rx="3"/><rect x="4" y="27" width="14" height="10" rx="3"/><rect x="46" y="27" width="14" height="10" rx="3"/><rect x="27" y="4" width="10" height="14" rx="3" transform="rotate(45 32 32)"/><rect x="27" y="46" width="10" height="14" rx="3" transform="rotate(45 32 32)"/><rect x="4" y="27" width="14" height="10" rx="3" transform="rotate(45 32 32)"/><rect x="46" y="27" width="14" height="10" rx="3" transform="rotate(45 32 32)"/><circle cx="32" cy="32" r="18"/></g><circle cx="32" cy="32" r="7" fill="#fff"/></symbol>
     <symbol id="g1" viewBox="0 0 64 64"><path d="M8 16h12l4 5h8l4-5h20a4 4 0 0 1 4 4v10a4 4 0 0 1-4 4H36l-4 5h-8l-4-5H8a4 4 0 0 1-4-4V20a4 4 0 0 1 4-4z" fill="currentColor"/><path d="M8 38h12l4 5h8l4-5h12a4 4 0 0 1 4 4v6a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4v-6a4 4 0 0 1 4-4z" fill="currentColor" opacity=".55"/><rect x="12" y="23" width="20" height="4" rx="2" fill="#fff"/></symbol>
     <symbol id="g2" viewBox="0 0 64 64"><rect x="6" y="26" width="52" height="30" rx="5" fill="currentColor"/><path d="M6 14l48-8 2 12-48 8z" fill="currentColor"/><path d="M14 13l6 11M26 11l6 11M38 9l6 11" stroke="#fff" stroke-width="4"/><path d="M28 34v14l12-7z" fill="#fff"/></symbol>
@@ -549,18 +551,19 @@ footer a:hover{color:var(--lime)}
       </div>
       <div class="veil"></div>
       <div class="txt">
-        <span class="eyebrow"><i></i>Офлайн і онлайн · 4 корпуси в Києві</span>
+        <span class="eyebrow"><i></i>IT-освіта для дітей 1–8 класів</span>
         <h1>Мала Комп'ютерна Академія</h1>
         <ul class="triad">
           <li><i style="background:var(--lime);color:var(--dark)"><svg class="ico"><use href="#i-ai"/></svg></i><span><b>ШІ</b>щоб випереджати</span></li>
-          <li><i style="background:var(--violet);color:#fff"><svg class="ico"><use href="#i-cr"/></svg></i><span><b>Творчість</b>щоб вигадувати</span></li>
+          <li><i style="background:var(--violet);color:#fff;--dot:var(--violet)"><svg class="ico"><use href="#i-cr"/></svg></i><span><b>Творчість</b>щоб вигадувати</span></li>
           <li><i style="background:var(--dark);color:var(--lime)"><svg class="ico"><use href="#i-en"/></svg></i><span><b>Технології</b>щоб втілювати</span></li>
         </ul>
-        <p class="lead">Навчаємо дітей 1–8 класів програмувати, працювати зі штучним інтелектом, створювати власні ігри, роботів, сайти, мультфільми та командні технологічні проєкти.</p>
+        <p class="lead">Навчаємо дітей програмувати, працювати зі штучним інтелектом, створювати власні ігри, роботів, сайти, мультфільми та командні технологічні проєкти.</p>
         <div class="cta">
           <a class="btn lime" href="#trial">Записатися на пробний урок</a>
           <a class="btn white" href="#program">Подивитися програму</a>
         </div>
+        <p class="hc-loc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>Офлайн та онлайн · 4 корпуси в Києві</p>
       </div>
       
     </div>
