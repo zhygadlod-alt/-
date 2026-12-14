@@ -53,7 +53,7 @@ rep('.proof{display:grid;grid-template-columns:repeat(4,1fr);','.proof{display:g
 rep('.proof,.nums{grid-template-columns:1fr 1fr}','.proof,.nums{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.proof>div:nth-child(3){grid-column:1/-1}')
 # ---------- statement (word glow) ----------
 # ---------- bleed ----------
-rep('<h2 class="rv">Творці,<br>а не скролери.</h2>', '<h2 class="rv">Кожен клас —<br>новий рівень.</h2>')
+rep('<h2 class="rv">Творці,<br>а не скролери.</h2>', '<h2 class="mv"><span class="ln"><span>Кожен клас —</span></span><span class="ln"><span>новий рівень.</span></span></h2>')
 rep('<p class="lead rv d1">Щороку — новий рівень і власний проєкт. Ось шлях дитини з 1 по 8 клас.</p>',
     '<p class="lead rv d1">Дитина опановує нові технології, розвиває навички та проходить шлях від Дослідника до Інженера.</p>')
 
@@ -320,6 +320,8 @@ rep("'Чи можна прийти на пробне заняття?','Так. �
 s = s.replace('IT STEP Junior', 'STEP Junior')
 rep('href="#trial">Пробний урок</a>', 'href="#trial">Діагностика</a>', 2)
 rep('Детальна програма за класами ›', 'Детальна програма навчання ›')
+rep('</style>', '.bleed h2.mv{font-size:clamp(34px,4.6vw,64px);margin-bottom:34px;line-height:1.02}.bleed .lead{margin-top:-14px}.mv .ln{display:block;overflow:hidden;padding-bottom:.06em}.mv .ln>span{display:inline-block;transform:translateY(105%);transition:transform 1.1s cubic-bezier(.2,.8,.2,1)}.mv .ln:nth-child(2)>span{transition-delay:.14s}.mv.in .ln>span{transform:translateY(0)}.bleed>img{will-change:transform;transform:scale(1.12)}@media (prefers-reduced-motion:reduce){.mv .ln>span{transform:none;transition:none}}\n</style>')
+rep('</body>', "<script>(()=>{const h=document.querySelector('.bleed h2.mv'),sec=h&&h.closest('.bleed');if(!h)return;const img=sec.querySelector(':scope>img'),L=h.querySelectorAll('.ln');const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;new IntersectionObserver((e,o)=>{e.forEach(x=>{if(x.isIntersecting){h.classList.add('in');o.disconnect()}})},{threshold:.3}).observe(h);if(rm)return;let t=0;const f=()=>{t=0;const r=sec.getBoundingClientRect(),vh=innerHeight;if(r.bottom<0||r.top>vh)return;const p=(vh-r.top)/(vh+r.height)-.5;img.style.transform='scale(1.12) translateY('+(p*-60)+'px)';L[0].style.transform='translateX('+(p*-50)+'px)';L[1].style.transform='translateX('+(p*50)+'px)'};addEventListener('scroll',()=>{if(!t){t=1;requestAnimationFrame(f)}},{passive:true});f()})()</script>\n</body>")
 assert 'WEF' not in s, 'WEF left'
 open('index.html', 'w', encoding='utf-8').write(s)
 print('ok', len(s))
