@@ -219,6 +219,22 @@ a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible,su
 .route{background:var(--violet);border-radius:32px;padding:18px 18px 14px;color:#fff;margin-bottom:16px}
 .route-in{overflow-x:auto;scrollbar-width:thin}
 #map{min-width:860px;width:100%;height:auto}
+.stages{min-width:860px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:0 .5%;gap:0;margin:4px 0 2px}
+.stg{margin:0 6%;display:flex;align-items:baseline;justify-content:center;gap:8px;background:rgba(255,255,255,.1);border:0;border-bottom:2px solid rgba(255,255,255,.25);border-radius:14px 14px 4px 4px;color:#fff;padding:9px 10px;font:inherit;cursor:pointer;transition:background .2s,border-color .2s}
+.stg b{font-size:17px;font-weight:700}.stg span{font-size:13px;color:#cfcaff}
+.stg:hover{background:rgba(255,255,255,.18)}
+.stg.on{background:var(--lime);border-color:var(--lime);color:var(--dark)}.stg.on span{color:#3a4a00}
+.rules{background:var(--navy);color:#fff}
+.rules-hd{display:flex;flex-direction:column;align-items:flex-start;gap:0;margin-bottom:clamp(20px,3vw,36px)}
+.rules-hd h2{color:#fff}
+.rl{list-style:none;margin:0;padding:0;border-top:1px solid rgba(255,255,255,.14)}
+.rl li{display:grid;grid-template-columns:90px minmax(0,1fr);gap:16px;padding:clamp(20px,2.6vw,34px) 0;border-bottom:1px solid rgba(255,255,255,.14);opacity:.28;transform:translateY(14px);transition:opacity .7s ease,transform .7s ease}
+.rl li.in{opacity:1;transform:none}
+.rn{font-size:15px;font-weight:600;color:var(--lime);padding-top:.9em}
+.rl h3{font-size:clamp(28px,4.4vw,60px);line-height:1.02;letter-spacing:-.03em;font-weight:700;color:#fff;margin-bottom:10px}
+.rl p{font-size:17px;color:#b9b8e0;max-width:34em}
+@media(max-width:600px){.rl li{grid-template-columns:minmax(0,1fr);gap:4px}.rn{padding-top:0}}
+@media(prefers-reduced-motion:reduce){.rl li{opacity:1;transform:none;transition:none}}
 .hint{font-size:14px;color:#d4d0ff;padding:4px 10px 0}
 .node{cursor:pointer;outline:none}
 .node .ring{fill:#fff;transition:fill .15s}
@@ -591,6 +607,18 @@ footer a:hover{color:var(--lime)}
   </div>
 </section>
 
+<section class="band rules" id="rules">
+  <div class="wrap">
+    <div class="rules-hd"><span class="soft-k">Як ми вчимося</span><h2>Чотири правила наших занять</h2></div>
+    <ol class="rl">
+      <li><span class="rn">01</span><div><h3>Спочатку думаю сам.</h3><p>Учень пропонує власну ідею, а потім разом зі ШІ розвиває її й перевіряє.</p></div></li>
+      <li><span class="rn">02</span><div><h3>Баг — це підказка.</h3><p>Помилка показує, що варто змінити. Знайшов, виправив, запустив знову.</p></div></li>
+      <li><span class="rn">03</span><div><h3>Можу пояснити — отже, розумію.</h3><p>Учень розповідає, як працює його код чи модель, крок за кроком. Так знання закріплюються.</p></div></li>
+      <li><span class="rn">04</span><div><h3>Ділюся тим, що вмію.</h3><p>Хто розібрався швидше, підказує іншим. Так у групі ніхто не залишається позаду.</p></div></li>
+    </ol>
+  </div>
+</section>
+
 <section class="band" id="how">
   <div class="wrap">
     <div class="intro"><h2>Ті самі технології. Інший підхід.</h2></div>
@@ -609,7 +637,7 @@ footer a:hover{color:var(--lime)}
   <div class="wrap">
     <div class="intro"><h2>Програма навчання</h2><p>Грейд відповідає класу дитини в школі.</p></div>
     <div class="route">
-      <div class="route-in"><svg id="map" viewBox="0 0 1200 270" role="group" aria-label="Мапа навчання: оберіть грейд"></svg></div>
+      <div class="route-in"><div class="stages" id="stages"></div><svg id="map" viewBox="0 0 1200 270" role="group" aria-label="Мапа навчання: оберіть грейд"></svg></div>
       <p class="hint">Натисніть на грейд, щоб побачити його предмети.</p>
     </div>
     <div class="grade">
@@ -861,9 +889,15 @@ const lab=['Scratch і LEGO','Reels і Minecraft','Сайти з ШІ і VR','Py
 const X=i=>80+i*148,Y=i=>i%2?92:176;
 let d=`M${X(0)} ${Y(0)}`;for(let i=1;i<8;i++)d+=` C${X(i-1)+74} ${Y(i-1)} ${X(i)-74} ${Y(i)} ${X(i)} ${Y(i)}`;
 map.innerHTML=`<path d="${d}" fill="none" stroke="rgba(255,255,255,.16)" stroke-width="28" stroke-linecap="round"/><path class="flow" d="${d}" fill="none" stroke="#bfee13" stroke-width="3" stroke-dasharray="10 8" stroke-linecap="round"/>`+G.map((g,i)=>{const x=X(i),y=Y(i),ly=i%2?y-56:y+68;return `<g class="node" data-i="${i}" tabindex="0" role="button" aria-label="${i+1} грейд: ${esc(g[0])}"><circle class="ring" cx="${x}" cy="${y}" r="40"/><svg x="${x-19}" y="${y-19}" width="38" height="38" style="color:#1d1d1f"><use href="#g${i+1}"/></svg><circle cx="${x+29}" cy="${y-29}" r="14" fill="#1d1d1f"/><text x="${x+29}" y="${y-24}" text-anchor="middle" font-family="Fixel Display,sans-serif" font-weight="600" font-size="15" fill="#bfee13">${i+1}</text></g><text x="${i===0?x-40:i===7?x+40:x}" y="${ly}" text-anchor="${i===0?'start':i===7?'end':'middle'}" font-family="Fixel Display,sans-serif" font-weight="500" font-size="18" fill="#fff">${lab[i]}</text>`}).join('');
+{const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{rootMargin:'0px 0px -25% 0px'});document.querySelectorAll('.rl li').forEach(l=>io.observe(l))}
 const nodes=[...map.querySelectorAll('.node')];
+const ST=[['Дослідник','1–2'],['Творець','3–4'],['Розробник','5–6'],['Інженер','7–8']];
+const stg=document.getElementById('stages');
+stg.innerHTML=ST.map((t,k)=>`<button type="button" class="stg" data-k="${k}"><b>${t[0]}</b><span>${t[1]} грейд</span></button>`).join('');
+stg.addEventListener('click',e=>{const b=e.target.closest('.stg');if(b)show(+b.dataset.k*2)});
 function show(i){
   nodes.forEach((n,k)=>{n.classList.toggle('on',k===i);n.setAttribute('aria-pressed',k===i)});
+  stg.querySelectorAll('.stg').forEach((b,k)=>b.classList.toggle('on',k===(i>>1)));
   const g=G[i];
   document.getElementById('ginfo').innerHTML=`<div class="gi">${use('g'+(i+1))}</div><span class="big">${i+1} грейд</span><h3>${esc(g[0])}</h3><a class="btn white" href="https://kyiv.itstep.org/small-computer-academy">Детальна програма</a>`;
   document.getElementById('subs').innerHTML=g[1].map(s=>`<article class="sub"><h3>${esc(s[0])}</h3><p>${esc(s[2])}</p></article>`).join('');
