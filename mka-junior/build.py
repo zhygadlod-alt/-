@@ -17,10 +17,22 @@ rep('<div class="sub-ann">Програма 2027: AI-грамотність у к
     '<div class="sub-ann">Перший урок безкоштовний: учень створить власний проєкт разом із викладачем. <a href="#trial">Записатися ›</a></div>')
 
 # ---------- hero ----------
-rep('<p class="eyebrow">27 років навчаємо дітей у Києві</p>',
-    '<p class="eyebrow">Навчаємо дітей у Києві з 1999 року</p>')
+rep('''<p class="eyebrow">27 років навчаємо дітей у Києві</p>
+    <h1>
+      <span><span class="gt" style="--g:var(--g-ai)">AI</span> — щоб випередити.</span>
+      <span><span class="gt" style="--g:var(--g-code)">Code</span> — щоб думати.</span>
+      <span><span class="gt" style="--g:var(--g-tech)">Tech</span> — щоб будувати.</span>
+    </h1>''','''<p class="eyebrow">IT-школа для дітей 1–8 класів</p>
+    <h1 class="brand"><span>IT STEP Junior</span></h1>
+    <p class="tri">
+      <span><span class="gt" style="--g:var(--g-ai)">AI</span> — щоб випередити.</span>
+      <span><span class="gt" style="--g:var(--g-code)">Code</span> — щоб думати.</span>
+      <span><span class="gt" style="--g:var(--g-tech)">Tech</span> — щоб будувати.</span>
+    </p>''')
+rep('.hero .lead{max-width:720px;margin:0 auto 36px;opacity:0;animation:up 1s .5s forwards}',
+    '.hero .lead{max-width:720px;margin:0 auto 36px;opacity:0;animation:up 1s .5s forwards}\n.hero h1.brand{font-size:clamp(60px,10vw,140px);letter-spacing:-.055em;line-height:.95;margin:4px 0 26px}\n.hero .tri{margin:0 0 30px;font-size:clamp(28px,3.4vw,48px);font-weight:700;letter-spacing:-.04em;line-height:1.12;color:#f5f5f7}\n.hero .tri>span{display:block;opacity:0;transform:translateY(30px);animation:up 1.1s cubic-bezier(.2,.7,.2,1) forwards}\n.hero .tri>span:nth-child(1){animation-delay:.15s}.hero .tri>span:nth-child(2){animation-delay:.25s}.hero .tri>span:nth-child(3){animation-delay:.35s}')
 rep('<p class="lead"><b class="prod">IT STEP Junior — IT-школа для дітей 1–8 класу.</b> Не гурток на сезон, а програма на кожен клас: щороку дитина створює власні ігри, роботів і проєкти з AI.</p>',
-    '<p class="lead"><b class="prod">IT STEP Junior — IT-школа для дітей 1–8 класів.</b> Програма на всі вісім років: щороку учні створюють власні ігри, роботів, мультфільми й сайти та працюють зі штучним інтелектом.</p>')
+    '<p class="lead">Щороку учні створюють власні ігри, роботів, мультфільми й сайти та працюють зі штучним інтелектом.</p>')
 rep('<div><small>Для кого</small><b>1–8 клас</b><span>6–14 років, з будь-якого рівня</span></div>',
     '<div><small>Для кого</small><b>1–8 клас</b><span>грейд відповідає класу в школі</span></div>')
 rep('<div><small>Результат року</small><b>Гра, робот, проєкт</b><span>у портфоліо дитини</span></div>',
@@ -32,6 +44,8 @@ rep('<div class="rv d2"><b>2000+</b><span>відгуків батьків</span>
 rep('<div class="rv d3"><b>4</b><span>корпуси та онлайн</span></div>',
     '<div class="rv d3"><b>Генератори</b><span>і автономне опалення в корпусах</span></div>')
 
+rep('.hero h1{font-size:clamp(38px,11.4vw,54px)}','.hero h1{font-size:clamp(38px,11.4vw,54px)}.hero h1.brand{font-size:clamp(44px,13.5vw,64px)}.hero .tri{font-size:clamp(24px,7vw,32px)}')
+rep('.hero h1 span,.hero .lead,.hero .ctas{opacity:1!important;transform:none!important}','.hero h1 span,.hero .tri span,.hero .lead,.hero .ctas{opacity:1!important;transform:none!important}')
 # ---------- statement (word glow) ----------
 rep('<p id="state">Школа готує дітей до світу, який був. <span data-blu>Ми — до світу, який настає.</span></p>',
     '<p id="state">Діти рано вчаться користуватися технологіями. <span data-blu>У нас вони вчаться їх створювати.</span></p>')
