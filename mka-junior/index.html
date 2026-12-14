@@ -416,10 +416,10 @@ body>footer{background:var(--grey);color:var(--mute);font-size:13px;padding:30px
 <!-- PROGRAM -->
 <section class="grey center" id="program">
   <div class="wrap">
-    <div class="rv"><h2>Програма навчання</h2></div>
+    <div class="rv"><h2>Програма навчання</h2><p class="lead" style="max-width:640px;margin:18px auto 0">Грейд відповідає класу дитини в школі.</p></div>
     <div class="seg" id="grades" role="tablist" aria-label="Програма за класами"></div>
     <div class="gpanel" id="gpanel" role="tabpanel"></div>
-    <p style="color:var(--mute);font-size:15px;margin-top:26px">72 заняття на рік, раз на тиждень. Грейд відповідає класу дитини в школі. <a class="link" href="https://kyiv.itstep.org/small-computer-academy">Детальна програма ›</a></p>
+    <p style="color:var(--mute);font-size:15px;margin-top:26px">72 заняття на рік, раз на тиждень. <a class="link" href="https://kyiv.itstep.org/small-computer-academy">Детальна програма ›</a></p>
   </div>
 </section>
 
@@ -581,10 +581,10 @@ const gEl=$('grades'),pEl=$('gpanel');
 function show(i){
   const [stg,t,goal,res,m]=G[i];
   [...gEl.children].forEach((b,j)=>b.setAttribute('aria-selected',j===i));
-  pEl.innerHTML=`<div class="gl"><div class="st">${i+1} клас · ${stg}</div><h3>${t}</h3><p class="goal">${goal}</p><div class="res"><small>Підсумкові проєкти</small>${res}</div></div>
+  pEl.innerHTML=`<div class="gl"><div class="st">${i+1} грейд · ${stg}</div><h3>${t}</h3><p class="goal">${goal}</p><div class="res"><small>Підсумкові проєкти</small>${res}</div></div>
    <div class="mods">${m.map(x=>`<div class="mod" style="--c:${C[x[0]][1]}"><div class="t">${C[x[0]][0]}${x[3]?'<span class="nb">Нове</span>':''}</div><h4>${x[1]}</h4><p>${x[2]}</p></div>`).join('')}</div>`;
 }
-G.forEach((_,i)=>{const b=document.createElement('button');b.type='button';b.setAttribute('role','tab');b.textContent=(i+1)+' клас';b.onclick=()=>show(i);gEl.appendChild(b)});
+G.forEach((_,i)=>{const b=document.createElement('button');b.type='button';b.setAttribute('role','tab');b.textContent=(i+1)+' грейд';b.onclick=()=>show(i);gEl.appendChild(b)});
 show(0);
 
 document.querySelectorAll('#ptoggle button').forEach(b=>b.onclick=()=>{

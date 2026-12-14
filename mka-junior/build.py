@@ -95,9 +95,11 @@ rep('<h3>Захищені акаунти</h3><p>Навчальні акаунт�
 rep('<a href="#promise">Безпечний AI</a>', '<a href="#promise">ШІ на заняттях</a>')
 
 # ---------- program ----------
-rep('<p class="eyebrow">Програма 1–8 клас</p><h2>Що дитина створить<br>цього року.</h2>', '<h2>Програма навчання</h2>')
+rep('<p class="eyebrow">Програма 1–8 клас</p><h2>Що дитина створить<br>цього року.</h2>', '<h2>Програма навчання</h2><p class="lead" style="max-width:640px;margin:18px auto 0">Грейд відповідає класу дитини в школі.</p>')
+rep("<div class=\"st\">${i+1} клас · ${stg}</div>","<div class=\"st\">${i+1} грейд · ${stg}</div>")
+rep("b.textContent=(i+1)+' клас';","b.textContent=(i+1)+' грейд';")
 rep('<p style="color:var(--mute);font-size:15px;margin-top:26px">72 заняття на рік, раз на тиждень. Почати можна з будь-якого класу.</p>',
-    '<p style="color:var(--mute);font-size:15px;margin-top:26px">72 заняття на рік, раз на тиждень. Грейд відповідає класу дитини в школі. <a class="link" href="https://kyiv.itstep.org/small-computer-academy">Детальна програма ›</a></p>')
+    '<p style="color:var(--mute);font-size:15px;margin-top:26px">72 заняття на рік, раз на тиждень. <a class="link" href="https://kyiv.itstep.org/small-computer-academy">Детальна програма ›</a></p>')
 i = s.index("const C={"); j = s.index('];', s.index('const G=[', i)) + 2
 s = s[:i] + r"""const C={ai:['ШІ','#5b6cff'],en:['Технології','#28b46a'],cr:['Творчість','#ff7a45']};
 const G=[
