@@ -361,6 +361,14 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
 @media(max-width:1100px){#reviews .revs{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:640px){#reviews .revs{grid-template-columns:minmax(0,1fr)}#reviews .gal{grid-template-rows:200px 130px}}
 .stats b.pr-st{white-space:nowrap}.stats b.pr-st small{font-size:.42em;letter-spacing:0;font-weight:600}
+.ag{position:absolute;inset:0;display:grid;place-items:center}
+.ag-f,.ag-s{grid-area:1/1;font-family:"Fixel Display",sans-serif;font-weight:700;font-size:min(46vw,620px);line-height:.78;letter-spacing:0;user-select:none}
+.ag-f{color:transparent;background-size:cover;background-position:center;-webkit-background-clip:text;background-clip:text;opacity:0;transition:opacity 1s ease}
+.ag-f.on{opacity:1}
+.ag-s{color:transparent;-webkit-text-stroke:2px rgba(143,128,255,.85);transform:translate(-3.5%,2.5%);pointer-events:none}
+@media(max-width:900px){.ag-f,.ag-s{font-size:min(92vw,460px)}}
+.hero-art .now{right:auto;left:50%;bottom:-2%;transform:translateX(-50%);white-space:nowrap;max-width:none}
+@media(max-width:900px){.hero-art .now{bottom:-6%}}
 </style>
 </head>
 <body>
@@ -411,17 +419,22 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
         </div>
       </div>
       <div class="hero-art" aria-hidden="true">
-        <div class="ring"></div>
-        <div class="ph"><img src="img/hand-up.webp" alt="" fetchpriority="high"></div>
-        <div class="alpha">α</div>
-        <div class="now"><small>Зараз на занятті</small><b id="now">Гра в Roblox Studio · 5 грейд</b></div>
+        <div class="ag">
+          <span class="ag-f on" style="background-image:url(img/kids-pc.webp)">α</span>
+          <span class="ag-f" style="background-image:url(img/boys-3d.webp)">α</span>
+          <span class="ag-f" style="background-image:url(img/robot-team.webp)">α</span>
+          <span class="ag-f" style="background-image:url(img/hand-up.webp)">α</span>
+          <span class="ag-f" style="background-image:url(img/teen-code.webp)">α</span>
+          <span class="ag-s">α</span>
+        </div>
+        <div class="now"><small>Зараз на занятті</small><b id="now">Мультфільм у ScratchLab · 1 грейд</b></div>
       </div>
     </div>
     <div class="stats">
-            <div><b>4.9 ★</b><span>рейтинг у Google</span></div>
-      <div><b>4 корпуси</b><span>у Києві та онлайн</span></div>
-      <div><b>2000+</b><span>відгуків у Google і Facebook</span></div>
-      <div class="lm"><b class="pr-st"><small>від</small> 3 500 <small>грн/міс</small></b><span>перший урок безкоштовно</span></div>
+      <div><b>27 років</b><span>вчимо дітей у Києві</span></div>
+      <div><b>4.9 ★</b><span>рейтинг у Google</span></div>
+      <div><b>2000+</b><span>відгуків батьків</span></div>
+      <div><b>4</b><span>корпуси в Києві та онлайн</span></div>
     </div>
   </div>
 </section>
@@ -668,8 +681,8 @@ document.getElementById('revs').innerHTML=RV.map((r,i)=>`<figure class="rev rv${
 const TAG={cr:'Творчість',en:'Технології',ai:'ШІ'};
 
 /* hero ticker */
-{const N=['Гра в Roblox Studio · 5 грейд','Робот LEGO WeDo · 1 грейд','Сайт-портфоліо · 4 грейд','Мультфільм у Scratch · 1 грейд','AR-застосунок · 5 грейд','Гаджет на MicroBit · 4 грейд'];let k=0;const el=document.getElementById('now');
-if(!matchMedia('(prefers-reduced-motion: reduce)').matches)setInterval(()=>{el.style.opacity=0;setTimeout(()=>{k=(k+1)%N.length;el.textContent=N[k];el.style.opacity=1},300)},3200)}
+{const N=['Мультфільм у ScratchLab · 1 грейд','3D-моделювання · 3 грейд','Гаджет на Arduino · 5 грейд','Сайт-портфоліо · 4 грейд','Гра в Unity · 7 грейд'];let k=0;const el=document.getElementById('now'),F=document.querySelectorAll('.ag-f');
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches)setInterval(()=>{el.style.opacity=0;F[k].classList.remove('on');k=(k+1)%N.length;F[k].classList.add('on');setTimeout(()=>{el.textContent=N[k];el.style.opacity=1},300)},3600)}
 
 /* program */
 const ST=[['Дослідник','1–2','kids-pc','Мультфільми й ігри у ScratchLab, роботи LEGO, перші 3D-сцени у стилі Minecraft.'],['Творець','3–4','boys-3d','Сайти з ШІ, аркадні ігри, VR, гаджети на MicroBit і перший Python.'],['Розробник','5–6','robot-team','Roblox, AR-застосунки, Arduino, Unreal Engine і вебдизайн.'],['Інженер','7–8','teen-code','Unity, Blender, власний стартап, командні проєкти й кібербезпека.']];
