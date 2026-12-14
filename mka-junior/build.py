@@ -319,6 +319,7 @@ rep("'Чи можна прийти на пробне заняття?','Так. �
     "'Як дізнатися, з якого грейду почати?','Запишіть дитину на безкоштовну діагностику: оцінимо рівень та інтереси й порадимо грейд. Залиште заявку або зателефонуйте менеджеру.'")
 s = s.replace('IT STEP Junior', 'STEP Junior')
 rep('href="#trial">Пробний урок</a>', 'href="#trial">Діагностика</a>', 2)
+rep('    <p class="center rv" style="margin-top:44px"><a class="link" href="#program">Детальна програма за класами ›</a></p>\n', '')
 assert 'WEF' not in s, 'WEF left'
 open('index.html', 'w', encoding='utf-8').write(s)
 print('ok', len(s))
