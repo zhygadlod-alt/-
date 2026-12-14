@@ -345,6 +345,12 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
 @media(max-width:640px){.wef li{grid-template-columns:1fr;gap:8px;padding:22px 0}}
 .phead{display:flex;justify-content:space-between;align-items:flex-end;gap:24px 48px;flex-wrap:wrap}
 .phead .lead{max-width:420px}
+.cred{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:clamp(28px,3.5vw,40px)}
+.cred div{display:flex;align-items:center;gap:16px;background:#fff;border-radius:20px;padding:16px 20px}
+.cred i{flex:none;display:grid;place-items:center;width:52px;height:52px;border-radius:16px;background:var(--violet);color:#fff;font-style:normal;font-weight:700;font-size:14px;letter-spacing:.02em}
+.cred i svg{width:26px;height:26px;fill:var(--lime)}
+.cred p{font-size:15px;color:var(--soft);line-height:1.45}.cred b{color:var(--ink)}
+@media(max-width:760px){.cred{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -484,6 +490,10 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
       <div><span class="kick">Шлях Альфа</span><h2 class="h2">Від першого робота<br>до&nbsp;власного продукту</h2></div>
       <p class="lead">Чотири етапи, вісім років. Почати можна з будь-якого класу: грейд відповідає класу дитини в школі.</p>
     </div>
+    <div class="cred">
+      <div><i>ООН</i><p><b>Відзнака ООН.</b> Програму визнали однією з найкращих у світі для розвитку потенціалу дітей.</p></div>
+      <div><i><svg viewBox="0 0 24 24"><path d="M12 3 1.5 8.5 12 14l8.5-4.45V16h2V8.5z"/><path d="M5.5 12.2v4.3c0 1.7 2.9 3.5 6.5 3.5s6.5-1.8 6.5-3.5v-4.3L12 15.6z"/></svg></i><p><b>Експертиза.</b> Програму розробили під керівництвом доктора педагогічних наук Дмитра Корчевського.</p></div>
+    </div>
     <div class="stg" id="stg"></div>
     <div class="tabs" id="tabs" role="tablist" aria-label="Грейди"></div>
     <div class="gcard" id="gcard" aria-live="polite"></div>
@@ -537,27 +547,6 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
         <p>Він стане перевагою при вступі до престижної школи чи університету.</p>
         <div class="paper" aria-hidden="true"><div><span>IT STEP Alpha</span><b>Диплом</b><em>Ім'я Прізвище</em><span>Зразок</span></div></div>
       </div>
-    </div>
-  </div>
-</section>
-
-<section class="band trust" id="reviews">
-  <div class="wrap">
-    <span class="kick">Чому нам довіряють</span>
-    <h2 class="h2">Нова назва. Той самий досвід.</h2>
-    <div class="tr4 rv">
-      <div><b>1999</b><p>Рік, з якого IT STEP навчає дітей і дорослих</p></div>
-      <div><b>ООН</b><p>Відзначила програму як одну з найкращих у світі для розвитку потенціалу</p></div>
-      <div><b>Експертиза</b><p>Програму розробили під керівництвом доктора педагогічних наук Дмитра Корчевського</p></div>
-      <div><b>4.9 ★</b><p>600 відгуків у Google</p></div>
-    </div>
-    <div class="revs" id="revs"></div>
-    <div class="gal rv">
-      <div><img src="img/girls-pc.webp" alt="Учениці працюють за комп'ютерами" loading="lazy"></div>
-      <div><img src="img/girl-orange.webp" alt="Учениця на занятті" loading="lazy"></div>
-      <div><img src="img/hands-up-2.webp" alt="Учні піднімають руки" loading="lazy"></div>
-      <div><img src="img/teen-code.webp" alt="Підлітки програмують гру" loading="lazy"></div>
-      <div><img src="img/online.webp" alt="Онлайн-заняття" loading="lazy"></div>
     </div>
   </div>
 </section>
@@ -645,7 +634,6 @@ const G=[
  ['Командні проєкти і кібербезпека',[['Design Teamwork','cr','Командний проєкт, айдентика, маркетинг.'],['Tech Teamwork','en','Розумні пристрої, 3D-друк, IoT.'],['Dev Teamwork','en','Командний сайт + мобільний застосунок.'],['Cybersecurity','en','Основи інформаційної безпеки, робота з паролями, шифруванням, захистом даних, етичний хакінг, кібергігієна та безпечна поведінка онлайн.']]]
 ];
 const PR=[['Будні','1–8 клас','16:00–19:00',3940,17180,33670,false],['Вихідні','1–2 клас','09:00–12:00, 12:30–15:30, 16:00–19:00',3500,15280,29930,false],['Вихідні','3–8 клас','09:00–12:00, 12:30–15:30, 16:00–19:00',4150,18090,35470,true]];
-const RV=[['Дитина з величезним задоволенням чекає на заняття і вже у 8 років створює свої перші сайти!','Вікторія Златова'],['Вже 2 місяці восьмирічна донька відвідує Школу і я бачу наступне: їй цікаво, вона чекає на заняття, все з більшим задоволенням робить практичні завдання дома.','Марія Алексеєнко'],['Мій брат навчається в академії і для нього це найулюбленіші заняття. Навіть домашнє завдання він робить з великим задоволенням!','Viktoria Manokha'],['Були у вас у таборі, 2 зміни поспіль… Вирішили займатися у вашій академії! Сучасна школа, просторі класи, класні викладачі!','Анна Козакова'],['Син закінчує другий рік навчання в МКА «STEP». На кожний урок йде з великим задоволенням.','Людмила Костенко'],['Мій син навчається в Комп’ютерній Академії STEP вже 10 семестрів. Йому подобається програма, викладачі, а також можливість подальшого власного розвитку.','Valery Matsibora']];
 const FQ=[['Скільки дітей у групі?','Групи формуються до 18 учнів, щоб викладач міг приділити увагу кожній дитині.'],['Чи можна прийти на пробне заняття?','Так. Перед початком навчання дитину можна записати на безкоштовний пробний урок: залиште заявку або зателефонуйте менеджеру.'],['У яких програмах працюють діти?','Kodu Game Lab, Unity, Construct 3, Wix, Canva, Roblox Studio, Figma, Blender, Python та інші. Повний перелік є в програмі кожного грейду.'],['Що робити, якщо дитина пропустила заняття?','Відпрацювати самостійно на платформі MyStat, де є запис, домашнє завдання і всі матеріали до уроку. Або взяти індивідуальне заняття з викладачем (оплачується окремо).'],['Чи можна змінити графік?','Так, якщо є група в інші дні чи час.'],['Які документи потрібні для вступу?','Паспорт замовника віком від 18 років і оплата відповідно до обраної форми навчання та графіка платежів.'],['Чи обов’язкові домашні завдання?','Так, домашка це практика. Якщо щось не виходить, викладачі завжди допоможуть розібратися.']];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const TAG={cr:'Творчість',en:'Технології',ai:'ШІ'};
@@ -671,7 +659,7 @@ stg.addEventListener('click',e=>{const t=e.target.closest('.st');if(t){show(+t.d
 show(0);
 
 /* reviews */
-document.getElementById('revs').innerHTML=RV.slice(0,3).map(r=>`<figure class="rev rv"><span class="st5">★★★★★</span><p>«${esc(r[0])}»</p><cite>${esc(r[1])}</cite></figure>`).join('');
+
 
 /* prices */
 const f=n=>n.toLocaleString('uk-UA').replace(/\s/g,' ');
