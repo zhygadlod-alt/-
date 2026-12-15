@@ -349,6 +349,9 @@ rep('<img src="img/hands-up-class.jpg" alt="Учні STEP Junior на занят
 # hero photo full-bleed, no container
 rep("frame.style.transform=`scale(${.88+.12*p})`;","")
 rep('</style>','.hshot{max-width:none;padding:0;margin-top:72px}.hshot .frame{border-radius:0;aspect-ratio:21/8;transform:none!important}@media(max-width:760px){.hshot{padding:0;margin-top:48px}.hshot .frame{border-radius:0;aspect-ratio:4/3}}\n</style>')
+# hero: classroom photo; programming tile: four boys
+rep('<img src="img/boys-pc.jpg" alt="Учні STEP Junior разом працюють за комп\'ютером" style="object-position:40% 22%">','<img src="img/class-wide.jpg" alt="Учні STEP Junior на занятті в комп\'ютерному класі" style="object-position:50% 62%">')
+rep('<img src="img/coding-class.jpg" alt="Учні програмують у комп\'ютерному класі" loading="lazy" style="object-position:50% 55%"','<img src="img/boys-pc.jpg" alt="Учні програмують у комп\'ютерному класі" loading="lazy" style="object-position:40% 30%"')
 assert 'WEF' not in s, 'WEF left'
 open('index.html', 'w', encoding='utf-8').write(s)
 print('ok', len(s))
