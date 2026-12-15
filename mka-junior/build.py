@@ -369,6 +369,7 @@ rep('</style>','#tstrip{overflow:hidden;padding:0 0 10px;scroll-snap-type:none;m
 # hero eyebrow as pill
 rep('<p class="eyebrow">IT-школа для дітей 1–8 класів</p>','<p class="hpill">Для дітей 1–8 класів</p>')
 rep('</style>','.hpill{display:inline-flex;align-items:center;gap:8px;padding:8px 18px;border-radius:999px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.08);color:#fff;font-size:15px;font-weight:600;letter-spacing:.01em;margin:0 0 22px;backdrop-filter:blur(8px)}.hpill:before{content:"";width:8px;height:8px;border-radius:50%;background:linear-gradient(135deg,#5b6cff,#28c2a0)}\n</style>')
+rep('href="#program">Програма за класами ›</a>','href="#program">Програма навчання ›</a>')
 assert 'WEF' not in s, 'WEF left'
 open('index.html', 'w', encoding='utf-8').write(s)
 print('ok', len(s))
