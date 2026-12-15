@@ -346,6 +346,9 @@ rep('<p>Найвигідніше</p>', '<p>Одним платежем</p>')
 rep('<p class="eyebrow rv" style="color:rgba(255,255,255,.8)">Шлях учня</p>', '')
 rep('<img src="img/teen-code.jpg" alt="Підлітки програмують" loading="lazy" style="object-position:65% 40%">', '<img src="img/coding-class.jpg" alt="Учні програмують у комп\'ютерному класі" loading="lazy" style="object-position:50% 55%">')
 rep('<img src="img/hands-up-class.jpg" alt="Учні STEP Junior на занятті піднімають руки">', '<img src="img/boys-pc.jpg" alt="Учні STEP Junior разом працюють за комп\'ютером" style="object-position:40% 22%">')
+# hero photo full-bleed, no container
+rep("frame.style.transform=`scale(${.88+.12*p})`;","")
+rep('</style>','.hshot{max-width:none;padding:0;margin-top:72px}.hshot .frame{border-radius:0;aspect-ratio:21/8;transform:none!important}@media(max-width:760px){.hshot{padding:0;margin-top:48px}.hshot .frame{border-radius:0;aspect-ratio:4/3}}\n</style>')
 assert 'WEF' not in s, 'WEF left'
 open('index.html', 'w', encoding='utf-8').write(s)
 print('ok', len(s))
