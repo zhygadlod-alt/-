@@ -360,6 +360,12 @@ rep('</body>','<script>(()=>{const s=document.getElementById(\'tstrip\'),p=docum
 # gallery: two more photos
 rep('<figure><img src="img/teacher-girls.jpg" alt="Викладачка з ученицями" loading="lazy"></figure>','<figure><img src="img/teacher-girls.jpg" alt="Викладачка з ученицями" loading="lazy"></figure>\n    <figure><img src="img/teacher-laptops.jpg" alt="Викладач допомагає учням на занятті" loading="lazy"></figure>')
 rep('<figure><img src="img/code-screens.jpg"','<figure><img src="img/laptops-class.jpg" alt="Учні працюють за ноутбуками" loading="lazy"></figure>\n    <figure><img src="img/code-screens.jpg"')
+# gallery: big photos, auto marquee
+rep('\n  <div class="wrap snav"><button type="button" id="tsprev" aria-label="Попередні фото">‹</button><button type="button" id="tsnext" aria-label="Наступні фото">›</button></div>','')
+import re as _re
+_m=_re.search(r"<script>\(\(\)=>\{const s=document.getElementById\('tstrip'\).*?</script>\n",s,_re.S);assert _m
+s=s.replace(_m.group(0),"<script>(()=>{const s=document.getElementById('tstrip');const t=document.createElement('div');t.className='mq';[...s.children].forEach(f=>t.appendChild(f));[...t.children].forEach(f=>{const c=f.cloneNode(true);c.setAttribute('aria-hidden','true');t.appendChild(c)});s.appendChild(t)})()</script>\n")
+rep('</style>','#tstrip{overflow:hidden;padding:0 0 10px;scroll-snap-type:none;margin-top:70px}#tstrip .mq{display:flex;gap:20px;width:max-content;animation:mq 60s linear infinite}#tstrip:hover .mq{animation-play-state:paused}#tstrip figure{flex:0 0 min(78vw,560px);aspect-ratio:4/3;border-radius:28px;margin:0}@keyframes mq{to{transform:translateX(calc(-50% - 10px))}}@media(prefers-reduced-motion:reduce){#tstrip{overflow-x:auto}#tstrip .mq{animation:none}}@media(max-width:760px){#tstrip figure{flex-basis:78vw;border-radius:20px}#tstrip .mq{animation-duration:45s}}\n</style>')
 assert 'WEF' not in s, 'WEF left'
 open('index.html', 'w', encoding='utf-8').write(s)
 print('ok', len(s))
