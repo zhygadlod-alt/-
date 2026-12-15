@@ -366,6 +366,9 @@ import re as _re
 _m=_re.search(r"<script>\(\(\)=>\{const s=document.getElementById\('tstrip'\).*?</script>\n",s,_re.S);assert _m
 s=s.replace(_m.group(0),"<script>(()=>{const s=document.getElementById('tstrip');const t=document.createElement('div');t.className='mq';[...s.children].forEach(f=>t.appendChild(f));[...t.children].forEach(f=>{const c=f.cloneNode(true);c.setAttribute('aria-hidden','true');t.appendChild(c)});s.appendChild(t)})()</script>\n")
 rep('</style>','#tstrip{overflow:hidden;padding:0 0 10px;scroll-snap-type:none;margin-top:70px}#tstrip .mq{display:flex;gap:20px;width:max-content;animation:mq 60s linear infinite}#tstrip:hover .mq{animation-play-state:paused}#tstrip figure{flex:0 0 min(78vw,560px);aspect-ratio:4/3;border-radius:28px;margin:0}@keyframes mq{to{transform:translateX(calc(-50% - 10px))}}@media(prefers-reduced-motion:reduce){#tstrip{overflow-x:auto}#tstrip .mq{animation:none}}@media(max-width:760px){#tstrip figure{flex-basis:78vw;border-radius:20px}#tstrip .mq{animation-duration:45s}}\n</style>')
+# hero eyebrow as pill
+rep('<p class="eyebrow">IT-школа для дітей 1–8 класів</p>','<p class="hpill">Для дітей 1–8 класів</p>')
+rep('</style>','.hpill{display:inline-flex;align-items:center;gap:8px;padding:8px 18px;border-radius:999px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.08);color:#fff;font-size:15px;font-weight:600;letter-spacing:.01em;margin:0 0 22px;backdrop-filter:blur(8px)}.hpill:before{content:"";width:8px;height:8px;border-radius:50%;background:linear-gradient(135deg,#5b6cff,#28c2a0)}\n</style>')
 assert 'WEF' not in s, 'WEF left'
 open('index.html', 'w', encoding='utf-8').write(s)
 print('ok', len(s))

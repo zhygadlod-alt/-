@@ -383,6 +383,7 @@ body>footer{background:var(--grey);color:var(--mute);font-size:13px;padding:30px
 .hshot{max-width:none;padding:0;margin-top:72px}.hshot .frame{border-radius:0;aspect-ratio:21/8;transform:none!important}@media(max-width:760px){.hshot{padding:0;margin-top:48px}.hshot .frame{border-radius:0;aspect-ratio:4/3}}
 #tstrip{--pad:max(24px,calc((100vw - 1080px)/2 + 24px));padding:0 var(--pad) 4px;scroll-padding:0 var(--pad);margin-top:56px;scroll-behavior:smooth}#tstrip figure{flex:0 0 calc((min(100vw,1080px) - 48px - 40px)/3);scroll-snap-align:start;border-radius:22px;aspect-ratio:4/3.2}.snav{display:flex;justify-content:flex-end;gap:10px;margin-top:20px;padding-bottom:0!important}.snav button{width:44px;height:44px;border-radius:50%;border:1px solid #d9dbe3;background:#fff;font-size:24px;line-height:1;color:#111;cursor:pointer;transition:background .2s,opacity .2s}.snav button:hover{background:#111;color:#fff}.snav button:disabled{opacity:.35;pointer-events:none}@media(max-width:760px){#tstrip figure{flex-basis:78vw;border-radius:18px}}
 #tstrip{overflow:hidden;padding:0 0 10px;scroll-snap-type:none;margin-top:70px}#tstrip .mq{display:flex;gap:20px;width:max-content;animation:mq 60s linear infinite}#tstrip:hover .mq{animation-play-state:paused}#tstrip figure{flex:0 0 min(78vw,560px);aspect-ratio:4/3;border-radius:28px;margin:0}@keyframes mq{to{transform:translateX(calc(-50% - 10px))}}@media(prefers-reduced-motion:reduce){#tstrip{overflow-x:auto}#tstrip .mq{animation:none}}@media(max-width:760px){#tstrip figure{flex-basis:78vw;border-radius:20px}#tstrip .mq{animation-duration:45s}}
+.hpill{display:inline-flex;align-items:center;gap:8px;padding:8px 18px;border-radius:999px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.08);color:#fff;font-size:15px;font-weight:600;letter-spacing:.01em;margin:0 0 22px;backdrop-filter:blur(8px)}.hpill:before{content:"";width:8px;height:8px;border-radius:50%;background:linear-gradient(135deg,#5b6cff,#28c2a0)}
 </style>
 </head>
 <body>
@@ -399,7 +400,7 @@ body>footer{background:var(--grey);color:var(--mute);font-size:13px;padding:30px
 <!-- HERO -->
 <section class="hero dark" id="top">
   <div class="wrap">
-    <p class="eyebrow">IT-школа для дітей 1–8 класів</p>
+    <p class="hpill">Для дітей 1–8 класів</p>
     <h1 class="brand"><span>STEP Junior</span></h1>
     <p class="tri">
       <span><span class="gt" style="--g:var(--g-ai)">AI</span> — щоб випередити.</span>
