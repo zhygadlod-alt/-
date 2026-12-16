@@ -371,6 +371,7 @@ rep('<p class="eyebrow">IT-школа для дітей 1–8 класів</p>',
 rep('</style>','.hpill{display:inline-flex;align-items:center;gap:8px;padding:8px 18px;border-radius:999px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.08);color:#fff;font-size:15px;font-weight:600;letter-spacing:.01em;margin:0 0 22px;backdrop-filter:blur(8px)}.hpill:before{content:"";width:8px;height:8px;border-radius:50%;background:linear-gradient(135deg,#5b6cff,#28c2a0)}\n</style>')
 rep('href="#program">Програма за класами ›</a>','href="#program">Програма навчання ›</a>')
 rep('aria-label="Програма за класами"','aria-label="Програма навчання"')
+rep("Так. Ті самі корпуси, викладачі та програма. Змінилася назва: тепер це STEP Junior.","Так. Мала Комп\\'ютерна Академія виросла в STEP Junior: нова назва для програми, яку ми постійно оновлюємо під нові технології та інтереси дітей.")
 assert 'WEF' not in s, 'WEF left'
 open('index.html', 'w', encoding='utf-8').write(s)
 print('ok', len(s))
